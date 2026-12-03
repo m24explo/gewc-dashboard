@@ -156,6 +156,19 @@ function initMap(){
  loadMap();
 }
 function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.width(el.clientWidth).height(el.clientHeight)}
+function applyMapLabels(){
+ if(!globeWorld)return;
+ if(mapScope!=='nato'){globeWorld.labelsData([]);return}
+ const labels=worldCountries.filter(f=>natoEuropeMembers.includes(countryName(f))||countryName(f)==='Russia').map(f=>{
+  const p=countryCenter(f);return {lat:p.lat,lng:p.lng,text:countryName(f),kind:countryName(f)==='Russia'?'russia':'country'};
+ });
+ labels.push({lat:51.0,lng:8.0,text:'✦ NATO',kind:'nato'});
+ globeWorld.labelsData(labels)
+  .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
+  .labelSize(d=>d.kind==='nato'?1.15:0.62)
+  .labelColor(d=>d.kind==='russia'?'#ffd0d5':d.kind==='nato'?'#8ed8ff':'#f1f7ff')
+  .labelDotRadius(0).labelAltitude(0.012).labelResolution(4);
+}
 function applyMapScope(){
  if(!globeWorld||!worldCountries.length)return;
  const allowed=regionCountries[mapScope];
@@ -166,7 +179,8 @@ function applyMapScope(){
   f.properties.gewcAlliance=mapScope==='nato'?(n==='Russia'?'russia':(natoEuropeMembers.includes(n)?'nato':null)):null;
  });
  const conflictZone={type:'Feature',properties:{ADMIN:'Eastern Ukraine conflict focus',isConflictZone:true},geometry:{type:'Polygon',coordinates:[[[35.0,49.2],[36.0,49.4],[37.2,49.2],[38.1,48.8],[39.0,48.5],[39.4,47.8],[39.0,47.1],[38.4,46.6],[37.5,46.5],[36.6,46.7],[35.8,47.0],[35.2,47.7],[34.9,48.5],[35.0,49.2]]]}};
- globeWorld.polygonsData(mapScope==='ukraine'?worldCountries.concat([conflictZone]):worldCountries).labelsData([]).htmlElementsData([]).pointsData([]).ringsData([]);
+ globeWorld.polygonsData(mapScope==='ukraine'?worldCountries.concat([conflictZone]):worldCountries).htmlElementsData([]).pointsData([]).ringsData([]);
+ applyMapLabels();
  globeWorld.pointOfView(regionViews[mapScope]||regionViews.all,900);
 }
 async function loadMap(){
