@@ -93,7 +93,7 @@ const natoEuropeMembers=['Iceland','Norway','Denmark','United Kingdom','France',
 const natoFlagUrl='https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_NATO.svg';
 const russiaFlagUrl='https://flagcdn.com/w80/ru.png';
 const regionViews={all:{lat:24,lng:12,altitude:2.35},ukraine:{lat:50,lng:34,altitude:1.05},nato:{lat:53,lng:18,altitude:1.65},middleeast:{lat:27,lng:43,altitude:1.65},taiwan:{lat:24,lng:123,altitude:1.65},energy:{lat:25,lng:30,altitude:2.15}};
-function countryName(f){return f.properties.ADMIN||f.properties.name||f.properties.NAME||'Unknown'}
+function countryName(f){const raw=f.properties.ADMIN||f.properties.name||f.properties.NAME||'Unknown';return raw==='Turkey'?'Türkiye':raw==='Czech Republic'?'Czechia':raw}
 function countryTerms(name){return countryAliases[name]||[name]}
 function headlineMentions(country,items){const terms=countryTerms(country).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));const re=new RegExp('(^|[^a-z])('+terms.join('|')+')([^a-z]|$)','i');return items.filter(a=>re.test(a.title||''))}
 function countryCenter(f){
