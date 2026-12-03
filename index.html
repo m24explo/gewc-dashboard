@@ -83,7 +83,9 @@ function countryCenter(f){
  const walk=v=>{if(Array.isArray(v)&&typeof v[0]==='number'&&typeof v[1]==='number'){minX=Math.min(minX,v[0]);maxX=Math.max(maxX,v[0]);minY=Math.min(minY,v[1]);maxY=Math.max(maxY,v[1])}else if(Array.isArray(v))v.forEach(walk)};
  walk(f.geometry.coordinates);return {lng:(minX+maxX)/2,lat:(minY+maxY)/2};
 }
-function intensityColor(n,selected){if(!selected)return 'rgba(11,25,40,0.12)';return n>=4?'rgba(255,77,91,0.82)':n>=2?'rgba(255,176,77,0.72)':n===1?'rgba(82,188,216,0.62)':'rgba(24,62,91,0.48)'}
+const conflictPattern=/\b(airstrike|air strike|missile|drone attack|shelling|bombardment|invasion|offensive|ground assault|troops clash|armed clash|fighting|battle|combat|casualties|killed|wounded|explosion|artillery|rocket attack|military strike|attack on|attacks on|war zone|ceasefire violation)\b/i;
+function conflictMentions(country,items){return headlineMentions(country,items).filter(a=>conflictPattern.test((a.title||'')+' '+(a.snippet||'')))}
+function intensityColor(n,selected,conflicts){if(!selected)return 'rgba(11,25,40,0.12)';if(conflicts>0)return conflicts>=3?'rgba(255,35,55,0.88)':'rgba(224,45,58,0.76)';return n>=4?'rgba(255,176,77,0.72)':n>=2?'rgba(244,190,92,0.62)':n===1?'rgba(82,188,216,0.52)':'rgba(24,62,91,0.32)'}
 function initMap(){
  const el=$('liveMap');if(!window.Globe){$('mapStatus').textContent='3D globe library unavailable';return}
  globeWorld=Globe()(el)
@@ -92,11 +94,11 @@ function initMap(){
   .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
   .showAtmosphere(true).atmosphereColor('#4aa8d8').atmosphereAltitude(0.18)
   .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
-  .polygonCapColor(d=>intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected))
+  .polygonCapColor(d=>intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
   .polygonSideColor(d=>d.properties.gewcSelected?'rgba(25,92,130,0.28)':'rgba(12,28,44,0.10)')
-  .polygonStrokeColor(d=>d.properties.gewcSelected?'rgba(137,207,235,0.92)':'rgba(120,158,183,0.55)')
-  .polygonAltitude(d=>d.properties.gewcSelected?0.009:0.002)
-  .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(countryName(d))+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><small>Click for related reports</small></div>'})
+  .polygonStrokeColor(d=>d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(137,207,235,0.92)':'rgba(120,158,183,0.55)')
+  .polygonAltitude(d=>d.properties.gewcConflictCount>0?0.014:d.properties.gewcSelected?0.009:0.002)
+  .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(countryName(d))+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><span style="color:#ff6575">'+(p.gewcConflictCount||0)+' conflict-related reports</span><br><small>Click for related reports</small></div>'})
   .onPolygonClick(d=>showCountryArticles(countryName(d)))
   .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
   .labelsData([]).labelLat('lat').labelLng('lng').labelText('name').labelSize(d=>mapScope==='all'?0.42:0.68).labelDotRadius(0.10).labelColor(()=> '#f0f6ff').labelAltitude(0.014).labelResolution(2)
@@ -129,7 +131,7 @@ async function loadMap(){
    const worldData=await worldRes.json();
    if(!Array.isArray(worldData.features))throw Error('Country boundary file has no features');
    worldCountries=worldData.features.filter(f=>f.properties&&countryName(f)!=='Antarctica');
-   worldCountries.forEach(f=>{f.properties.gewcCount=0;f.properties.gewcSelected=true});
+   worldCountries.forEach(f=>{f.properties.gewcCount=0;f.properties.gewcConflictCount=0;f.properties.gewcSelected=true});
   }
   applyMapScope();
   $('mapStatus').textContent='Country borders loaded · fetching GEWC reports…';
@@ -140,13 +142,13 @@ async function loadMap(){
    const newsData=await newsRes.json();const items=(newsData.articles||[]).filter(a=>a.title&&a.url);
    const allowed=regionCountries[mapScope],points=[];
    worldCountries.forEach(f=>{
-    const name=countryName(f),selected=!allowed||allowed.includes(name),matched=headlineMentions(name,items),count=matched.length;
-    f.properties.gewcCount=count;f.properties.gewcSelected=selected;
+    const name=countryName(f),selected=!allowed||allowed.includes(name),matched=headlineMentions(name,items),conflicts=conflictMentions(name,items),count=matched.length;
+    f.properties.gewcCount=count;f.properties.gewcConflictCount=conflicts.length;f.properties.gewcSelected=selected;
     if(selected&&count){const center=countryCenter(f);points.push({name,count,lat:center.lat,lng:center.lng})}
    });
    globeWorld.polygonsData(worldCountries).pointsData(points).ringsData(points.filter(p=>p.count>=2));
    $('mapStatus').textContent=items.length+' reports · '+points.length+' countries mentioned · 24h';
-   $('mapDetail').innerHTML='<span style="color:#91a2b7">Country borders and labels are shown for the selected region. Country shading reflects mentions in headlines, not confirmed incident locations.</span>';
+   $('mapDetail').innerHTML='<span style="color:#91a2b7">Country borders and labels are shown for the selected region. Red = conflict-related headlines mentioning that country; amber = other news mentions. These are media signals, not verified incident coordinates.</span>';
   }catch(newsError){
    $('mapStatus').textContent='Borders ready · news feed unavailable: '+newsError.message;
    $('mapDetail').innerHTML='<span style="color:#ffbd75">The globe and country borders are available. GDELT could not provide news data; use Update map to retry.</span>';
