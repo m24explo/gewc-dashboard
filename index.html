@@ -38,6 +38,9 @@
 .country-reports a:hover{border-color:var(--cyan);color:var(--cyan)}
 .country-reports small{display:block;color:#91a2b7;margin-top:4px}
 @media(max-width:680px){#liveMap{height:420px;min-height:320px}.country-reports{grid-template-columns:1fr}}
+
+.country-flag-marker{width:24px;height:17px;border:1px solid rgba(255,255,255,.9);border-radius:2px;box-shadow:0 2px 8px rgba(0,0,0,.7);overflow:hidden;background:#fff;transform:translate(-50%,-50%);pointer-events:none}
+.country-flag-marker img{display:block;width:100%;height:100%;object-fit:cover}
 </style></head><body>
 <header><div class="brand"><div class="mark">G/</div><div><div class="eyebrow">OPEN-SOURCE INTELLIGENCE</div><h1>GEOPOLITICAL EARLY WARNING CENTER</h1></div></div><div class="header-right"><span class="live">SYSTEM ONLINE</span><span id="clock">--:--:-- UTC</span></div></header>
 <main><section class="intro"><div><div class="eyebrow">GLOBAL SITUATION MONITOR</div><h2>Threat & Event Overview</h2><p>Open-source reporting · Event discovery · Independent verification required</p></div><button class="primary" id="refresh">↻ Refresh intelligence</button></section>
@@ -45,7 +48,7 @@
 <div class="toolbar"><input id="search" placeholder="Search headlines, sources, countries…"><select id="region"><option value="all">All monitored themes</option><option value="ukraine">Russia–Ukraine</option><option value="nato">NATO & Europe</option><option value="middleeast">Middle East</option><option value="taiwan">China–Taiwan</option><option value="energy">Energy & infrastructure</option></select><select id="priorityFilter"><option value="all">All priorities</option><option value="critical">Critical keyword</option><option value="high">High keyword</option><option value="standard">Other</option></select><select id="sort"><option value="newest">Newest first</option><option value="relevance">Relevance</option></select></div>
 
 <div class="intel-top-grid"><section class="panel" id="mapPanel"><div class="panel-head"><h3>GLOBAL INCIDENT & MEDIA GEO-MENTIONS MAP</h3><div class="map-head-actions"><button class="panel-size-btn" id="mapExpand">⛶ Expand</button><span class="muted" id="mapStatus">Connecting…</span></div></div>
-<div class="map-toolbar"><button class="map-filter active" data-map="all">Global</button><button class="map-filter" data-map="ukraine">Ukraine / Russia</button><button class="map-filter" data-map="nato">NATO / Europe</button><button class="map-filter" data-map="middleeast">Middle East</button><button class="map-filter" data-map="taiwan">Indo-Pacific</button><button class="map-filter" data-map="energy">Infrastructure</button><button class="map-filter" id="mapRefresh">↻ Update map</button></div>
+<div class="map-toolbar"><button class="map-filter active" data-map="all">Global</button><button class="map-filter" data-map="ukraine">Ukraine / Russia</button><button class="map-filter" data-map="nato">NATO (Europe) / Russia</button><button class="map-filter" data-map="middleeast">Middle East</button><button class="map-filter" data-map="taiwan">Indo-Pacific</button><button class="map-filter" data-map="energy">Infrastructure</button><button class="map-filter" id="mapRefresh">↻ Update map</button></div>
 <div id="liveMap"></div><div id="mapDetail" class="map-detail"><span style="color:#91a2b7">Select a highlighted country to inspect matching reports.</span></div><div class="map-legend"><span><i class="legend-dot" style="background:#e02d3a"></i>Conflict-related reports</span><span><i class="legend-dot" style="background:#f4be5c"></i>Other country mentions</span><span>Click a country to inspect related headlines</span></div>
 <div class="map-foot">Source: GDELT DOC 2.0 + Natural Earth country boundaries · Country-level headline mentions from GEWC results. Red indicates conflict-related reporting, not verified incident coordinates.</div></section><div class="resize-handle" id="panelSplitter" role="separator" aria-label="Resize map and live channels" tabindex="0"></div><section class="panel live-panel" id="livePanel"><div class="panel-head"><h3>LIVE NEWSROOM</h3><div class="panel-actions"><button class="panel-size-btn" id="liveExpand">⛶ Expand</button><span class="live">STREAMS</span></div></div><div class="livebox"><div class="channel-add"><select class="live-select" id="channelAddSelect"><option value="UCknLrEdhRCp1aegoMqRaCZg">DW News · Germany</option><option value="UCQfwfsi5VrQ8yKZ-UWmAEFg">France 24 English · France</option><option value="UCNye-wNBqNL5ZzHSJj3l8Bg">Al Jazeera English · Qatar</option><option value="UCoMdktPbSTixAyNGwb-UYkQ">Sky News · UK</option><option value="UCSrZ3UV4jOidv8ppoVuvW9Q">Euronews English · Europe</option><option value="UCSPEjw8F2nQDtmUKPFNF7_A">NHK World-Japan · Japan</option><option value="UCIALMKvObZNtJ6AmdCLP7Lg">Bloomberg Television · Business</option></select><button class="primary" id="addChannel">＋ Add channel</button></div><div id="channelList" class="channel-list"></div><div class="live-note">Add multiple broadcaster streams and stack them vertically. Streams may be offline, region-restricted, or block embedding; use the YouTube link on each card if playback is unavailable.</div></div></section></div>
 <section class="panel" id="newsFeedPanel"><div class="panel-head"><h3>INTELLIGENCE FEED</h3><span class="muted" id="shown">0 items</span></div><div class="feed" id="feed"><div class="empty">Loading intelligence feed…</div></div><div class="statusline"><span id="queryStatus">Source: GDELT DOC API</span><span>Automated discovery ≠ independent verification</span></div></section>
@@ -86,6 +89,9 @@ const regionCountries={
  taiwan:['China','Taiwan','Japan','South Korea','North Korea','Philippines','Vietnam','Laos','Cambodia','Thailand','Malaysia','Singapore','Indonesia','Brunei','Myanmar','India','Pakistan','Bangladesh','Sri Lanka','Australia'],
  energy:null
 };
+const natoEuropeMembers=['Iceland','Norway','Denmark','United Kingdom','France','Germany','Belgium','Netherlands','Luxembourg','Portugal','Spain','Italy','Greece','Türkiye','Poland','Czechia','Slovakia','Hungary','Romania','Bulgaria','Estonia','Latvia','Lithuania','Finland','Sweden','Albania','Croatia','Montenegro','North Macedonia','Slovenia'];
+const natoFlagUrl='https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_NATO.svg';
+const russiaFlagUrl='https://flagcdn.com/w80/ru.png';
 const regionViews={all:{lat:24,lng:12,altitude:2.35},ukraine:{lat:50,lng:34,altitude:1.05},nato:{lat:53,lng:18,altitude:1.65},middleeast:{lat:27,lng:43,altitude:1.65},taiwan:{lat:24,lng:123,altitude:1.65},energy:{lat:25,lng:30,altitude:2.15}};
 function countryName(f){return f.properties.ADMIN||f.properties.name||f.properties.NAME||'Unknown'}
 function countryTerms(name){return countryAliases[name]||[name]}
@@ -109,14 +115,15 @@ function initMap(){
   .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
   .showAtmosphere(true).atmosphereColor('#4aa8d8').atmosphereAltitude(0.18)
   .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
-  .polygonCapColor(d=>d.properties.gewcFocus?(countryName(d)==='Ukraine'?'rgba(255,38,58,0.84)':'rgba(190,35,55,0.48)'):intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
-  .polygonSideColor(d=>d.properties.gewcSelected?'rgba(25,92,130,0.28)':'rgba(12,28,44,0.10)')
-  .polygonStrokeColor(d=>d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(137,207,235,0.92)':'rgba(120,158,183,0.55)')
-  .polygonAltitude(d=>d.properties.gewcConflictCount>0?0.014:d.properties.gewcSelected?0.009:0.002)
+  .polygonCapColor(d=>d.properties.gewcAlliance==='nato'?'rgba(0,73,144,0.78)':d.properties.gewcAlliance==='russia'?'rgba(220,35,48,0.82)':d.properties.gewcFocus?(countryName(d)==='Ukraine'?'rgba(255,38,58,0.84)':'rgba(190,35,55,0.48)'):intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
+  .polygonSideColor(d=>d.properties.gewcAlliance==='nato'?'rgba(0,73,144,0.42)':d.properties.gewcAlliance==='russia'?'rgba(170,25,38,0.45)':d.properties.gewcSelected?'rgba(25,92,130,0.28)':'rgba(12,28,44,0.10)')
+  .polygonStrokeColor(d=>d.properties.gewcAlliance==='nato'?'rgba(80,175,255,1)':d.properties.gewcAlliance==='russia'?'rgba(255,95,105,1)':d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(137,207,235,0.92)':'rgba(120,158,183,0.55)')
+  .polygonAltitude(d=>d.properties.gewcAlliance?0.012:d.properties.gewcConflictCount>0?0.014:d.properties.gewcSelected?0.009:0.002)
   .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(countryName(d))+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><span style="color:#ff6575">'+(p.gewcConflictCount||0)+' conflict-related reports</span><br><small>Click for related reports</small></div>'})
   .onPolygonClick(d=>showCountryArticles(countryName(d)))
   .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
   .labelsData([]).labelLat('lat').labelLng('lng').labelText('name').labelSize(d=>mapScope==='all'?0.42:0.68).labelDotRadius(0.10).labelColor(()=> '#f0f6ff').labelAltitude(0.014).labelResolution(2)
+  .htmlElementsData([]).htmlLat('lat').htmlLng('lng').htmlAltitude(()=>0.035).htmlElement(d=>{const el=document.createElement('div');el.className='country-flag-marker';el.title=d.name+' · '+d.group;const img=document.createElement('img');img.src=d.image;img.alt=d.alt;img.loading='lazy';el.appendChild(img);return el;})
   .pointsData([]).pointLat('lat').pointLng('lng').pointAltitude(()=>0.02)
   .pointRadius(d=>Math.min(0.45,0.13+0.07*d.count)).pointColor(d=>d.count>=4?'#ff6677':d.count>=2?'#f4bd63':'#62d5e8')
   .pointLabel(d=>'<b>'+safeText(d.name)+'</b><br>'+d.count+' matching headlines<br><small>Click for reports</small>').onPointClick(d=>showCountryArticles(d.name))
@@ -131,14 +138,20 @@ function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.wi
 function applyMapScope(){
  if(!globeWorld||!worldCountries.length)return;
  const allowed=regionCountries[mapScope];
+ const flagMarkers=[];
  worldCountries.forEach(f=>{
   const n=countryName(f);
   f.properties.gewcSelected=!allowed||allowed.includes(n);
   f.properties.gewcFocus=mapScope==='ukraine'&&(n==='Ukraine'||n==='Russia');
+  f.properties.gewcAlliance=mapScope==='nato'?(n==='Russia'?'russia':(natoEuropeMembers.includes(n)?'nato':null)):null;
+  if(mapScope==='nato'&&f.properties.gewcAlliance){
+   const center=countryCenter(f),isRussia=f.properties.gewcAlliance==='russia';
+   flagMarkers.push({name:n,lat:center.lat,lng:center.lng,image:isRussia?russiaFlagUrl:natoFlagUrl,alt:isRussia?'Russian flag':'NATO flag',group:isRussia?'Russia':'NATO'});
+  }
  });
  const visible=worldCountries.filter(f=>!allowed||allowed.includes(countryName(f)));
  const labels=visible.map(f=>{const p=countryCenter(f);return {name:countryName(f),lat:p.lat,lng:p.lng}});
- globeWorld.polygonsData(worldCountries).labelsData(labels);
+ globeWorld.polygonsData(worldCountries).labelsData(labels).htmlElementsData(flagMarkers);
  globeWorld.pointOfView(regionViews[mapScope]||regionViews.all,900);
 }
 async function loadMap(){
