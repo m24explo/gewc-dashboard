@@ -14,7 +14,7 @@
 @media(max-width:800px){.intel-top-grid{grid-template-columns:1fr}.intel-top-grid #liveMap{height:440px}.support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.support-grid{grid-template-columns:1fr}.intel-top-grid #liveMap{height:360px}}
 
-.intel-top-grid{--map-fr:68;--live-fr:32;grid-template-columns:minmax(0,var(--map-fr)) 8px minmax(280px,var(--live-fr))}
+.intel-top-grid{--map-fr:68;--live-fr:32;grid-template-columns:minmax(0,calc(var(--map-fr) * 1fr)) 8px minmax(280px,calc(var(--live-fr) * 1fr))}
 .resize-handle{cursor:col-resize;border-radius:8px;background:linear-gradient(180deg,transparent,#29445d 18%,#29445d 82%,transparent);position:relative;touch-action:none}
 .resize-handle:after{content:"⋮";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#8aa6bd;font-size:16px}
 .resize-handle:hover,.resize-handle.dragging{background:#62d5e8}
@@ -28,7 +28,7 @@
 .channel-card .live-frame{aspect-ratio:16/9}
 .intel-top-grid.focus-map{grid-template-columns:minmax(0,1fr) 0px 0px!important}.intel-top-grid.focus-map #livePanel,.intel-top-grid.focus-map .resize-handle{display:none}
 .intel-top-grid.focus-live{grid-template-columns:0px 0px minmax(0,1fr)!important}.intel-top-grid.focus-live #mapPanel,.intel-top-grid.focus-live .resize-handle{display:none}
-@media(max-width:800px){.intel-top-grid{grid-template-columns:1fr!important}.resize-handle{display:none}.intel-top-grid.focus-map #livePanel,.intel-top-grid.focus-live #mapPanel{display:none}.intel-top-grid.focus-map #mapPanel,.intel-top-grid.focus-live #livePanel{display:block}.channel-list{max-height:none}}
+@media(max-width:680px){.intel-top-grid{grid-template-columns:1fr!important}.resize-handle{display:none}.intel-top-grid.focus-map #livePanel,.intel-top-grid.focus-live #mapPanel{display:none}.intel-top-grid.focus-map #mapPanel,.intel-top-grid.focus-live #livePanel{display:block}.channel-list{max-height:none}}
 </style></head><body>
 <header><div class="brand"><div class="mark">G/</div><div><div class="eyebrow">OPEN-SOURCE INTELLIGENCE</div><h1>GEOPOLITICAL EARLY WARNING CENTER</h1></div></div><div class="header-right"><span class="live">SYSTEM ONLINE</span><span id="clock">--:--:-- UTC</span></div></header>
 <main><section class="intro"><div><div class="eyebrow">GLOBAL SITUATION MONITOR</div><h2>Threat & Event Overview</h2><p>Open-source reporting · Event discovery · Independent verification required</p></div><button class="primary" id="refresh">↻ Refresh intelligence</button></section>
@@ -76,13 +76,13 @@ document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()
 $('mapRefresh').addEventListener('click',loadMap);
 
 const channels={
- UCknLrEdhRCp1aegoMqRaCZg:{name:'DW News · Germany',url:'https://www.youtube.com/@dwnews/live'},
- UCQfwfsi5VrQ8yKZ-UWmAEFg:{name:'France 24 English · France',url:'https://www.youtube.com/@France24_en/live'},
- UCNye-wNBqNL5ZzHSJj3l8Bg:{name:'Al Jazeera English · Qatar',url:'https://www.youtube.com/@aljazeeraenglish/live'},
- UCoMdktPbSTixAyNGwb-UYkQ:{name:'Sky News · UK',url:'https://www.youtube.com/@SkyNews/live'},
- UCSrZ3UV4jOidv8ppoVuvW9Q:{name:'Euronews English · Europe',url:'https://www.youtube.com/@euronews/live'},
- UCSPEjw8F2nQDtmUKPFNF7_A:{name:'NHK World-Japan · Japan',url:'https://www.youtube.com/@NHKWORLDJAPAN/live'},
- UCIALMKvObZNtJ6AmdCLP7Lg:{name:'Bloomberg Television · Business',url:'https://www.youtube.com/@markets/live'}
+ 'UCknLrEdhRCp1aegoMqRaCZg':{name:'DW News · Germany',url:'https://www.youtube.com/@dwnews/live'},
+ 'UCQfwfsi5VrQ8yKZ-UWmAEFg':{name:'France 24 English · France',url:'https://www.youtube.com/@France24_en/live'},
+ 'UCNye-wNBqNL5ZzHSJj3l8Bg':{name:'Al Jazeera English · Qatar',url:'https://www.youtube.com/@aljazeeraenglish/live'},
+ 'UCoMdktPbSTixAyNGwb-UYkQ':{name:'Sky News · UK',url:'https://www.youtube.com/@SkyNews/live'},
+ 'UCSrZ3UV4jOidv8ppoVuvW9Q':{name:'Euronews English · Europe',url:'https://www.youtube.com/@euronews/live'},
+ 'UCSPEjw8F2nQDtmUKPFNF7_A':{name:'NHK World-Japan · Japan',url:'https://www.youtube.com/@NHKWORLDJAPAN/live'},
+ 'UCIALMKvObZNtJ6AmdCLP7Lg':{name:'Bloomberg Television · Business',url:'https://www.youtube.com/@markets/live'}
 };
 let channelIds=['UCknLrEdhRCp1aegoMqRaCZg'];
 function renderChannels(){
