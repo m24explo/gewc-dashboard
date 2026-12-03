@@ -158,16 +158,18 @@ function initMap(){
 function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.width(el.clientWidth).height(el.clientHeight)}
 function applyMapLabels(){
  if(!globeWorld)return;
- if(mapScope!=='nato'){globeWorld.labelsData([]);return}
- const labels=worldCountries.filter(f=>natoEuropeMembers.includes(countryName(f))||countryName(f)==='Russia').map(f=>{
-  const p=countryCenter(f);return {lat:p.lat,lng:p.lng,text:countryName(f),kind:countryName(f)==='Russia'?'russia':'country'};
+ // Every country receives a geographic label on every map tab.
+ const labels=worldCountries.map(f=>{
+  const name=countryName(f),p=countryCenter(f);
+  return {lat:p.lat,lng:p.lng,text:name,kind:name==='Russia'?'russia':name==='Ukraine'?'ukraine':'country'};
  });
- labels.push({lat:51.0,lng:8.0,text:'✦ NATO',kind:'nato'});
+ // One NATO insignia for the alliance area, only on the NATO / Russia view.
+ if(mapScope==='nato')labels.push({lat:51.0,lng:8.0,text:'✦ NATO',kind:'nato'});
  globeWorld.labelsData(labels)
   .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-  .labelSize(d=>d.kind==='nato'?1.15:0.62)
-  .labelColor(d=>d.kind==='russia'?'#ffd0d5':d.kind==='nato'?'#8ed8ff':'#f1f7ff')
-  .labelDotRadius(0).labelAltitude(0.012).labelResolution(4);
+  .labelSize(d=>d.kind==='nato'?1.0:0.42)
+  .labelColor(d=>d.kind==='russia'?'#ffb8c0':d.kind==='ukraine'?'#ffe39a':d.kind==='nato'?'#8ed8ff':'#e6f1fb')
+  .labelDotRadius(0).labelAltitude(0.008).labelResolution(3);
 }
 function applyMapScope(){
  if(!globeWorld||!worldCountries.length)return;
