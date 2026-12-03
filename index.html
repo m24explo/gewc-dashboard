@@ -44,7 +44,7 @@ async function showLocationArticles(feature,layer,name){
  if(!coords||coords.length<2)return;
  const lon=Number(coords[0]),lat=Number(coords[1]);
  layer.setPopupContent('<strong>'+safeText(name)+'</strong><br><span style="color:#91a2b7">Searching related reports…</span>');
- const near='near:'+lat.toFixed(4)+','+lon.toFixed(4)+',50';
+ const near='near:'+lat.toFixed(4)+','+lon.toFixed(4)+',50km';
  const query=(mapQueries[mapScope]||mapQueries.all)+' '+near;
  const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(query)+'&mode=ArtList&format=json&maxrecords=5&sort=DateDesc&timespan=24h';
  try{
