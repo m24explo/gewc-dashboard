@@ -109,7 +109,7 @@ function initMap(){
   .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
   .showAtmosphere(true).atmosphereColor('#4aa8d8').atmosphereAltitude(0.18)
   .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
-  .polygonCapColor(d=>intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
+  .polygonCapColor(d=>d.properties.gewcFocus?(countryName(d)==='Ukraine'?'rgba(255,38,58,0.84)':'rgba(190,35,55,0.48)'):intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
   .polygonSideColor(d=>d.properties.gewcSelected?'rgba(25,92,130,0.28)':'rgba(12,28,44,0.10)')
   .polygonStrokeColor(d=>d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(137,207,235,0.92)':'rgba(120,158,183,0.55)')
   .polygonAltitude(d=>d.properties.gewcConflictCount>0?0.014:d.properties.gewcSelected?0.009:0.002)
@@ -131,6 +131,11 @@ function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.wi
 function applyMapScope(){
  if(!globeWorld||!worldCountries.length)return;
  const allowed=regionCountries[mapScope];
+ worldCountries.forEach(f=>{
+  const n=countryName(f);
+  f.properties.gewcSelected=!allowed||allowed.includes(n);
+  f.properties.gewcFocus=mapScope==='ukraine'&&(n==='Ukraine'||n==='Russia');
+ });
  const visible=worldCountries.filter(f=>!allowed||allowed.includes(countryName(f)));
  const labels=visible.map(f=>{const p=countryCenter(f);return {name:countryName(f),lat:p.lat,lng:p.lng}});
  globeWorld.polygonsData(worldCountries).labelsData(labels);
