@@ -40,11 +40,11 @@
 @media(max-width:680px){#liveMap{height:420px;min-height:320px}.country-reports{grid-template-columns:1fr}}
 
 
-.country-flag-marker{width:auto;min-width:94px;height:29px;padding:4px 8px;display:flex;align-items:center;gap:7px;background:rgba(4,12,23,.94);border:1px solid rgba(165,210,240,.85);border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,.8),0 0 12px rgba(90,180,255,.28);transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
-.country-flag-marker .flag-art{display:block;width:25px;height:17px;border:1px solid rgba(255,255,255,.85);border-radius:1px;box-shadow:0 1px 3px #000;flex:0 0 auto}
-.country-flag-marker.flag-ua .flag-art{background:linear-gradient(to bottom,#0057b7 0 50%,#ffd700 50% 100%)}
-.country-flag-marker.flag-ru .flag-art{background:linear-gradient(to bottom,#fff 0 33.333%,#0039a6 33.333% 66.666%,#d52b1e 66.666% 100%)}
-.country-flag-marker .flag-name{font:700 9px/1 Arial,sans-serif;letter-spacing:1px;color:#f2f7fc}
+.country-flag-marker{width:20px;height:20px;padding:0;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.9))}
+.country-flag-marker .flag-art{display:flex;width:18px;height:18px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.95);border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.9);font:700 15px/1 Arial,sans-serif;color:#fff;flex:0 0 auto}
+.country-flag-marker.flag-nato .flag-art{background:#00529b;border-radius:50%;font-size:14px}
+.country-flag-marker.flag-ua .flag-art{width:23px;height:15px;border-radius:2px;background:linear-gradient(to bottom,#0057b7 0 50%,#ffd700 50% 100%)}
+.country-flag-marker.flag-ru .flag-art{width:23px;height:15px;border-radius:2px;background:linear-gradient(to bottom,#fff 0 33.333%,#0039a6 33.333% 66.666%,#d52b1e 66.666% 100%)}
 
 /* GEWC cinematic globe treatment */
 #mapPanel{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(10,22,38,.98),rgba(5,11,21,.98));border-color:#29445f;box-shadow:0 18px 55px rgba(0,0,0,.38),inset 0 1px 0 rgba(150,210,255,.07)}
@@ -143,7 +143,7 @@ function initMap(){
   .onPolygonClick(d=>showCountryArticles(countryName(d)))
   .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
   .labelsData([]).labelLat('lat').labelLng('lng').labelText(d=>mapScope==='ukraine'?(d.name==='Ukraine'?'UKRAINE':d.name==='Russia'?'RUSSIA':d.name):d.name).labelSize(d=>mapScope==='all'?0.42:0.68).labelDotRadius(0.10).labelColor(()=> '#f0f6ff').labelAltitude(0.014).labelResolution(2)
-  .htmlElementsData([]).htmlLat('lat').htmlLng('lng').htmlAltitude(()=>0.008).htmlElement(d=>{const el=document.createElement('div');el.className='country-flag-marker '+(d.name==='Ukraine'?'flag-ua':'flag-ru');el.title=d.name+' · '+d.group;const flag=document.createElement('span');flag.className='flag-art';const name=document.createElement('span');name.className='flag-name';name.textContent=d.name.toUpperCase();el.append(flag,name);el.setAttribute('aria-label',d.alt);return el;})
+  .htmlElementsData([]).htmlLat('lat').htmlLng('lng').htmlAltitude(()=>0.008).htmlElement(d=>{const el=document.createElement('div');const kind=d.group==='NATO'?'flag-nato':d.name==='Ukraine'?'flag-ua':'flag-ru';el.className='country-flag-marker '+kind;el.title=d.name+' · '+d.group;el.setAttribute('aria-label',d.name+' — '+d.alt);const flag=document.createElement('span');flag.className='flag-art';if(kind==='flag-nato'){flag.textContent='✥';}el.append(flag);return el;})
   .pointsData([]).ringsData([])
   .width(el.clientWidth).height(el.clientHeight);
  globeWorld.pointOfView(regionViews.all,0);
