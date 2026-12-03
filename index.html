@@ -146,10 +146,10 @@ function initMap(){
   .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
   .showAtmosphere(true).atmosphereColor('#28aaff').atmosphereAltitude(0.32)
   .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
-  .polygonCapColor(d=>d.properties.isConflictZone?'rgba(255,12,42,0.52)':mapScope==='ukraine'&&(countryName(d)==='Ukraine'||countryName(d)==='Russia')?'rgba(0,100,170,0.22)':d.properties.gewcAlliance==='nato'?'rgba(0,125,255,0.88)':d.properties.gewcAlliance==='russia'?'rgba(255,20,48,0.92)':intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
-  .polygonSideColor(d=>d.properties.isConflictZone?'rgba(255,18,48,0.68)':d.properties.gewcAlliance==='nato'?'rgba(0,135,255,0.76)':d.properties.gewcAlliance==='russia'?'rgba(255,20,45,0.76)':d.properties.gewcSelected?'rgba(0,105,175,0.34)':'rgba(12,28,44,0.10)')
-  .polygonStrokeColor(d=>d.properties.isConflictZone?'rgba(255,70,105,1)':d.properties.gewcAlliance==='nato'?'rgba(60,190,255,1)':d.properties.gewcAlliance==='russia'?'rgba(255,75,95,1)':d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(80,195,255,0.96)':'rgba(65,145,195,0.72)')
-  .polygonAltitude(d=>d.properties.isConflictZone?0.006:d.properties.gewcAlliance?0.008:d.properties.gewcConflictCount>0?0.007:d.properties.gewcSelected?0.005:0.001)
+  .polygonCapColor(d=>d.properties.isConflictGlow?'rgba(255,12,42,0.16)':d.properties.isConflictZone?'rgba(255,12,42,0.42)':mapScope==='ukraine'&&(countryName(d)==='Ukraine'||countryName(d)==='Russia')?'rgba(0,100,170,0.22)':d.properties.gewcAlliance==='nato'?'rgba(0,125,255,0.88)':d.properties.gewcAlliance==='russia'?'rgba(255,20,48,0.92)':intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
+  .polygonSideColor(d=>d.properties.isConflictGlow?'rgba(255,18,48,0.24)':d.properties.isConflictZone?'rgba(255,18,48,0.58)':d.properties.gewcAlliance==='nato'?'rgba(0,135,255,0.76)':d.properties.gewcAlliance==='russia'?'rgba(255,20,45,0.76)':d.properties.gewcSelected?'rgba(0,105,175,0.34)':'rgba(12,28,44,0.10)')
+  .polygonStrokeColor(d=>d.properties.isConflictGlow?'rgba(255,70,105,0.58)':d.properties.isConflictZone?'rgba(255,70,105,1)':d.properties.gewcAlliance==='nato'?'rgba(60,190,255,1)':d.properties.gewcAlliance==='russia'?'rgba(255,75,95,1)':d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(80,195,255,0.96)':'rgba(65,145,195,0.72)')
+  .polygonAltitude(d=>d.properties.isConflictGlow?0.003:d.properties.isConflictZone?0.006:d.properties.gewcAlliance?0.008:d.properties.gewcConflictCount>0?0.007:d.properties.gewcSelected?0.005:0.001)
   .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(countryName(d))+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><span style="color:#ff6575">'+(p.gewcConflictCount||0)+' conflict-related reports</span><br><small>Click for related reports</small></div>'})
   .onPolygonClick(d=>showCountryArticles(countryName(d)))
   .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
@@ -163,14 +163,18 @@ function initMap(){
 function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.width(el.clientWidth).height(el.clientHeight)}
 function mapPolygons(){
  if(mapScope!=='ukraine')return worldCountries;
- // Approximate geographic highlight over eastern/south-eastern Ukraine.
- const conflictZone={type:'Feature',properties:{ADMIN:'Approximate eastern Ukraine conflict belt',isConflictZone:true},geometry:{type:'Polygon',coordinates:[[
-  [36.05,49.05],[36.55,49.18],[37.15,49.12],[37.72,48.98],[38.18,48.78],
-  [38.62,48.60],[39.08,48.30],[39.22,47.92],[39.02,47.58],[38.66,47.32],
-  [38.20,47.18],[37.72,47.22],[37.28,47.36],[36.90,47.54],[36.55,47.82],
-  [36.28,48.12],[36.08,48.52],[36.05,49.05]
+ // Stylized, approximate eastern/southern Ukraine conflict belt; not incident coordinates.
+ const outerGlow={type:'Feature',properties:{ADMIN:'Approximate conflict belt glow',isConflictGlow:true},geometry:{type:'Polygon',coordinates:[[
+  [32.9,51.0],[34.0,51.4],[35.2,51.5],[36.5,51.2],[37.8,50.8],[39.3,50.0],
+  [40.3,49.1],[40.4,48.1],[39.8,47.1],[39.0,46.4],[37.8,46.2],[36.5,46.3],
+  [35.3,46.6],[34.2,47.1],[33.5,47.9],[33.1,48.8],[32.9,51.0]
  ]]}};
- return worldCountries.concat([conflictZone]);
+ const conflictZone={type:'Feature',properties:{ADMIN:'Approximate eastern Ukraine conflict belt',isConflictZone:true},geometry:{type:'Polygon',coordinates:[[
+  [35.0,50.1],[36.0,50.2],[37.0,50.0],[38.1,49.6],[39.1,49.0],[39.7,48.3],
+  [39.6,47.5],[39.0,46.9],[38.1,46.6],[37.1,46.7],[36.2,47.0],[35.5,47.5],
+  [35.1,48.2],[34.9,49.1],[35.0,50.1]
+ ]]}};
+ return worldCountries.concat([outerGlow,conflictZone]);
 }
 function applyMapLabels(){
  if(!globeWorld)return;
@@ -183,7 +187,7 @@ function applyMapLabels(){
  if(mapScope==='nato')labels.push({lat:51.0,lng:8.0,text:'✦ NATO',kind:'nato'});
  globeWorld.labelsData(labels)
   .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-  .labelSize(d=>d.kind==='nato'?1.0:0.42)
+  .labelSize(d=>d.kind==='nato'?1.0:0.50)
   .labelColor(d=>d.kind==='russia'?'#ffb8c0':d.kind==='ukraine'?'#ffe39a':d.kind==='nato'?'#8ed8ff':'#e6f1fb')
   .labelDotRadius(0).labelAltitude(0.008).labelResolution(3);
 }
