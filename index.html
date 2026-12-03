@@ -62,20 +62,28 @@ async function refresh(){ $('feedstatus').textContent='LOADING';$('feeddetail').
 const mapQueries={all:'(Ukraine OR Russia OR NATO OR Taiwan OR Israel OR Iran OR "South China Sea" OR missile OR drone OR "military escalation" OR "critical infrastructure")',ukraine:'(Ukraine OR Russia OR Crimea OR Donbas OR Black Sea)',nato:'(NATO OR "Article 5" OR "Eastern flank" OR "Baltic states" OR military)',middleeast:'(Israel OR Iran OR Lebanon OR Gaza OR "Red Sea" OR Yemen OR Syria)',taiwan:'(Taiwan OR "Taiwan Strait" OR "South China Sea" OR China)',energy:'("critical infrastructure" OR energy OR pipeline OR "undersea cable" OR power grid OR sabotage)'};
 let globeWorld=null,worldCountries=[],mapScope='all',countryArticleCache={};
 
-const worldGeoUrl='https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson';
-const countryAliases={
- 'United States':['United States','U.S.','US','America'],'United Kingdom':['United Kingdom','Britain','British','UK'],
- 'Russia':['Russia','Russian'],'Ukraine':['Ukraine'],'Iran':['Iran'],'Israel':['Israel'],'South Korea':['South Korea'],
- 'North Korea':['North Korea'],'Taiwan':['Taiwan'],'China':['China','Chinese'],'Türkiye':['Türkiye','Turkey'],
- 'Czechia':['Czechia','Czech Republic'],'Myanmar':['Myanmar','Burma'],'Democratic Republic of the Congo':['DR Congo','Congo'],
- 'United Arab Emirates':['UAE','United Arab Emirates'],'Syria':['Syria'],'Lebanon':['Lebanon'],'Palestine':['Palestine','Gaza'],
- 'Moldova':['Moldova'],'Belarus':['Belarus'],'Poland':['Poland'],'Germany':['Germany'],'France':['France'],
- 'Romania':['Romania'],'Japan':['Japan'],'India':['India'],'Pakistan':['Pakistan'],'Saudi Arabia':['Saudi Arabia']
+
+const worldGeoUrl='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
+const countryAliases={'United States':['United States','U.S.','US','America'],'United Kingdom':['United Kingdom','Britain','British','UK'],'Russia':['Russia','Russian'],'Ukraine':['Ukraine'],'Iran':['Iran'],'Israel':['Israel'],'South Korea':['South Korea'],'North Korea':['North Korea'],'Taiwan':['Taiwan'],'China':['China','Chinese'],'Türkiye':['Türkiye','Turkey'],'Czechia':['Czechia','Czech Republic'],'Myanmar':['Myanmar','Burma'],'Democratic Republic of the Congo':['DR Congo','Congo'],'United Arab Emirates':['UAE','United Arab Emirates'],'Syria':['Syria'],'Lebanon':['Lebanon'],'Palestine':['Palestine','Gaza'],'Moldova':['Moldova'],'Poland':['Poland'],'Germany':['Germany'],'France':['France'],'Romania':['Romania'],'Japan':['Japan'],'India':['India'],'Pakistan':['Pakistan'],'Saudi Arabia':['Saudi Arabia']};
+const regionCountries={
+ all:null,
+ ukraine:['Ukraine','Russia','Belarus','Poland','Romania','Moldova','Hungary','Slovakia','Lithuania','Latvia','Estonia','Finland','Georgia','Türkiye'],
+ nato:['Iceland','Norway','Denmark','United Kingdom','France','Germany','Belgium','Netherlands','Luxembourg','Portugal','Spain','Italy','Greece','Türkiye','Poland','Czechia','Slovakia','Hungary','Romania','Bulgaria','Estonia','Latvia','Lithuania','Finland','Sweden','Albania','Croatia','Montenegro','North Macedonia','Slovenia','Canada','United States','Russia','Ukraine','Belarus','Moldova','Georgia'],
+ middleeast:['Türkiye','Cyprus','Syria','Lebanon','Israel','Palestine','Jordan','Iraq','Iran','Kuwait','Saudi Arabia','Bahrain','Qatar','United Arab Emirates','Oman','Yemen','Egypt'],
+ taiwan:['China','Taiwan','Japan','South Korea','North Korea','Philippines','Vietnam','Laos','Cambodia','Thailand','Malaysia','Singapore','Indonesia','Brunei','Myanmar','India','Pakistan','Bangladesh','Sri Lanka','Australia'],
+ energy:null
 };
+const regionViews={all:{lat:24,lng:12,altitude:2.35},ukraine:{lat:49,lng:31,altitude:1.35},nato:{lat:53,lng:18,altitude:1.65},middleeast:{lat:27,lng:43,altitude:1.65},taiwan:{lat:24,lng:123,altitude:1.65},energy:{lat:25,lng:30,altitude:2.15}};
+function countryName(f){return f.properties.ADMIN||f.properties.name||f.properties.NAME||'Unknown'}
 function countryTerms(name){return countryAliases[name]||[name]}
 function headlineMentions(country,items){const terms=countryTerms(country).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));const re=new RegExp('(^|[^a-z])('+terms.join('|')+')([^a-z]|$)','i');return items.filter(a=>re.test(a.title||''))}
-function countryCenter(f){const b=f.bbox;if(b&&b.length===4)return {lng:(b[0]+b[2])/2,lat:(b[1]+b[3])/2};return {lng:0,lat:0}}
-function intensityColor(n){return n>=4?'rgba(255,77,91,0.78)':n>=2?'rgba(255,176,77,0.68)':n===1?'rgba(82,188,216,0.55)':'rgba(18,43,65,0.18)'}
+function countryCenter(f){
+ const b=f.bbox;if(b&&b.length===4)return {lng:(b[0]+b[2])/2,lat:(b[1]+b[3])/2};
+ let minX=180,maxX=-180,minY=90,maxY=-90;
+ const walk=v=>{if(Array.isArray(v)&&typeof v[0]==='number'&&typeof v[1]==='number'){minX=Math.min(minX,v[0]);maxX=Math.max(maxX,v[0]);minY=Math.min(minY,v[1]);maxY=Math.max(maxY,v[1])}else if(Array.isArray(v))v.forEach(walk)};
+ walk(f.geometry.coordinates);return {lng:(minX+maxX)/2,lat:(minY+maxY)/2};
+}
+function intensityColor(n,selected){if(!selected)return 'rgba(11,25,40,0.12)';return n>=4?'rgba(255,77,91,0.82)':n>=2?'rgba(255,176,77,0.72)':n===1?'rgba(82,188,216,0.62)':'rgba(24,62,91,0.48)'}
 function initMap(){
  const el=$('liveMap');if(!window.Globe){$('mapStatus').textContent='3D globe library unavailable';return}
  globeWorld=Globe()(el)
@@ -84,50 +92,66 @@ function initMap(){
   .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
   .showAtmosphere(true).atmosphereColor('#4aa8d8').atmosphereAltitude(0.18)
   .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
-  .polygonCapColor(d=>intensityColor(d.properties.gewcCount||0))
-  .polygonSideColor(()=> 'rgba(25,92,130,0.16)')
-  .polygonStrokeColor(d=>(d.properties.gewcCount||0)>=2?'rgba(255,135,105,0.85)':'rgba(104,160,190,0.34)')
-  .polygonAltitude(d=>(d.properties.gewcCount||0)>=2?0.012:0.003)
-  .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(p.ADMIN)+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><small>Click for related reports</small></div>'})
-  .onPolygonClick((d)=>showCountryArticles(d.properties.ADMIN))
+  .polygonCapColor(d=>intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected))
+  .polygonSideColor(d=>d.properties.gewcSelected?'rgba(25,92,130,0.28)':'rgba(12,28,44,0.10)')
+  .polygonStrokeColor(d=>d.properties.gewcSelected?'rgba(137,207,235,0.92)':'rgba(120,158,183,0.55)')
+  .polygonAltitude(d=>d.properties.gewcSelected?0.009:0.002)
+  .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(countryName(d))+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><small>Click for related reports</small></div>'})
+  .onPolygonClick(d=>showCountryArticles(countryName(d)))
   .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
-  .pointsData([]).pointLat('lat').pointLng('lng').pointAltitude(d=>0.018)
-  .pointRadius(d=>Math.min(0.45,0.13+0.07*d.count))
-  .pointColor(d=>d.count>=4?'#ff6677':d.count>=2?'#f4bd63':'#62d5e8')
-  .pointLabel(d=>'<b>'+safeText(d.name)+'</b><br>'+d.count+' matching headlines<br><small>Click for reports</small>')
-  .onPointClick(d=>showCountryArticles(d.name))
-  .ringsData([]).ringLat('lat').ringLng('lng').ringColor(d=>d.count>=4?'rgba(255,80,100,0.8)':'rgba(244,189,99,0.7)')
-  .ringMaxRadius(d=>1.5+d.count).ringPropagationSpeed(1.2).ringRepeatPeriod(1400)
+  .labelsData([]).labelLat('lat').labelLng('lng').labelText('name').labelSize(d=>mapScope==='all'?0.42:0.68).labelDotRadius(0.10).labelColor(()=> '#f0f6ff').labelAltitude(0.014).labelResolution(2)
+  .pointsData([]).pointLat('lat').pointLng('lng').pointAltitude(()=>0.02)
+  .pointRadius(d=>Math.min(0.45,0.13+0.07*d.count)).pointColor(d=>d.count>=4?'#ff6677':d.count>=2?'#f4bd63':'#62d5e8')
+  .pointLabel(d=>'<b>'+safeText(d.name)+'</b><br>'+d.count+' matching headlines<br><small>Click for reports</small>').onPointClick(d=>showCountryArticles(d.name))
+  .ringsData([]).ringLat('lat').ringLng('lng').ringColor(d=>d.count>=4?'rgba(255,80,100,0.8)':'rgba(244,189,99,0.7)').ringMaxRadius(d=>1.5+d.count).ringPropagationSpeed(1.2).ringRepeatPeriod(1400)
   .width(el.clientWidth).height(el.clientHeight);
- globeWorld.pointOfView({lat:30,lng:18,altitude:2.25},0);
- globeWorld.controls().autoRotate=true;globeWorld.controls().autoRotateSpeed=0.28;
- globeWorld.controls().enableDamping=true;
+ globeWorld.pointOfView(regionViews.all,0);
+ globeWorld.controls().autoRotate=true;globeWorld.controls().autoRotateSpeed=0.22;globeWorld.controls().enableDamping=true;
  window.addEventListener('resize',resizeGlobe);
  loadMap();
 }
 function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.width(el.clientWidth).height(el.clientHeight)}
+function applyMapScope(){
+ if(!globeWorld||!worldCountries.length)return;
+ const allowed=regionCountries[mapScope];
+ const visible=worldCountries.filter(f=>!allowed||allowed.includes(countryName(f)));
+ const labels=visible.map(f=>{const p=countryCenter(f);return {name:countryName(f),lat:p.lat,lng:p.lng}});
+ globeWorld.polygonsData(worldCountries).labelsData(labels);
+ globeWorld.pointOfView(regionViews[mapScope]||regionViews.all,900);
+}
 async function loadMap(){
- $('mapStatus').textContent='Loading country mentions…';
- const q=mapQueries[mapScope]||mapQueries.all;
- const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(q)+'&mode=ArtList&format=json&maxrecords=75&sort=DateDesc&timespan=24h';
+ $('mapStatus').textContent='Loading country borders…';
  try{
-  const [worldRes,newsRes]=await Promise.all([fetch(worldGeoUrl),fetch(url)]);
-  if(!worldRes.ok)throw Error('World borders HTTP '+worldRes.status);
-  if(!newsRes.ok)throw Error('News API HTTP '+newsRes.status);
-  const worldData=await worldRes.json(),newsData=await newsRes.json();
-  if(!Array.isArray(worldData.features))throw Error('Country boundaries unavailable');
-  const items=(newsData.articles||[]).filter(a=>a.title&&a.url);
-  worldCountries=worldData.features.filter(f=>f.properties&&f.properties.ADMIN&&f.properties.ADMIN!=='Antarctica');
-  const points=[];
-  worldCountries.forEach(f=>{
-   const name=f.properties.ADMIN,matched=headlineMentions(name,items),count=matched.length;
-   f.properties.gewcCount=count;f.properties.gewcArticles=matched;
-   if(count){const center=countryCenter(f);points.push({name,count,lat:center.lat,lng:center.lng,articles:matched})}
-  });
-  globeWorld.polygonsData(worldCountries).pointsData(points).ringsData(points.filter(p=>p.count>=2));
-  $('mapStatus').textContent=items.length+' reports · '+points.length+' countries mentioned · 24h';
-  $('mapDetail').innerHTML='<span style="color:#91a2b7">Country shading reflects matching country names in article headlines, not confirmed incident locations. Select a highlighted country to inspect reports.</span>';
- }catch(e){$('mapStatus').textContent='Map data unavailable: '+e.message;$('mapDetail').textContent='The 3D globe is available, but its country/news data could not be loaded. Try Update map.'}
+  if(!worldCountries.length){
+   let worldRes;
+   try{worldRes=await fetch(worldGeoUrl)}catch(e){throw Error('Country boundary source unreachable')}
+   if(!worldRes.ok)throw Error('Country boundaries HTTP '+worldRes.status);
+   const worldData=await worldRes.json();
+   if(!Array.isArray(worldData.features))throw Error('Country boundary file has no features');
+   worldCountries=worldData.features.filter(f=>f.properties&&countryName(f)!=='Antarctica');
+   worldCountries.forEach(f=>{f.properties.gewcCount=0;f.properties.gewcSelected=true});
+  }
+  applyMapScope();
+  $('mapStatus').textContent='Country borders loaded · fetching GEWC reports…';
+  const q=mapQueries[mapScope]||mapQueries.all;
+  const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(q)+'&mode=ArtList&format=json&maxrecords=75&sort=DateDesc&timespan=24h';
+  try{
+   const newsRes=await fetch(url);if(!newsRes.ok)throw Error('GDELT HTTP '+newsRes.status);
+   const newsData=await newsRes.json();const items=(newsData.articles||[]).filter(a=>a.title&&a.url);
+   const allowed=regionCountries[mapScope],points=[];
+   worldCountries.forEach(f=>{
+    const name=countryName(f),selected=!allowed||allowed.includes(name),matched=headlineMentions(name,items),count=matched.length;
+    f.properties.gewcCount=count;f.properties.gewcSelected=selected;
+    if(selected&&count){const center=countryCenter(f);points.push({name,count,lat:center.lat,lng:center.lng})}
+   });
+   globeWorld.polygonsData(worldCountries).pointsData(points).ringsData(points.filter(p=>p.count>=2));
+   $('mapStatus').textContent=items.length+' reports · '+points.length+' countries mentioned · 24h';
+   $('mapDetail').innerHTML='<span style="color:#91a2b7">Country borders and labels are shown for the selected region. Country shading reflects mentions in headlines, not confirmed incident locations.</span>';
+  }catch(newsError){
+   $('mapStatus').textContent='Borders ready · news feed unavailable: '+newsError.message;
+   $('mapDetail').innerHTML='<span style="color:#ffbd75">The globe and country borders are available. GDELT could not provide news data; use Update map to retry.</span>';
+  }
+ }catch(e){$('mapStatus').textContent='Map data unavailable: '+e.message;$('mapDetail').textContent='Country boundaries could not be loaded. Try Update map.'}
 }
 async function showCountryArticles(country){
  const detail=$('mapDetail');detail.innerHTML='<b>'+safeText(country)+'</b> · Loading related reports…';
