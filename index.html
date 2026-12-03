@@ -70,7 +70,8 @@ async function showLocationArticles(feature,layer,name){
   layer.setPopupContent('<div style="min-width:230px;max-width:330px"><strong>'+safeText(name)+'</strong><p style="color:#91a2b7;margin:4px 0">Nearby coverage · 50 km · last 24h</p><ul style="padding-left:17px;margin:6px 0">'+links+'</ul><small style="color:#91a2b7">Media-location association; not proof of an incident at this point.</small></div>');
  }catch(e){layer.setPopupContent('<strong>'+safeText(name)+'</strong><p style="color:#91a2b7">Could not load related reports: '+safeText(e.message)+'</p>')}
 }
-\nfunction safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-map]').forEach(x=>x.classList.remove('active'));b.classList.add('active');mapScope=b.dataset.map;loadMap()}));
 $('mapRefresh').addEventListener('click',loadMap);
 
@@ -100,5 +101,6 @@ splitter.addEventListener('pointermove',e=>{if(!resizing)return;const rect=docum
 function stopResize(){resizing=false;splitter.classList.remove('dragging')}
 splitter.addEventListener('pointerup',stopResize);splitter.addEventListener('pointercancel',stopResize);
 splitter.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const grid=document.querySelector('.intel-top-grid'),v=parseFloat(getComputedStyle(grid).getPropertyValue('--map-fr'))||68,n=Math.max(35,Math.min(80,v+(e.key==='ArrowRight'?3:-3)));setPanelRatio(n,100-n)}});
-\nfunction clock(){$('clock').textContent=new Date().toISOString().slice(11,19)+' UTC'}$('refresh').addEventListener('click',refresh);['search','priorityFilter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));$('region').addEventListener('change',refresh);clock();setInterval(clock,1000);refresh();setInterval(refresh,300000);initMap();setInterval(loadMap,900000);
+
+function clock(){$('clock').textContent=new Date().toISOString().slice(11,19)+' UTC'}$('refresh').addEventListener('click',refresh);['search','priorityFilter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));$('region').addEventListener('change',refresh);clock();setInterval(clock,1000);refresh();setInterval(refresh,300000);initMap();setInterval(loadMap,900000);
 </script></body></html>
