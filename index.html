@@ -186,15 +186,16 @@ async function loadMap(){
    const newsData=await cacheRes.json();const allItems=(newsData.articles||[]).filter(a=>a.title&&a.url);
    const scopedTerms={all:[],ukraine:['ukraine','russia','crimea','donbas','black sea'],nato:['nato','article 5','eastern flank','baltic','europe','russia'],middleeast:['israel','iran','lebanon','gaza','red sea','yemen','syria'],taiwan:['taiwan','taiwan strait','south china sea','china'],energy:['critical infrastructure','energy','pipeline','undersea cable','power grid','sabotage','cyber']};
    const wanted=scopedTerms[mapScope]||[];const items=wanted.length?allItems.filter(a=>wanted.some(t=>(a.title+' '+(a.domain||'')).toLowerCase().includes(t))):allItems;
-   const allowed=regionCountries[mapScope],points=[];
+   const allowed=regionCountries[mapScope];let mentionedCountries=0;
    worldCountries.forEach(f=>{
     const name=countryName(f),selected=!allowed||allowed.includes(name),matched=headlineMentions(name,items),conflicts=conflictMentions(name,items),count=matched.length;
     const monitoredConflictZone=mapScope==='ukraine'&&name==='Ukraine';
     f.properties.gewcCount=count;f.properties.gewcConflictCount=Math.max(conflicts.length,monitoredConflictZone?1:0);f.properties.gewcSelected=selected;
-    if(selected&&(count||f.properties.gewcConflictCount>0)){const center=countryCenter(f);points.push({name,count:Math.max(count,f.properties.gewcConflictCount),lat:center.lat,lng:center.lng})}
+    if(selected&&(count||f.properties.gewcConflictCount>0))mentionedCountries++;
    });
-   globeWorld.polygonsData(worldCountries).pointsData(points).ringsData(points.filter(p=>p.count>=2));
-   $('mapStatus').textContent=items.length+' reports · '+points.length+' countries mentioned · 24h';
+   const conflictZone={type:'Feature',properties:{ADMIN:'Eastern Ukraine conflict focus',isConflictZone:true},geometry:{type:'Polygon',coordinates:[[[35.0,49.2],[36.0,49.4],[37.2,49.2],[38.1,48.8],[39.0,48.5],[39.4,47.8],[39.0,47.1],[38.4,46.6],[37.5,46.5],[36.6,46.7],[35.8,47.0],[35.2,47.7],[34.9,48.5],[35.0,49.2]]]}};
+   globeWorld.polygonsData(mapScope==='ukraine'?worldCountries.concat([conflictZone]):worldCountries).pointsData([]).ringsData([]);
+   $('mapStatus').textContent=items.length+' reports · '+mentionedCountries+' countries mentioned · 24h';
    $('mapDetail').innerHTML='<span style="color:#91a2b7">Country borders and labels are shown for the selected region. Red = conflict-related headlines mentioning that country; amber = other news mentions. These are media signals, not verified incident coordinates.</span>';
   }catch(newsError){
    $('mapStatus').textContent='Borders ready · news feed unavailable: '+newsError.message;
