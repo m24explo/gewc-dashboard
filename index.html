@@ -150,11 +150,12 @@ async function loadMap(){
   }
   applyMapScope();
   $('mapStatus').textContent='Country borders loaded · fetching GEWC reports…';
-  const q=mapQueries[mapScope]||mapQueries.all;
-  const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(q)+'&mode=ArtList&format=json&maxrecords=75&sort=DateDesc&timespan=24h';
   try{
-   const newsRes=await fetch(url);if(!newsRes.ok)throw Error('GDELT HTTP '+newsRes.status);
-   const newsData=await newsRes.json();const items=(newsData.articles||[]).filter(a=>a.title&&a.url);
+   const cacheRes=await fetch('./data/gdelt-feed.json?ts='+Date.now(),{cache:'no-store'});
+   if(!cacheRes.ok)throw Error('Scheduled GDELT cache unavailable (HTTP '+cacheRes.status+')');
+   const newsData=await cacheRes.json();const allItems=(newsData.articles||[]).filter(a=>a.title&&a.url);
+   const scopedTerms={all:[],ukraine:['ukraine','russia','crimea','donbas','black sea'],nato:['nato','article 5','eastern flank','baltic','europe','russia'],middleeast:['israel','iran','lebanon','gaza','red sea','yemen','syria'],taiwan:['taiwan','taiwan strait','south china sea','china'],energy:['critical infrastructure','energy','pipeline','undersea cable','power grid','sabotage','cyber']};
+   const wanted=scopedTerms[mapScope]||[];const items=wanted.length?allItems.filter(a=>wanted.some(t=>(a.title+' '+(a.domain||'')).toLowerCase().includes(t))):allItems;
    const allowed=regionCountries[mapScope],points=[];
    worldCountries.forEach(f=>{
     const name=countryName(f),selected=!allowed||allowed.includes(name),matched=headlineMentions(name,items),conflicts=conflictMentions(name,items),count=matched.length;
