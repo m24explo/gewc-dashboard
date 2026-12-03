@@ -53,7 +53,7 @@
 .map-filter.active{box-shadow:0 0 15px rgba(98,213,232,.16)}
 .map-legend{padding:9px 11px;border:1px solid rgba(75,120,160,.22);border-radius:8px;background:rgba(7,16,28,.62)}
 @media(max-width:680px){#liveMap{height:430px;min-height:340px}}
-</style></head><body>
+.country-flag-marker{width:38px;height:27px;border:1px solid rgba(255,255,255,.98);box-shadow:0 0 0 2px rgba(5,14,25,.82),0 0 20px rgba(100,190,255,.72)}</style></head><body>
 <header><div class="brand"><div class="mark">G/</div><div><div class="eyebrow">OPEN-SOURCE INTELLIGENCE</div><h1>GEOPOLITICAL EARLY WARNING CENTER</h1></div></div><div class="header-right"><span class="live">SYSTEM ONLINE</span><span id="clock">--:--:-- UTC</span></div></header>
 <main><section class="intro"><div><div class="eyebrow">GLOBAL SITUATION MONITOR</div><h2>Threat & Event Overview</h2><p>Open-source reporting · Event discovery · Independent verification required</p></div><button class="primary" id="refresh">↻ Refresh intelligence</button></section>
 <section class="metrics"><div class="metric"><small>ARTICLES LOADED</small><strong id="total">—</strong><span class="sub">Current query results</span></div><div class="metric"><small>LAST UPDATE</small><strong id="updated" style="font-size:19px">—</strong><span class="sub">Browser local time</span></div><div class="metric"><small>HIGH-PRIORITY KEYWORDS</small><strong id="priority">—</strong><span class="sub">Keyword matches, not confirmed threats</span></div><div class="metric"><small>FEED STATUS</small><strong id="feedstatus" style="font-size:19px">STANDBY</strong><span class="sub" id="feeddetail">Waiting for first fetch</span></div></section>
@@ -128,10 +128,10 @@ function initMap(){
   .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
   .showAtmosphere(true).atmosphereColor('#42bfff').atmosphereAltitude(0.25)
   .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
-  .polygonCapColor(d=>d.properties.gewcAlliance==='nato'?'rgba(0,105,210,0.82)':d.properties.gewcAlliance==='russia'?'rgba(235,35,52,0.86)':d.properties.gewcFocus?(countryName(d)==='Ukraine'?'rgba(255,28,48,0.94)':'rgba(190,35,55,0.58)'):intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
-  .polygonSideColor(d=>d.properties.gewcAlliance==='nato'?'rgba(0,110,220,0.58)':d.properties.gewcAlliance==='russia'?'rgba(180,20,35,0.60)':d.properties.gewcFocus&&countryName(d)==='Ukraine'?'rgba(255,28,48,0.72)':d.properties.gewcSelected?'rgba(25,92,130,0.28)':'rgba(12,28,44,0.10)')
-  .polygonStrokeColor(d=>d.properties.gewcAlliance==='nato'?'rgba(110,205,255,1)':d.properties.gewcAlliance==='russia'?'rgba(255,100,115,1)':d.properties.gewcFocus&&countryName(d)==='Ukraine'?'rgba(255,85,100,1)':d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(137,207,235,0.92)':'rgba(120,158,183,0.55)')
-  .polygonAltitude(d=>d.properties.gewcAlliance?0.016:d.properties.gewcFocus&&countryName(d)==='Ukraine'?0.022:d.properties.gewcConflictCount>0?0.014:d.properties.gewcSelected?0.009:0.002)
+  .polygonCapColor(d=>d.properties.gewcAlliance==='nato'?'rgba(0,105,210,0.82)':d.properties.gewcAlliance==='russia'?'rgba(235,35,52,0.86)':d.properties.isConflictZone?'rgba(255,24,42,0.94)':intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
+  .polygonSideColor(d=>d.properties.gewcAlliance==='nato'?'rgba(0,110,220,0.58)':d.properties.gewcAlliance==='russia'?'rgba(180,20,35,0.60)':d.properties.gewcSelected?'rgba(25,92,130,0.28)':'rgba(12,28,44,0.10)')
+  .polygonStrokeColor(d=>d.properties.gewcAlliance==='nato'?'rgba(110,205,255,1)':d.properties.gewcAlliance==='russia'?'rgba(255,100,115,1)':d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(137,207,235,0.92)':'rgba(120,158,183,0.55)')
+  .polygonAltitude(d=>d.properties.isConflictZone?0.035:d.properties.gewcAlliance?0.016:d.properties.gewcConflictCount>0?0.014:d.properties.gewcSelected?0.009:0.002)
   .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(countryName(d))+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><span style="color:#ff6575">'+(p.gewcConflictCount||0)+' conflict-related reports</span><br><small>Click for related reports</small></div>'})
   .onPolygonClick(d=>showCountryArticles(countryName(d)))
   .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
@@ -159,13 +159,14 @@ function applyMapScope(){
    flagMarkers.push({name:n,lat:center.lat,lng:center.lng,image:isRussia?russiaFlagUrl:natoFlagUrl,alt:isRussia?'Russian flag':'NATO flag',group:isRussia?'Russia':'NATO'});
   }
   if(mapScope==='ukraine'&&(n==='Ukraine'||n==='Russia')){
-   const center=countryCenter(f),isUkraine=n==='Ukraine';
+   const center=n==='Ukraine'?{lat:49.1,lng:31.2}:{lat:55.8,lng:38.2},isUkraine=n==='Ukraine';
    flagMarkers.push({name:n,lat:center.lat,lng:center.lng,image:isUkraine?ukraineFlagUrl:russiaFlagUrl,alt:isUkraine?'Ukrainian flag':'Russian flag',group:isUkraine?'Ukraine':'Russia'});
   }
  });
  const visible=worldCountries.filter(f=>!allowed||allowed.includes(countryName(f)));
  const labels=visible.map(f=>{const p=countryCenter(f);return {name:countryName(f),lat:p.lat,lng:p.lng}});
- globeWorld.polygonsData(worldCountries).labelsData(labels).htmlElementsData(flagMarkers);
+ const conflictZone={type:'Feature',properties:{ADMIN:'Eastern Ukraine conflict focus',isConflictZone:true},geometry:{type:'Polygon',coordinates:[[[36.0,48.8],[37.4,48.5],[38.4,48.0],[39.0,47.5],[38.6,46.8],[37.8,46.5],[36.7,46.6],[35.8,47.1],[35.2,47.8],[35.4,48.4],[36.0,48.8]]]}};
+ globeWorld.polygonsData(mapScope==='ukraine'?worldCountries.concat([conflictZone]):worldCountries).labelsData(labels).htmlElementsData(flagMarkers);
  globeWorld.pointOfView(regionViews[mapScope]||regionViews.all,900);
 }
 async function loadMap(){
