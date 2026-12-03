@@ -14,7 +14,7 @@
 @media(max-width:800px){.intel-top-grid{grid-template-columns:1fr}.intel-top-grid #liveMap{height:440px}.support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.support-grid{grid-template-columns:1fr}.intel-top-grid #liveMap{height:360px}}
 
-.intel-top-grid{--map-fr:68;--live-fr:32;grid-template-columns:minmax(0,calc(var(--map-fr) * 1fr)) 8px minmax(280px,calc(var(--live-fr) * 1fr))}
+.intel-top-grid{--map-fr:68fr;--live-fr:32fr;grid-template-columns:minmax(0,var(--map-fr)) 8px minmax(280px,var(--live-fr))}
 .resize-handle{cursor:col-resize;border-radius:8px;background:linear-gradient(180deg,transparent,#29445d 18%,#29445d 82%,transparent);position:relative;touch-action:none}
 .resize-handle:after{content:"⋮";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#8aa6bd;font-size:16px}
 .resize-handle:hover,.resize-handle.dragging{background:#62d5e8}
@@ -92,7 +92,7 @@ function renderChannels(){
 }
 $('addChannel').addEventListener('click',()=>{if(channelIds.length>=7)return;channelIds.push($('channelAddSelect').value);renderChannels()});
 renderChannels();
-function setPanelRatio(mapPct,livePct){const grid=document.querySelector('.intel-top-grid');grid.style.setProperty('--map-fr',mapPct);grid.style.setProperty('--live-fr',livePct);grid.classList.remove('focus-map','focus-live');if(map)setTimeout(()=>map.invalidateSize(),100)}
+function setPanelRatio(mapPct,livePct){const grid=document.querySelector('.intel-top-grid');grid.style.setProperty('--map-fr',mapPct+'fr');grid.style.setProperty('--live-fr',livePct+'fr');grid.classList.remove('focus-map','focus-live');if(map)setTimeout(()=>map.invalidateSize(),100)}
 $('mapExpand').addEventListener('click',()=>{const grid=document.querySelector('.intel-top-grid');if(grid.classList.contains('focus-map'))setPanelRatio(68,32);else{grid.classList.remove('focus-live');grid.classList.add('focus-map');setTimeout(()=>map&&map.invalidateSize(),100)}});
 $('liveExpand').addEventListener('click',()=>{const grid=document.querySelector('.intel-top-grid');if(grid.classList.contains('focus-live'))setPanelRatio(68,32);else{grid.classList.remove('focus-map');grid.classList.add('focus-live')}});
 const splitter=$('panelSplitter');let resizing=false;
