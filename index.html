@@ -78,7 +78,7 @@
 <div class="toolbar"><input id="search" placeholder="Search headlines, sources, countries…"><select id="region"><option value="all">All monitored themes</option><option value="ukraine">Russia–Ukraine</option><option value="nato">NATO & Europe</option><option value="middleeast">Middle East</option><option value="taiwan">China–Taiwan</option><option value="energy">Energy & infrastructure</option></select><select id="priorityFilter"><option value="all">All priorities</option><option value="critical">Critical keyword</option><option value="high">High keyword</option><option value="standard">Other</option></select><select id="sort"><option value="newest">Newest first</option><option value="relevance">Relevance</option></select></div>
 
 <div class="intel-top-grid"><section class="panel" id="mapPanel"><div class="panel-head"><h3>GLOBAL INCIDENT & MEDIA GEO-MENTIONS MAP</h3><div class="map-head-actions"><button class="panel-size-btn" id="mapExpand">⛶ Expand</button><span class="muted" id="mapStatus">Connecting…</span></div></div>
-<div class="map-toolbar"><button class="map-filter active" data-map="all">Global</button><button class="map-filter" data-map="ukraine">Ukraine / Russia</button><button class="map-filter" data-map="nato">NATO (Europe) / Russia</button><button class="map-filter" data-map="middleeast">Middle East</button><button class="map-filter" data-map="taiwan">Indo-Pacific</button><button class="map-filter" data-map="energy">Infrastructure</button><button class="map-filter" id="mapRefresh">↻ Update map</button></div>
+<div class="map-toolbar"><button class="map-filter active" data-map="all">Overview</button><button class="map-filter" data-map="ukraine">Ukraine / Russia</button><button class="map-filter" data-map="nato">NATO (Europe) / Russia</button><button class="map-filter" data-map="middleeast">Middle East</button><button class="map-filter" data-map="taiwan">Indo-Pacific</button><button class="map-filter" data-map="energy">Infrastructure</button><button class="map-filter" id="mapRefresh">↻ Update map</button></div>
 <div id="liveMap"></div><div id="mapDetail" class="map-detail"><span style="color:#91a2b7">Select a highlighted country to inspect matching reports.</span></div><div class="map-legend"><span><i class="legend-dot" style="background:#e02d3a"></i>Conflict-related reports</span><span><i class="legend-dot" style="background:#f4be5c"></i>Other country mentions</span><span>Click a country to inspect related headlines</span></div>
 <div class="map-foot">Source: GDELT DOC 2.0 + Natural Earth country boundaries · Country-level headline mentions from GEWC results. Red indicates conflict-related reporting, not verified incident coordinates.</div></section><div class="resize-handle" id="panelSplitter" role="separator" aria-label="Resize map and live channels" tabindex="0"></div><section class="panel live-panel" id="livePanel"><div class="panel-head"><h3>LIVE NEWSROOM</h3><div class="panel-actions"><button class="panel-size-btn" id="liveExpand">⛶ Expand</button><span class="live">STREAMS</span></div></div><div class="livebox"><div class="channel-add"><select class="live-select" id="channelAddSelect"><option value="UCknLrEdhRCp1aegoMqRaCZg">DW News · Germany</option><option value="UCQfwfsi5VrQ8yKZ-UWmAEFg">France 24 English · France</option><option value="UCNye-wNBqNL5ZzHSJj3l8Bg">Al Jazeera English · Qatar</option><option value="UCoMdktPbSTixAyNGwb-UYkQ">Sky News · UK</option><option value="UCSrZ3UV4jOidv8ppoVuvW9Q">Euronews English · Europe</option><option value="UCSPEjw8F2nQDtmUKPFNF7_A">NHK World-Japan · Japan</option><option value="UCIALMKvObZNtJ6AmdCLP7Lg">Bloomberg Television · Business</option></select><button class="primary" id="addChannel">＋ Add channel</button></div><div id="channelList" class="channel-list"></div><div class="live-note">Add multiple broadcaster streams and stack them vertically. Streams may be offline, region-restricted, or block embedding; use the YouTube link on each card if playback is unavailable.</div></div></section></div>
 <section class="panel" id="newsFeedPanel"><div class="panel-head"><h3>INTELLIGENCE FEED</h3><span class="muted" id="shown">0 items</span></div><div class="feed" id="feed"><div class="empty">Loading intelligence feed…</div></div><div class="statusline"><span id="queryStatus">Source: GDELT DOC API</span><span>Automated discovery ≠ independent verification</span></div></section>
@@ -123,7 +123,7 @@ const natoEuropeMembers=['Iceland','Norway','Denmark','United Kingdom','France',
 const natoFlagUrl='https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_NATO.svg';
 const russiaFlagUrl='https://flagcdn.com/w80/ru.png';
 const ukraineFlagUrl='https://flagcdn.com/w80/ua.png';
-const regionViews={all:{lat:24,lng:12,altitude:2.35},ukraine:{lat:50,lng:34,altitude:1.05},nato:{lat:53,lng:18,altitude:1.65},middleeast:{lat:27,lng:43,altitude:1.65},taiwan:{lat:24,lng:123,altitude:1.65},energy:{lat:25,lng:30,altitude:2.15}};
+const regionViews={all:{lat:24,lng:12,altitude:2.55},ukraine:{lat:49.2,lng:34.2,altitude:0.92},nato:{lat:55,lng:24,altitude:1.30},middleeast:{lat:28,lng:43,altitude:1.25},taiwan:{lat:25,lng:123,altitude:1.30},energy:{lat:25,lng:30,altitude:1.72}};
 function countryName(f){const raw=f.properties.ADMIN||f.properties.name||f.properties.NAME||'Unknown';return raw==='Turkey'?'Türkiye':raw==='Czech Republic'?'Czechia':raw}
 function countryTerms(name){return countryAliases[name]||[name]}
 function headlineMentions(country,items){const terms=countryTerms(country).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));const re=new RegExp('(^|[^a-z])('+terms.join('|')+')([^a-z]|$)','i');return items.filter(a=>re.test(a.title||''))}
@@ -156,7 +156,7 @@ function initMap(){
   .labelsData([]).htmlElementsData([]).pointsData([]).ringsData([])
   .width(el.clientWidth).height(el.clientHeight);
  globeWorld.pointOfView(regionViews.all,0);
- globeWorld.controls().autoRotate=true;globeWorld.controls().autoRotateSpeed=0.16;globeWorld.controls().enableDamping=true;
+ globeWorld.controls().autoRotate=true;globeWorld.controls().autoRotateSpeed=0.11;globeWorld.controls().enableDamping=true;
  window.addEventListener('resize',resizeGlobe);
  loadMap();
 }
@@ -191,6 +191,29 @@ function applyMapLabels(){
   .labelColor(d=>d.kind==='russia'?'#ffb8c0':d.kind==='ukraine'?'#ffe39a':d.kind==='nato'?'#8ed8ff':'#e6f1fb')
   .labelDotRadius(0).labelAltitude(0.008).labelResolution(3);
 }
+let globeFlightFrame=0;
+function animateGlobeTo(scope){
+ if(!globeWorld)return;
+ const target=regionViews[scope]||regionViews.all;
+ const controls=globeWorld.controls();
+ if(globeFlightFrame)cancelAnimationFrame(globeFlightFrame);
+ controls.autoRotate=false;
+ const current=globeWorld.pointOfView()||regionViews.all;
+ const start={lat:Number(current.lat)||target.lat,lng:Number(current.lng)||target.lng,altitude:Number(current.altitude)||2.2};
+ const deltaLng=((target.lng-start.lng+540)%360)-180;
+ const duration=scope==='all'?2300:2850;
+ const started=performance.now();
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const frame=now=>{
+  const raw=Math.min(1,(now-started)/duration),t=ease(raw);
+  const altitude=start.altitude+(target.altitude-start.altitude)*t;
+  const arc=(scope==='all'?0:0.16)*Math.sin(Math.PI*t);
+  globeWorld.pointOfView({lat:start.lat+(target.lat-start.lat)*t,lng:start.lng+deltaLng*t,altitude:Math.max(.55,altitude+arc)},0);
+  if(raw<1)globeFlightFrame=requestAnimationFrame(frame);
+  else{globeFlightFrame=0;globeWorld.pointOfView(target,0);controls.autoRotate=scope==='all';controls.autoRotateSpeed=0.11;}
+ };
+ globeFlightFrame=requestAnimationFrame(frame);
+}
 function applyMapScope(){
  if(!globeWorld||!worldCountries.length)return;
  const allowed=regionCountries[mapScope];
@@ -219,7 +242,7 @@ function applyMapScope(){
  
  globeWorld.polygonsData(mapPolygons()).htmlElementsData([]).labelsData([]).pointsData([]).ringsData([]);
  applyMapLabels();
- globeWorld.pointOfView(regionViews[mapScope]||regionViews.all,900);
+ animateGlobeTo(mapScope);
 }
 async function loadMap(){
  $('mapStatus').textContent='Loading country borders…';
