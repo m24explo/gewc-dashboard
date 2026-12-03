@@ -64,7 +64,8 @@ jobs:
           output={"source":source_used,"fetchedAt":now,"count":len(unique),"articles":unique}
           with open("data/gdelt-feed.json","w",encoding="utf-8") as f:
               json.dump(output,f,ensure_ascii=False,separators=(",",":"))
-          print("Saved",len(unique),"articles from",source_used)          PY
+          print("Saved",len(unique),"articles from",source_used)
+          PY
       - name: Commit refreshed feed
         run: |
           git clone "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
