@@ -39,7 +39,9 @@
 .country-reports small{display:block;color:#91a2b7;margin-top:4px}
 @media(max-width:680px){#liveMap{height:420px;min-height:320px}.country-reports{grid-template-columns:1fr}}
 
-.country-flag-marker{width:24px;height:17px;border:1px solid rgba(255,255,255,.9);border-radius:2px;box-shadow:0 2px 8px rgba(0,0,0,.7);overflow:hidden;background:#fff;transform:translate(-50%,-50%);pointer-events:none}
+.country-flag-marker{width:auto;height:auto;min-width:76px;padding:5px 8px;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(5,14,26,.88);border:1px solid rgba(135,205,245,.75);border-radius:6px;box-shadow:0 2px 9px rgba(0,0,0,.7),0 0 10px rgba(60,160,220,.25);transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;backdrop-filter:blur(4px)}
+.country-flag-marker .flag-emoji{font-size:17px;line-height:1}
+.country-flag-marker .flag-name{font:700 9px/1.1 Arial,sans-serif;letter-spacing:1px;color:#f2f7fc}
 .country-flag-marker img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* GEWC cinematic globe treatment */
@@ -131,15 +133,15 @@ function initMap(){
   .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
   .showAtmosphere(true).atmosphereColor('#42bfff').atmosphereAltitude(0.25)
   .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
-  .polygonCapColor(d=>mapScope==='ukraine'&&(countryName(d)==='Ukraine'||countryName(d)==='Russia')?'rgba(24,62,91,0.30)':d.properties.gewcAlliance==='nato'?'rgba(0,105,210,0.82)':d.properties.gewcAlliance==='russia'?'rgba(235,35,52,0.86)':d.properties.isConflictZone?'rgba(255,24,42,0.96)':intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
-  .polygonSideColor(d=>d.properties.isConflictZone?'rgba(255,24,42,0.88)':d.properties.gewcAlliance==='nato'?'rgba(0,110,220,0.58)':d.properties.gewcAlliance==='russia'?'rgba(180,20,35,0.60)':d.properties.gewcSelected?'rgba(25,92,130,0.28)':'rgba(12,28,44,0.10)')
+  .polygonCapColor(d=>d.properties.isConflictZone?'rgba(255,20,38,0.96)':mapScope==='ukraine'&&(countryName(d)==='Ukraine'||countryName(d)==='Russia')?'rgba(24,62,91,0.30)':d.properties.gewcAlliance==='nato'?'rgba(0,105,210,0.82)':d.properties.gewcAlliance==='russia'?'rgba(235,35,52,0.86)':intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
+  .polygonSideColor(d=>d.properties.isConflictZone?'rgba(255,24,42,0.92)':d.properties.gewcAlliance==='nato'?'rgba(0,110,220,0.58)':d.properties.gewcAlliance==='russia'?'rgba(180,20,35,0.60)':d.properties.gewcSelected?'rgba(25,92,130,0.28)':'rgba(12,28,44,0.10)')
   .polygonStrokeColor(d=>d.properties.isConflictZone?'rgba(255,115,125,1)':d.properties.gewcAlliance==='nato'?'rgba(110,205,255,1)':d.properties.gewcAlliance==='russia'?'rgba(255,100,115,1)':d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(137,207,235,0.92)':'rgba(120,158,183,0.55)')
-  .polygonAltitude(d=>d.properties.isConflictZone?0.035:d.properties.gewcAlliance?0.016:d.properties.gewcConflictCount>0?0.014:d.properties.gewcSelected?0.009:0.002)
+  .polygonAltitude(d=>d.properties.isConflictZone?0.004:d.properties.gewcAlliance?0.008:d.properties.gewcConflictCount>0?0.007:d.properties.gewcSelected?0.005:0.001)
   .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(countryName(d))+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><span style="color:#ff6575">'+(p.gewcConflictCount||0)+' conflict-related reports</span><br><small>Click for related reports</small></div>'})
   .onPolygonClick(d=>showCountryArticles(countryName(d)))
   .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
-  .labelsData([]).labelLat('lat').labelLng('lng').labelText(d=>mapScope==='ukraine'?(d.name==='Ukraine'?'🇺🇦 Ukraine':d.name==='Russia'?'🇷🇺 Russia':d.name):d.name).labelSize(d=>mapScope==='all'?0.42:0.68).labelDotRadius(0.10).labelColor(()=> '#f0f6ff').labelAltitude(0.014).labelResolution(2)
-  .htmlElementsData([]).htmlLat('lat').htmlLng('lng').htmlAltitude(()=>0.035).htmlElement(d=>{const el=document.createElement('div');el.className='country-flag-marker';el.title=d.name+' · '+d.group;el.textContent=d.name==='Ukraine'?'🇺🇦':'🇷🇺';el.setAttribute('aria-label',d.alt);return el;})
+  .labelsData([]).labelLat('lat').labelLng('lng').labelText(d=>mapScope==='ukraine'?(d.name==='Ukraine'?'UKRAINE':d.name==='Russia'?'RUSSIA':d.name):d.name).labelSize(d=>mapScope==='all'?0.42:0.68).labelDotRadius(0.10).labelColor(()=> '#f0f6ff').labelAltitude(0.014).labelResolution(2)
+  .htmlElementsData([]).htmlLat('lat').htmlLng('lng').htmlAltitude(()=>0.008).htmlElement(d=>{const el=document.createElement('div');el.className='country-flag-marker';el.title=d.name+' · '+d.group;const flag=document.createElement('span');flag.className='flag-emoji';flag.textContent=d.name==='Ukraine'?'🇺🇦':'🇷🇺';const name=document.createElement('span');name.className='flag-name';name.textContent=d.name.toUpperCase();el.append(flag,name);el.setAttribute('aria-label',d.alt);return el;})
   .pointsData([]).ringsData([])
   .width(el.clientWidth).height(el.clientHeight);
  globeWorld.pointOfView(regionViews.all,0);
