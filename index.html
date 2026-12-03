@@ -153,8 +153,7 @@ function initMap(){
   .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(countryName(d))+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><span style="color:#ff6575">'+(p.gewcConflictCount||0)+' conflict-related reports</span><br><small>Click for related reports</small></div>'})
   .onPolygonClick(d=>showCountryArticles(countryName(d)))
   .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
-  .labelsData([]).htmlElementsData([])
-  .htmlElementsData([]).pointsData([]).ringsData([])
+  .labelsData([]).htmlElementsData([]).pointsData([]).ringsData([])
   .width(el.clientWidth).height(el.clientHeight);
  globeWorld.pointOfView(regionViews.all,0);
  globeWorld.controls().autoRotate=true;globeWorld.controls().autoRotateSpeed=0.16;globeWorld.controls().enableDamping=true;
@@ -230,7 +229,7 @@ async function loadMap(){
     if(selected&&(count||f.properties.gewcConflictCount>0))mentionedCountries++;
    });
    
-   globeWorld.polygonsData(mapPolygons()).pointsData([]).ringsData([]);
+   globeWorld.polygonsData(mapPolygons()).htmlElementsData([]).pointsData([]).ringsData([]);
    $('mapStatus').textContent=items.length+' reports · '+mentionedCountries+' countries mentioned · 24h';
    $('mapDetail').innerHTML='<span style="color:#91a2b7">Country borders and labels are shown for the selected region. Red = conflict-related headlines mentioning that country; amber = other news mentions. These are media signals, not verified incident coordinates.</span>';
   }catch(newsError){
