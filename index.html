@@ -29,7 +29,16 @@
 .intel-top-grid.focus-map{grid-template-columns:minmax(0,1fr) 0px 0px!important}.intel-top-grid.focus-map #livePanel,.intel-top-grid.focus-map .resize-handle{display:none}
 .intel-top-grid.focus-live{grid-template-columns:0px 0px minmax(0,1fr)!important}.intel-top-grid.focus-live #mapPanel,.intel-top-grid.focus-live .resize-handle{display:none}
 @media(max-width:680px){.intel-top-grid{grid-template-columns:1fr!important}.resize-handle{display:none}.intel-top-grid.focus-map #livePanel,.intel-top-grid.focus-live #mapPanel{display:none}.intel-top-grid.focus-map #mapPanel,.intel-top-grid.focus-live #livePanel{display:block}.channel-list{max-height:none}}
-.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.65) brightness(.82)}</style></head><body>
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.65) brightness(.82)}
+#liveMap{height:590px;min-height:390px;background:radial-gradient(ellipse at center,#101f31 0,#060c15 72%);cursor:grab}
+#liveMap canvas{outline:none}
+.map-detail{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0b1521;min-height:46px;font-size:11px}
+.country-reports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
+.country-reports a{display:block;color:#dce8f4;text-decoration:none;padding:8px;background:#122235;border:1px solid #263d54;border-radius:6px}
+.country-reports a:hover{border-color:var(--cyan);color:var(--cyan)}
+.country-reports small{display:block;color:#91a2b7;margin-top:4px}
+@media(max-width:680px){#liveMap{height:420px;min-height:320px}.country-reports{grid-template-columns:1fr}}
+</style></head><body>
 <header><div class="brand"><div class="mark">G/</div><div><div class="eyebrow">OPEN-SOURCE INTELLIGENCE</div><h1>GEOPOLITICAL EARLY WARNING CENTER</h1></div></div><div class="header-right"><span class="live">SYSTEM ONLINE</span><span id="clock">--:--:-- UTC</span></div></header>
 <main><section class="intro"><div><div class="eyebrow">GLOBAL SITUATION MONITOR</div><h2>Threat & Event Overview</h2><p>Open-source reporting · Event discovery · Independent verification required</p></div><button class="primary" id="refresh">↻ Refresh intelligence</button></section>
 <section class="metrics"><div class="metric"><small>ARTICLES LOADED</small><strong id="total">—</strong><span class="sub">Current query results</span></div><div class="metric"><small>LAST UPDATE</small><strong id="updated" style="font-size:19px">—</strong><span class="sub">Browser local time</span></div><div class="metric"><small>HIGH-PRIORITY KEYWORDS</small><strong id="priority">—</strong><span class="sub">Keyword matches, not confirmed threats</span></div><div class="metric"><small>FEED STATUS</small><strong id="feedstatus" style="font-size:19px">STANDBY</strong><span class="sub" id="feeddetail">Waiting for first fetch</span></div></section>
@@ -37,13 +46,13 @@
 
 <div class="intel-top-grid"><section class="panel" id="mapPanel"><div class="panel-head"><h3>GLOBAL INCIDENT & MEDIA GEO-MENTIONS MAP</h3><div class="map-head-actions"><button class="panel-size-btn" id="mapExpand">⛶ Expand</button><span class="muted" id="mapStatus">Connecting…</span></div></div>
 <div class="map-toolbar"><button class="map-filter active" data-map="all">Global</button><button class="map-filter" data-map="ukraine">Ukraine / Russia</button><button class="map-filter" data-map="nato">NATO / Europe</button><button class="map-filter" data-map="middleeast">Middle East</button><button class="map-filter" data-map="taiwan">Indo-Pacific</button><button class="map-filter" data-map="energy">Infrastructure</button><button class="map-filter" id="mapRefresh">↻ Update map</button></div>
-<div id="liveMap"></div><div class="map-legend"><span><i class="legend-dot"></i>Locations mentioned in matching news coverage</span><span>Click a marker to inspect the location</span></div>
-<div class="map-foot">Source: GDELT GEO 2.0 · Approximate media-location mentions, not verified incident coordinates. A location appearing on the map does not prove an incident occurred there.</div></section><div class="resize-handle" id="panelSplitter" role="separator" aria-label="Resize map and live channels" tabindex="0"></div><section class="panel live-panel" id="livePanel"><div class="panel-head"><h3>LIVE NEWSROOM</h3><div class="panel-actions"><button class="panel-size-btn" id="liveExpand">⛶ Expand</button><span class="live">STREAMS</span></div></div><div class="livebox"><div class="channel-add"><select class="live-select" id="channelAddSelect"><option value="UCknLrEdhRCp1aegoMqRaCZg">DW News · Germany</option><option value="UCQfwfsi5VrQ8yKZ-UWmAEFg">France 24 English · France</option><option value="UCNye-wNBqNL5ZzHSJj3l8Bg">Al Jazeera English · Qatar</option><option value="UCoMdktPbSTixAyNGwb-UYkQ">Sky News · UK</option><option value="UCSrZ3UV4jOidv8ppoVuvW9Q">Euronews English · Europe</option><option value="UCSPEjw8F2nQDtmUKPFNF7_A">NHK World-Japan · Japan</option><option value="UCIALMKvObZNtJ6AmdCLP7Lg">Bloomberg Television · Business</option></select><button class="primary" id="addChannel">＋ Add channel</button></div><div id="channelList" class="channel-list"></div><div class="live-note">Add multiple broadcaster streams and stack them vertically. Streams may be offline, region-restricted, or block embedding; use the YouTube link on each card if playback is unavailable.</div></div></section></div>
+<div id="liveMap"></div><div id="mapDetail" class="map-detail"><span style="color:#91a2b7">Select a highlighted country to inspect matching reports.</span></div><div class="map-legend"><span><i class="legend-dot"></i>Countries mentioned in matching headlines</span><span>Click a marker to inspect the location</span></div>
+<div class="map-foot">Source: GDELT GEO 2.0 · Country-level headline mentions from GEWC news results. Shading is a media-coverage signal, not a verified incident map.</div></section><div class="resize-handle" id="panelSplitter" role="separator" aria-label="Resize map and live channels" tabindex="0"></div><section class="panel live-panel" id="livePanel"><div class="panel-head"><h3>LIVE NEWSROOM</h3><div class="panel-actions"><button class="panel-size-btn" id="liveExpand">⛶ Expand</button><span class="live">STREAMS</span></div></div><div class="livebox"><div class="channel-add"><select class="live-select" id="channelAddSelect"><option value="UCknLrEdhRCp1aegoMqRaCZg">DW News · Germany</option><option value="UCQfwfsi5VrQ8yKZ-UWmAEFg">France 24 English · France</option><option value="UCNye-wNBqNL5ZzHSJj3l8Bg">Al Jazeera English · Qatar</option><option value="UCoMdktPbSTixAyNGwb-UYkQ">Sky News · UK</option><option value="UCSrZ3UV4jOidv8ppoVuvW9Q">Euronews English · Europe</option><option value="UCSPEjw8F2nQDtmUKPFNF7_A">NHK World-Japan · Japan</option><option value="UCIALMKvObZNtJ6AmdCLP7Lg">Bloomberg Television · Business</option></select><button class="primary" id="addChannel">＋ Add channel</button></div><div id="channelList" class="channel-list"></div><div class="live-note">Add multiple broadcaster streams and stack them vertically. Streams may be offline, region-restricted, or block embedding; use the YouTube link on each card if playback is unavailable.</div></div></section></div>
 <section class="panel" id="newsFeedPanel"><div class="panel-head"><h3>INTELLIGENCE FEED</h3><span class="muted" id="shown">0 items</span></div><div class="feed" id="feed"><div class="empty">Loading intelligence feed…</div></div><div class="statusline"><span id="queryStatus">Source: GDELT DOC API</span><span>Automated discovery ≠ independent verification</span></div></section>
 <div class="support-grid"><section class="panel"><div class="panel-head"><h3>MONITORED WATCHLIST</h3></div><div class="signal"><b>01 / Eastern Europe</b><span>Ukraine · Russia · Crimea · Black Sea</span></div><div class="signal"><b>02 / NATO posture</b><span>Article 5 · deployments · airspace · exercises</span></div><div class="signal"><b>03 / Middle East</b><span>Israel · Iran · Lebanon · Red Sea</span></div><div class="signal"><b>04 / Indo-Pacific</b><span>Taiwan Strait · South China Sea · Japan</span></div><div class="signal"><b>05 / Strategic systems</b><span>Energy · cables · ports · satellites · cyber</span></div></section>
 <section class="panel"><div class="panel-head"><h3>REFERENCE SOURCES</h3></div><div class="source-list"><a href="https://www.reuters.com/world/" target="_blank" rel="noopener">↗ Reuters World</a><a href="https://apnews.com/world-news" target="_blank" rel="noopener">↗ Associated Press</a><a href="https://www.bbc.com/news/world" target="_blank" rel="noopener">↗ BBC World</a><a href="https://www.dw.com/en/top-stories/s-9097" target="_blank" rel="noopener">↗ DW News</a><a href="https://www.nato.int/" target="_blank" rel="noopener">↗ NATO official</a><a href="https://www.iaea.org/newscenter" target="_blank" rel="noopener">↗ IAEA News</a><a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">↗ GDELT Project</a></div></section>
 <section class="panel"><div class="panel-head"><h3>ANALYST NOTE</h3></div><p class="notice">Priority labels are generated from headline keywords only. They are not a threat assessment. Confirm significant claims through multiple independent, credible sources and distinguish confirmed facts, official statements, and unverified reports.</p></section></div></main><footer>GEWC · PERSONAL OSINT DASHBOARD · PUBLIC SOURCES ONLY · NOT AN OFFICIAL WARNING SYSTEM</footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/globe.gl"></script><script>
 const queries={all:'(Ukraine OR Russia OR NATO OR Taiwan OR Israel OR Iran OR "South China Sea" OR missile OR drone OR "military escalation" OR "critical infrastructure")',ukraine:'(Ukraine OR Russia OR Crimea OR Donbas OR Black Sea)',nato:'(NATO OR "Article 5" OR "Eastern flank" OR "Baltic states" OR "military exercise" OR Europe)',middleeast:'(Israel OR Iran OR Lebanon OR Gaza OR "Red Sea" OR Yemen OR Syria)',taiwan:'(Taiwan OR "Taiwan Strait" OR "South China Sea" OR "People\'s Liberation Army")',energy:'("critical infrastructure" OR energy OR pipeline OR "undersea cable" OR power grid OR sabotage OR cyberattack)'};
 const critical=/nuclear|declares war|invasion|missile strike|ballistic missile|chemical weapon|article 5|direct attack/i,high=/airstrike|drone attack|mobiliz|troops|military clash|explosion|sabotage|cyberattack|intercept|casualt|evacuat|emergency/i;let articles=[];const $=id=>document.getElementById(id);
 function priority(a){return critical.test(a.title||'')?'critical':high.test(a.title||'')?'high':'standard'}function fmt(d){try{return new Date(d).toLocaleString()}catch{return d||'Time unavailable'}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -51,26 +60,87 @@ function render(){const term=$('search').value.toLowerCase(),pf=$('priorityFilte
 async function refresh(){ $('feedstatus').textContent='LOADING';$('feeddetail').textContent='Querying GDELT';$('queryStatus').textContent='Request in progress…';const q=queries[$('region').value]||queries.all;const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(q)+'&mode=ArtList&format=json&maxrecords=50&sort=DateDesc&timespan=24h';try{const res=await fetch(url,{headers:{Accept:'application/json'}});const body=await res.text();if(!res.ok){if(res.status===429)throw Error('GDELT rate limit (HTTP 429). Wait at least 30 seconds before retrying.');throw Error('GDELT HTTP '+res.status+': '+body.slice(0,180))}let data;try{data=JSON.parse(body)}catch{throw Error('GDELT returned a non-JSON response: '+body.slice(0,180))}if(!Array.isArray(data.articles))throw Error('GDELT response contains no article list. '+body.slice(0,180));articles=data.articles.filter(a=>a.title&&a.url);$('feedstatus').textContent='CONNECTED';$('feedstatus').style.color='var(--green)';$('feeddetail').textContent='GDELT response received';$('updated').textContent=new Date().toLocaleTimeString();$('queryStatus').textContent='GDELT DOC API · '+articles.length+' articles returned';render()}catch(e){$('feedstatus').textContent='ERROR';$('feedstatus').style.color='var(--red)';$('feeddetail').textContent='Could not retrieve data';$('queryStatus').textContent='Request failed: '+e.message;$('feed').innerHTML='<div class="empty">The news service could not be reached. This may be a temporary API, network, or browser restriction. Try again later or open the reference sources.</div>'}}
 
 const mapQueries={all:'(Ukraine OR Russia OR NATO OR Taiwan OR Israel OR Iran OR "South China Sea" OR missile OR drone OR "military escalation" OR "critical infrastructure")',ukraine:'(Ukraine OR Russia OR Crimea OR Donbas OR Black Sea)',nato:'(NATO OR "Article 5" OR "Eastern flank" OR "Baltic states" OR military)',middleeast:'(Israel OR Iran OR Lebanon OR Gaza OR "Red Sea" OR Yemen OR Syria)',taiwan:'(Taiwan OR "Taiwan Strait" OR "South China Sea" OR China)',energy:'("critical infrastructure" OR energy OR pipeline OR "undersea cable" OR power grid OR sabotage)'};
-let map=null,mapLayer=null,mapScope='all';
-function initMap(){if(!window.L){$('mapStatus').textContent='Map library unavailable';return}map=L.map('liveMap',{zoomControl:true,worldCopyJump:true}).setView([28,25],2);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',maxZoom:19}).addTo(map);mapLayer=L.layerGroup().addTo(map);loadMap();setTimeout(()=>map.invalidateSize(),300)}
-async function loadMap(){if(!map)return;$('mapStatus').textContent='Updating…';const q=mapQueries[mapScope]||mapQueries.all;const url='https://api.gdeltproject.org/api/v2/geo/geo?query='+encodeURIComponent(q)+'&mode=PointData&format=GeoJSON&timespan=24h&maxpoints=150';try{const res=await fetch(url);if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(!data.features)throw Error('No geographic features returned');mapLayer.clearLayers();const geo=L.geoJSON(data,{pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:6,fillColor:'#63d9eb',color:'#d5faff',weight:1,opacity:.9,fillOpacity:.78}),onEachFeature:(feature,layer)=>{const p=feature.properties||{};const name=p.name||p.Name||p.location||p.Location||p.fullname||'Reported location';layer.bindPopup('<strong>'+safeText(name)+'</strong><br><span style="color:#91a2b7">Loading related reports on click…</span>');layer.on('click',()=>showLocationArticles(feature,layer,name))}});geo.addTo(mapLayer);if(geo.getBounds().isValid())map.fitBounds(geo.getBounds().pad(.12),{maxZoom:5});$('mapStatus').textContent=data.features.length+' mapped locations · last 24h'}catch(e){$('mapStatus').textContent='Map feed unavailable: '+e.message;mapLayer.clearLayers()}}
+let globeWorld=null,worldCountries=[],mapScope='all',countryArticleCache={};
 
-async function showLocationArticles(feature,layer,name){
- const coords=feature.geometry&&feature.geometry.coordinates;
- if(!coords||coords.length<2)return;
- const lon=Number(coords[0]),lat=Number(coords[1]);
- layer.setPopupContent('<strong>'+safeText(name)+'</strong><br><span style="color:#91a2b7">Searching related reports…</span>');
- const near='near:'+lat.toFixed(4)+','+lon.toFixed(4)+',50km';
- const query=(mapQueries[mapScope]||mapQueries.all)+' '+near;
- const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(query)+'&mode=ArtList&format=json&maxrecords=5&sort=DateDesc&timespan=24h';
- try{
-  const res=await fetch(url);const body=await res.text();if(!res.ok)throw Error('HTTP '+res.status);
-  const data=JSON.parse(body);const rows=(data.articles||[]).filter(a=>a.title&&a.url);
-  const links=rows.length?rows.map(a=>'<li style="margin:8px 0"><a style="color:#62d5e8" target="_blank" rel="noopener" href="'+safeText(a.url)+'">'+safeText(a.title)+'</a><br><small style="color:#91a2b7">'+safeText(a.domain||'')+' · '+safeText(a.seendate||'')+'</small></li>').join(''):'<li style="color:#91a2b7">No matching articles found in the last 24 hours.</li>';
-  layer.setPopupContent('<div style="min-width:230px;max-width:330px"><strong>'+safeText(name)+'</strong><p style="color:#91a2b7;margin:4px 0">Nearby coverage · 50 km · last 24h</p><ul style="padding-left:17px;margin:6px 0">'+links+'</ul><small style="color:#91a2b7">Media-location association; not proof of an incident at this point.</small></div>');
- }catch(e){layer.setPopupContent('<strong>'+safeText(name)+'</strong><p style="color:#91a2b7">Could not load related reports: '+safeText(e.message)+'</p>')}
+const worldGeoUrl='https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson';
+const countryAliases={
+ 'United States':['United States','U.S.','US','America'],'United Kingdom':['United Kingdom','Britain','British','UK'],
+ 'Russia':['Russia','Russian'],'Ukraine':['Ukraine'],'Iran':['Iran'],'Israel':['Israel'],'South Korea':['South Korea'],
+ 'North Korea':['North Korea'],'Taiwan':['Taiwan'],'China':['China','Chinese'],'Türkiye':['Türkiye','Turkey'],
+ 'Czechia':['Czechia','Czech Republic'],'Myanmar':['Myanmar','Burma'],'Democratic Republic of the Congo':['DR Congo','Congo'],
+ 'United Arab Emirates':['UAE','United Arab Emirates'],'Syria':['Syria'],'Lebanon':['Lebanon'],'Palestine':['Palestine','Gaza'],
+ 'Moldova':['Moldova'],'Belarus':['Belarus'],'Poland':['Poland'],'Germany':['Germany'],'France':['France'],
+ 'Romania':['Romania'],'Japan':['Japan'],'India':['India'],'Pakistan':['Pakistan'],'Saudi Arabia':['Saudi Arabia']
+};
+function countryTerms(name){return countryAliases[name]||[name]}
+function headlineMentions(country,items){const terms=countryTerms(country).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));const re=new RegExp('(^|[^a-z])('+terms.join('|')+')([^a-z]|$)','i');return items.filter(a=>re.test(a.title||''))}
+function countryCenter(f){const b=f.bbox;if(b&&b.length===4)return {lng:(b[0]+b[2])/2,lat:(b[1]+b[3])/2};return {lng:0,lat:0}}
+function intensityColor(n){return n>=4?'rgba(255,77,91,0.78)':n>=2?'rgba(255,176,77,0.68)':n===1?'rgba(82,188,216,0.55)':'rgba(18,43,65,0.18)'}
+function initMap(){
+ const el=$('liveMap');if(!window.Globe){$('mapStatus').textContent='3D globe library unavailable';return}
+ globeWorld=Globe()(el)
+  .globeImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg')
+  .bumpImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png')
+  .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
+  .showAtmosphere(true).atmosphereColor('#4aa8d8').atmosphereAltitude(0.18)
+  .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
+  .polygonCapColor(d=>intensityColor(d.properties.gewcCount||0))
+  .polygonSideColor(()=> 'rgba(25,92,130,0.16)')
+  .polygonStrokeColor(d=>(d.properties.gewcCount||0)>=2?'rgba(255,135,105,0.85)':'rgba(104,160,190,0.34)')
+  .polygonAltitude(d=>(d.properties.gewcCount||0)>=2?0.012:0.003)
+  .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(p.ADMIN)+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><small>Click for related reports</small></div>'})
+  .onPolygonClick((d)=>showCountryArticles(d.properties.ADMIN))
+  .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
+  .pointsData([]).pointLat('lat').pointLng('lng').pointAltitude(d=>0.018)
+  .pointRadius(d=>Math.min(0.45,0.13+0.07*d.count))
+  .pointColor(d=>d.count>=4?'#ff6677':d.count>=2?'#f4bd63':'#62d5e8')
+  .pointLabel(d=>'<b>'+safeText(d.name)+'</b><br>'+d.count+' matching headlines<br><small>Click for reports</small>')
+  .onPointClick(d=>showCountryArticles(d.name))
+  .ringsData([]).ringLat('lat').ringLng('lng').ringColor(d=>d.count>=4?'rgba(255,80,100,0.8)':'rgba(244,189,99,0.7)')
+  .ringMaxRadius(d=>1.5+d.count).ringPropagationSpeed(1.2).ringRepeatPeriod(1400)
+  .width(el.clientWidth).height(el.clientHeight);
+ globeWorld.pointOfView({lat:30,lng:18,altitude:2.25},0);
+ globeWorld.controls().autoRotate=true;globeWorld.controls().autoRotateSpeed=0.28;
+ globeWorld.controls().enableDamping=true;
+ window.addEventListener('resize',resizeGlobe);
+ loadMap();
 }
-
+function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.width(el.clientWidth).height(el.clientHeight)}
+async function loadMap(){
+ $('mapStatus').textContent='Loading country mentions…';
+ const q=mapQueries[mapScope]||mapQueries.all;
+ const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(q)+'&mode=ArtList&format=json&maxrecords=75&sort=DateDesc&timespan=24h';
+ try{
+  const [worldRes,newsRes]=await Promise.all([fetch(worldGeoUrl),fetch(url)]);
+  if(!worldRes.ok)throw Error('World borders HTTP '+worldRes.status);
+  if(!newsRes.ok)throw Error('News API HTTP '+newsRes.status);
+  const worldData=await worldRes.json(),newsData=await newsRes.json();
+  if(!Array.isArray(worldData.features))throw Error('Country boundaries unavailable');
+  const items=(newsData.articles||[]).filter(a=>a.title&&a.url);
+  worldCountries=worldData.features.filter(f=>f.properties&&f.properties.ADMIN&&f.properties.ADMIN!=='Antarctica');
+  const points=[];
+  worldCountries.forEach(f=>{
+   const name=f.properties.ADMIN,matched=headlineMentions(name,items),count=matched.length;
+   f.properties.gewcCount=count;f.properties.gewcArticles=matched;
+   if(count){const center=countryCenter(f);points.push({name,count,lat:center.lat,lng:center.lng,articles:matched})}
+  });
+  globeWorld.polygonsData(worldCountries).pointsData(points).ringsData(points.filter(p=>p.count>=2));
+  $('mapStatus').textContent=items.length+' reports · '+points.length+' countries mentioned · 24h';
+  $('mapDetail').innerHTML='<span style="color:#91a2b7">Country shading reflects matching country names in article headlines, not confirmed incident locations. Select a highlighted country to inspect reports.</span>';
+ }catch(e){$('mapStatus').textContent='Map data unavailable: '+e.message;$('mapDetail').textContent='The 3D globe is available, but its country/news data could not be loaded. Try Update map.'}
+}
+async function showCountryArticles(country){
+ const detail=$('mapDetail');detail.innerHTML='<b>'+safeText(country)+'</b> · Loading related reports…';
+ const q=(mapQueries[mapScope]||mapQueries.all)+' "'+country+'"';
+ const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(q)+'&mode=ArtList&format=json&maxrecords=8&sort=DateDesc&timespan=24h';
+ try{
+  const res=await fetch(url);if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();
+  const rows=(data.articles||[]).filter(a=>a.title&&a.url);
+  detail.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><b>'+safeText(country)+'</b><span style="color:#91a2b7;font-size:10px">'+rows.length+' related reports · 24h</span></div>'+
+   (rows.length?'<div class="country-reports">'+rows.map(a=>'<a href="'+safeText(a.url)+'" target="_blank" rel="noopener"><b>'+safeText(a.title)+'</b><small>'+safeText(a.domain||'')+' · '+safeText(a.seendate||'')+'</small></a>').join('')+'</div>':'<p style="color:#91a2b7">No matching reports found for this country in the selected topic and time range.</p>')+
+   '<small style="color:#91a2b7">Country-level media mentions only; these results do not confirm an incident in this country.</small>';
+ }catch(e){detail.innerHTML='<b>'+safeText(country)+'</b><p style="color:#ff9eaa">Could not load reports: '+safeText(e.message)+'</p>'}
+}
 function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-map]').forEach(x=>x.classList.remove('active'));b.classList.add('active');mapScope=b.dataset.map;loadMap()}));
 $('mapRefresh').addEventListener('click',loadMap);
@@ -92,8 +162,8 @@ function renderChannels(){
 }
 $('addChannel').addEventListener('click',()=>{if(channelIds.length>=7)return;channelIds.push($('channelAddSelect').value);renderChannels()});
 renderChannels();
-function setPanelRatio(mapPct,livePct){const grid=document.querySelector('.intel-top-grid');grid.style.setProperty('--map-fr',mapPct+'fr');grid.style.setProperty('--live-fr',livePct+'fr');grid.classList.remove('focus-map','focus-live');if(map)setTimeout(()=>map.invalidateSize(),100)}
-$('mapExpand').addEventListener('click',()=>{const grid=document.querySelector('.intel-top-grid');if(grid.classList.contains('focus-map'))setPanelRatio(68,32);else{grid.classList.remove('focus-live');grid.classList.add('focus-map');setTimeout(()=>map&&map.invalidateSize(),100)}});
+function setPanelRatio(mapPct,livePct){const grid=document.querySelector('.intel-top-grid');grid.style.setProperty('--map-fr',mapPct+'fr');grid.style.setProperty('--live-fr',livePct+'fr');grid.classList.remove('focus-map','focus-live');resizeGlobe()}
+$('mapExpand').addEventListener('click',()=>{const grid=document.querySelector('.intel-top-grid');if(grid.classList.contains('focus-map'))setPanelRatio(68,32);else{grid.classList.remove('focus-live');grid.classList.add('focus-map');setTimeout(resizeGlobe,100)}});
 $('liveExpand').addEventListener('click',()=>{const grid=document.querySelector('.intel-top-grid');if(grid.classList.contains('focus-live'))setPanelRatio(68,32);else{grid.classList.remove('focus-map');grid.classList.add('focus-live')}});
 const splitter=$('panelSplitter');let resizing=false;
 splitter.addEventListener('pointerdown',e=>{if(innerWidth<=800)return;resizing=true;splitter.classList.add('dragging');splitter.setPointerCapture(e.pointerId)});
