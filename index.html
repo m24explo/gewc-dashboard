@@ -206,7 +206,7 @@ const mapQueries={all:'(Ukraine OR Russia OR NATO OR Taiwan OR Israel OR Iran OR
 let globeWorld=null,worldCountries=[],mapScope='all',countryArticleCache={};
 
 
-const worldGeoUrl='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson';
+const worldGeoUrl='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
 const countryAliases={'United States':['United States','U.S.','US','America'],'United Kingdom':['United Kingdom','Britain','British','UK'],'Russia':['Russia','Russian'],'Ukraine':['Ukraine'],'Iran':['Iran'],'Israel':['Israel'],'South Korea':['South Korea'],'North Korea':['North Korea'],'Taiwan':['Taiwan'],'China':['China','Chinese'],'Türkiye':['Türkiye','Turkey'],'Czechia':['Czechia','Czech Republic'],'Myanmar':['Myanmar','Burma'],'Democratic Republic of the Congo':['DR Congo','Congo'],'United Arab Emirates':['UAE','United Arab Emirates'],'Syria':['Syria'],'Lebanon':['Lebanon'],'Palestine':['Palestine','Gaza'],'Moldova':['Moldova'],'Poland':['Poland'],'Germany':['Germany'],'France':['France'],'Romania':['Romania'],'Japan':['Japan'],'India':['India'],'Pakistan':['Pakistan'],'Saudi Arabia':['Saudi Arabia']};
 const regionCountries={
  all:null,
@@ -305,7 +305,7 @@ async function initMap(){
    .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
    .labelsData([]).htmlElementsData([]).pointsData([]).ringsData([])
    .width(Math.max(320,el.clientWidth)).height(Math.max(300,el.clientHeight));
-  globeWorld.pointOfView(regionViews.all,0);globeWorld.controls().autoRotate=true;globeWorld.controls().autoRotateSpeed=0.11;globeWorld.controls().enableDamping=true;
+  globeWorld.pointOfView(regionViews.all,0);globeWorld.controls().autoRotate=false;globeWorld.controls().enableDamping=true;
   window.addEventListener('resize',resizeGlobe);await loadMap();
  })().catch(e=>{$('mapStatus').textContent='3D globe error · '+(e?.message||String(e));$('mapDetail').innerHTML='<b style="color:#ff8794">3D engine failed to start</b><br><span style="color:#c5d4e5">'+safeText(e?.message||String(e))+'</span><br><small>Check browser console and network access if this persists.</small>';throw e}).finally(()=>{mapInitPromise=null});
  return mapInitPromise;
@@ -347,24 +347,21 @@ function applyMapLabels(){
   .labelDotRadius(0).labelAltitude(d=>d.kind==='russia'||d.kind==='ukraine'?0.018:0.013).labelResolution(8);
 }
 function countryGlowVisual(){
- const halo=[],mid=[],edge=[];
- worldCountries.forEach(f=>{
-  const n=countryName(f),p=f.properties;
-  const isFocus=mapScope==='ukraine'?['Russia','Ukraine'].includes(n):
-   mapScope==='nato'?(n==='Russia'||natoEuropeMembers.includes(n)):
-   mapScope==='all'?(p.gewcConflictCount>0||p.gewcCount>0):!!p.gewcSelected;
-  if(!isFocus)return;
-  const rgb=n==='Russia'?'255,55,82':(n==='Ukraine'?'45,205,255':(mapScope==='nato'&&natoEuropeMembers.includes(n)?'35,165,255':(mapScope==='energy'?'40,235,210':(mapScope==='middleeast'?'255,155,75':'55,175,255'))));
-  const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[];
-  polys.forEach(poly=>{
-   const ring=poly[0];if(!ring||ring.length<3)return;
-   const points=ring.map(c=>[c[0],c[1]]);
-   halo.push({points,color:'rgba('+rgb+',0.075)',width:28});
-   mid.push({points,color:'rgba('+rgb+',0.22)',width:13});
-   edge.push({points,color:'rgba('+rgb+',0.92)',width:2.8});
+  const edge=[];
+  worldCountries.forEach(f=>{
+   const n=countryName(f),p=f.properties;
+   const isFocus=mapScope==='ukraine'?['Russia','Ukraine'].includes(n):
+    mapScope==='nato'?(n==='Russia'||natoEuropeMembers.includes(n)):
+    mapScope==='all'?(p.gewcConflictCount>0||p.gewcCount>0):!!p.gewcSelected;
+   if(!isFocus)return;
+   const rgb=n==='Russia'?'255,55,82':(n==='Ukraine'?'45,205,255':(mapScope==='nato'&&natoEuropeMembers.includes(n)?'35,165,255':(mapScope==='energy'?'40,235,210':(mapScope==='middleeast'?'255,155,75':'55,175,255'))));
+   const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[];
+   polys.forEach(poly=>{
+    const ring=poly[0];if(!ring||ring.length<3)return;
+    edge.push({points:ring.map(c=>[c[0],c[1]]),color:'rgba('+rgb+',0.88)',width:2.2});
+   });
   });
- });
- return halo.concat(mid,edge);
+  return edge;
 }
 let globeFlightFrame=0;
 function animateGlobeTo(scope){
@@ -385,7 +382,7 @@ function animateGlobeTo(scope){
   const arc=(scope==='all'?0:0.16)*Math.sin(Math.PI*t);
   globeWorld.pointOfView({lat:start.lat+(target.lat-start.lat)*t,lng:start.lng+deltaLng*t,altitude:Math.max(.55,altitude+arc)},0);
   if(raw<1)globeFlightFrame=requestAnimationFrame(frame);
-  else{globeFlightFrame=0;globeWorld.pointOfView(target,0);controls.autoRotate=scope==='all';controls.autoRotateSpeed=0.11;}
+  else{globeFlightFrame=0;globeWorld.pointOfView(target,0);controls.autoRotate=false;}
  };
  globeFlightFrame=requestAnimationFrame(frame);
 }
