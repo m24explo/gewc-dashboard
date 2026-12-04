@@ -244,10 +244,33 @@ function intensityColor(n,selected,conflicts){if(!selected)return 'rgba(5,18,36,
 let mapInitPromise=null,mapLoadInProgress=false;
 async function ensureGlobeLibrary(){
  if(typeof window.Globe==='function')return;
- for(const src of ['https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js','https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js']){
-  try{await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.async=true;const t=setTimeout(()=>{s.remove();reject(Error('CDN timeout'))},12000);s.onload=()=>{clearTimeout(t);typeof window.Globe==='function'?resolve():reject(Error('Globe API missing'))};s.onerror=()=>{clearTimeout(t);s.remove();reject(Error('CDN unavailable'))};document.head.appendChild(s)});if(typeof window.Globe==='function')return}catch(e){}
+ const sources=[
+  'https://esm.sh/globe.gl@2.46.2?bundle',
+  'https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js',
+  'https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js'
+ ];
+ const failures=[];
+ for(const src of sources){
+  try{
+   if(src.includes('esm.sh')){
+    const mod=await import(src);
+    const GlobeCtor=mod.default||mod.Globe;
+    if(typeof GlobeCtor!=='function')throw Error('ES module did not export Globe constructor');
+    window.Globe=GlobeCtor;
+   }else{
+    await new Promise((resolve,reject)=>{
+     const script=document.createElement('script');script.src=src;script.async=true;
+     const timer=setTimeout(()=>{script.remove();reject(Error('timeout'))},15000);
+     script.onload=()=>{clearTimeout(timer);typeof window.Globe==='function'?resolve():reject(Error('global Globe missing'))};
+     script.onerror=()=>{clearTimeout(timer);script.remove();reject(Error('script network error'))};
+     document.head.appendChild(script);
+    });
+   }
+   if(typeof window.Globe==='function')return;
+   throw Error('Globe constructor unavailable after load');
+  }catch(error){failures.push(src+' → '+(error?.message||String(error)))}
  }
- throw Error('Pinned globe.gl UMD bundle failed to load from jsDelivr and unpkg. Check CDN access or browser network filtering.');
+ throw Error('All globe library sources failed: '+failures.join(' | '));
 }
 async function initMap(){
  if(mapInitPromise)return mapInitPromise;
@@ -272,7 +295,7 @@ async function initMap(){
    .width(Math.max(320,el.clientWidth)).height(Math.max(300,el.clientHeight));
   globeWorld.pointOfView(regionViews.all,0);globeWorld.controls().autoRotate=true;globeWorld.controls().autoRotateSpeed=0.11;globeWorld.controls().enableDamping=true;
   window.addEventListener('resize',resizeGlobe);await loadMap();
- })().catch(e=>{$('mapStatus').textContent='Globe initialization failed · '+e.message;$('mapDetail').textContent='The map engine could not start. Reload the page or check CDN access.';throw e}).finally(()=>{mapInitPromise=null});
+ })().catch(e=>{$('mapStatus').textContent='3D globe error · '+(e?.message||String(e));$('mapDetail').innerHTML='<b style="color:#ff8794">3D engine failed to start</b><br><span style="color:#c5d4e5">'+safeText(e?.message||String(e))+'</span><br><small>Check browser console and network access if this persists.</small>';throw e}).finally(()=>{mapInitPromise=null});
  return mapInitPromise;
 }
 function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.width(el.clientWidth).height(el.clientHeight)}
