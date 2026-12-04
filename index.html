@@ -384,7 +384,7 @@ function applyMapScope(){
   styleCountryForScope(f);
  });
  const atmosphere={all:'#168dff',ukraine:'#168dff',nato:'#168dff',middleeast:'#22bfff',taiwan:'#168dff',energy:'#12d9c0'}[mapScope]||'#168dff';
- globeWorld.atmosphereColor(atmosphere).polygonsData(mapPolygons()).pathsData(countryGlowVisual().concat(mapScope==='ukraine'?ukraineFrontVisual():[])).htmlElementsData([]).labelsData([]).pointsData([]).ringsData([]);
+ globeWorld.atmosphereColor(atmosphere).polygonsData(mapPolygons()).pathsData(mapScope==='ukraine'?ukraineFrontVisual():[]).htmlElementsData([]).labelsData([]).pointsData([]).ringsData([]);
  applyMapLabels();
  animateGlobeTo(mapScope);
 }
