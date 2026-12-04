@@ -194,7 +194,7 @@ const mapQueries={all:'(Ukraine OR Russia OR NATO OR Taiwan OR Israel OR Iran OR
 let globeWorld=null,worldCountries=[],mapScope='all',countryArticleCache={};
 
 
-const worldGeoUrl='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
+const worldGeoUrl='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson';
 const countryAliases={'United States':['United States','U.S.','US','America'],'United Kingdom':['United Kingdom','Britain','British','UK'],'Russia':['Russia','Russian'],'Ukraine':['Ukraine'],'Iran':['Iran'],'Israel':['Israel'],'South Korea':['South Korea'],'North Korea':['North Korea'],'Taiwan':['Taiwan'],'China':['China','Chinese'],'Türkiye':['Türkiye','Turkey'],'Czechia':['Czechia','Czech Republic'],'Myanmar':['Myanmar','Burma'],'Democratic Republic of the Congo':['DR Congo','Congo'],'United Arab Emirates':['UAE','United Arab Emirates'],'Syria':['Syria'],'Lebanon':['Lebanon'],'Palestine':['Palestine','Gaza'],'Moldova':['Moldova'],'Poland':['Poland'],'Germany':['Germany'],'France':['France'],'Romania':['Romania'],'Japan':['Japan'],'India':['India'],'Pakistan':['Pakistan'],'Saudi Arabia':['Saudi Arabia']};
 const regionCountries={
  all:null,
@@ -263,18 +263,30 @@ function mapPolygons(){
 }
 function applyMapLabels(){
  if(!globeWorld)return;
- // Every country receives a geographic label on every map tab.
+ const priority=new Set(['Russia','Ukraine','United States','China','India','Brazil','Australia','Canada','Iran','Israel','Türkiye','United Kingdom','France','Germany','Poland','Japan']);
  const labels=worldCountries.map(f=>{
   const name=countryName(f),p=countryCenter(f);
-  return {lat:p.lat,lng:p.lng,text:name,kind:name==='Russia'?'russia':name==='Ukraine'?'ukraine':'country'};
+  return {lat:p.lat,lng:p.lng,text:name,kind:name==='Russia'?'russia':name==='Ukraine'?'ukraine':priority.has(name)?'priority':'country'};
  });
- // One NATO insignia for the alliance area, only on the NATO / Russia view.
  if(mapScope==='nato')labels.push({lat:51.0,lng:8.0,text:'✦ NATO',kind:'nato'});
- globeWorld.labelsData(labels)
-  .labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-  .labelSize(d=>d.kind==='nato'?1.0:(d.kind==='russia'||d.kind==='ukraine'?0.85:0.50))
-  .labelColor(d=>d.kind==='russia'?'#ffb8c0':d.kind==='ukraine'?'#ffe39a':d.kind==='nato'?'#8ed8ff':'#e6f1fb')
-  .labelDotRadius(0).labelAltitude(0.008).labelResolution(3);
+ globeWorld.labelsData(labels).labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
+  .labelSize(d=>d.kind==='nato'?1.35:(d.kind==='russia'||d.kind==='ukraine'?1.45:d.kind==='priority'?0.78:0.54))
+  .labelColor(d=>d.kind==='russia'?'#ffd0d7':d.kind==='ukraine'?'#b8f5ff':d.kind==='nato'?'#a6e8ff':d.kind==='priority'?'#f0f7ff':'#c6d9e9')
+  .labelDotRadius(0).labelAltitude(d=>d.kind==='russia'||d.kind==='ukraine'?0.014:0.010).labelResolution(4);
+}
+function countryGlowVisual(){
+ const glow=[],core=[];
+ worldCountries.forEach(f=>{
+  const n=countryName(f),p=f.properties;
+  const isFocus=mapScope==='ukraine'?['Russia','Ukraine'].includes(n):
+   mapScope==='nato'?(n==='Russia'||natoEuropeMembers.includes(n)):
+   mapScope==='all'?(p.gewcConflictCount>0||p.gewcCount>0):!!p.gewcSelected;
+  if(!isFocus)return;
+  const rgb=n==='Russia'?'255,65,90':(n==='Ukraine'?'55,210,255':(mapScope==='nato'&&natoEuropeMembers.includes(n)?'45,180,255':(mapScope==='energy'?'50,240,215':(mapScope==='middleeast'?'255,180,90':'75,185,255'))));
+  const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[];
+  polys.forEach(poly=>{const ring=poly[0];if(!ring||ring.length<3)return;const points=ring.map(c=>[c[0],c[1]]);glow.push({points,color:'rgba('+rgb+',0.22)',width:10});core.push({points,color:'rgba('+rgb+',0.88)',width:2.2})});
+ });
+ return glow.concat(core);
 }
 let globeFlightFrame=0;
 function animateGlobeTo(scope){
@@ -340,7 +352,7 @@ function applyMapScope(){
   styleCountryForScope(f);
  });
  const atmosphere={all:'#168dff',ukraine:'#168dff',nato:'#168dff',middleeast:'#22bfff',taiwan:'#168dff',energy:'#12d9c0'}[mapScope]||'#168dff';
- globeWorld.atmosphereColor(atmosphere).polygonsData(mapPolygons()).pathsData(mapScope==='ukraine'?ukraineFrontVisual():[]).htmlElementsData([]).labelsData([]).pointsData([]).ringsData([]);
+ globeWorld.atmosphereColor(atmosphere).polygonsData(mapPolygons()).pathsData(countryGlowVisual().concat(mapScope==='ukraine'?ukraineFrontVisual():[])).htmlElementsData([]).labelsData([]).pointsData([]).ringsData([]);
  applyMapLabels();
  animateGlobeTo(mapScope);
 }
@@ -373,7 +385,7 @@ async function loadMap(){
     if(selected&&(count||f.properties.gewcConflictCount>0))mentionedCountries++;
    });
    
-   worldCountries.forEach(styleCountryForScope);globeWorld.polygonsData(mapPolygons()).htmlElementsData([]).pointsData([]).ringsData([]);
+   worldCountries.forEach(styleCountryForScope);globeWorld.polygonsData(mapPolygons()).pathsData(countryGlowVisual().concat(mapScope==='ukraine'?ukraineFrontVisual():[])).htmlElementsData([]).pointsData([]).ringsData([]);
    $('mapStatus').textContent=items.length+' reports · '+mentionedCountries+' countries mentioned · 24h';
    $('mapDetail').innerHTML='<span style="color:#91a2b7">Country borders and labels are shown for the selected region. Red = conflict-related headlines mentioning that country; amber = other news mentions. These are media signals, not verified incident coordinates.</span>';
   }catch(newsError){
