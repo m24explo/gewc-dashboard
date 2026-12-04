@@ -357,16 +357,15 @@ function applyMapLabels(){
   energy:new Set(['Russia','Norway','United Kingdom','Denmark','Germany','Ukraine','Türkiye','Egypt','Yemen','Oman','Iran','Saudi Arabia','United Arab Emirates','Qatar','Iraq','Israel','Panama','Singapore','Japan','South Korea','Taiwan','China'])
  };
  const important=regional[mapScope]||regional.all;
- const compactNames={'United Kingdom':'UK','United States':'USA','Türkiye':'TUR','Russia':'RUSSIA','Ukraine':'UKRAINE','Germany':'GER','France':'FRA','Poland':'POL','Czechia':'CZE','Slovakia':'SVK','Austria':'AUT','Hungary':'HUN','Romania':'ROU','Moldova':'MDA','Bulgaria':'BGR','Greece':'GRE','Italy':'ITA','Spain':'ESP','Netherlands':'NLD','Belgium':'BEL','Luxembourg':'LUX','Estonia':'EST','Latvia':'LAT','Lithuania':'LIT','Belarus':'BLR','Georgia':'GEO','Armenia':'ARM','Azerbaijan':'AZE','Sweden':'SWE','Finland':'FIN','Norway':'NOR','Denmark':'DNK','Iceland':'ISL','Saudi Arabia':'SAU','United Arab Emirates':'UAE','South Korea':'KOR','North Korea':'PRK','Philippines':'PHL','Taiwan':'TWN','China':'CHN','Japan':'JPN','Australia':'AUS','Canada':'CAN','Brazil':'BRA','India':'IND','Iran':'IRN','Israel':'ISR','Syria':'SYR','Lebanon':'LBN','Jordan':'JOR','Iraq':'IRQ','Yemen':'YEM','Oman':'OMN','Egypt':'EGY','Qatar':'QAT','Cyprus':'CYP'};
  const labels=worldCountries.filter(f=>important.has(countryName(f))).map(f=>{
   const name=countryName(f),p=countryCenter(f);
-  return {lat:p.lat,lng:p.lng,text:compactNames[name]||name.toUpperCase(),kind:name==='Russia'?'russia':name==='Ukraine'?'ukraine':mapScope==='nato'&&natoEuropeMembers.includes(name)?'nato':'country',country:name};
+  return {lat:p.lat,lng:p.lng,text:name.toUpperCase(),kind:name==='Russia'?'russia':name==='Ukraine'?'ukraine':mapScope==='nato'&&natoEuropeMembers.includes(name)?'nato':'country',country:name};
  });
  if(mapScope==='nato')labels.push({lat:49.2,lng:9.5,text:'NATO',kind:'nato',country:'NATO'});
  globeWorld.labelsData(labels).labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-  .labelSize(d=>d.kind==='russia'?0.92:d.kind==='ukraine'?0.76:d.kind==='nato'?0.62:0.48)
-  .labelColor(d=>d.kind==='russia'?'#ffd0d7':d.kind==='ukraine'?'#baf6ff':d.kind==='nato'?'#8feaff':'#e2f2ff')
-  .labelDotRadius(0).labelAltitude(d=>d.kind==='russia'||d.kind==='ukraine'?0.012:0.009).labelResolution(6);
+  .labelSize(d=>d.kind==='russia'?0.72:d.kind==='ukraine'?0.56:d.kind==='nato'?0.40:0.27)
+  .labelColor(d=>d.kind==='russia'?'#ffe0e4':d.kind==='ukraine'?'#c9f8ff':d.kind==='nato'?'#8feaff':'#e2f2ff')
+  .labelDotRadius(0).labelAltitude(d=>d.kind==='russia'||d.kind==='ukraine'?0.010:0.007).labelResolution(5);
 }
 function countryGlowVisual(){
   const edge=[];
