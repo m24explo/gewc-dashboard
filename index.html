@@ -116,6 +116,18 @@ button,select,input{border-radius:8px}button.primary{background:linear-gradient(
 @media(max-width:800px){.app-shell{display:block}.app-sidebar{position:relative;height:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}.side-brand{display:none}.side-label,.side-bottom{display:none}.side-nav{display:flex;overflow:auto;gap:5px}.side-nav a,.side-nav a:not(.active){font-size:10px;white-space:nowrap;padding:8px 10px}.side-nav a span{font-size:13px}.intel-top-grid{grid-template-columns:1fr!important}.resize-handle{display:none}.intel-top-grid #liveMap{height:460px}.event-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.event-timeline:before{display:none}}
 @media(max-width:560px){header{position:relative}.header-right{font-size:10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px}.metric strong{font-size:22px}main{padding:14px 10px 28px}.intel-top-grid #liveMap{height:380px;min-height:320px}.event-timeline{grid-template-columns:1fr}.timeline-event{padding-top:18px}.side-nav a{font-size:9px!important;padding:7px 8px!important}.side-nav a span{display:none}}
 @media(prefers-reduced-motion:no-preference){.metric,.panel,.feed-card{animation:panelRise .45s ease both}.intel-top-grid #mapPanel{animation-delay:.05s}.intel-top-grid #livePanel{animation-delay:.12s}@keyframes panelRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+
+/* GEWC map v2 — visible intelligence-grade treatment */
+#mapPanel{background:radial-gradient(ellipse at 50% 42%,rgba(15,76,112,.30),transparent 58%),linear-gradient(145deg,#0b1b2c,#050b14)!important;border:1px solid rgba(75,180,235,.42)!important;box-shadow:0 0 0 1px rgba(38,130,190,.10),0 18px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(150,220,255,.10)!important}
+#mapPanel .panel-head{padding-bottom:10px;border-bottom:1px solid rgba(70,135,180,.20)}
+#liveMap{height:660px!important;min-height:460px!important;border:1px solid rgba(85,180,235,.32)!important;border-radius:12px!important;background:radial-gradient(ellipse at 50% 45%,#123858 0%,#09192a 48%,#030811 100%)!important;box-shadow:inset 0 0 90px rgba(0,0,0,.58),0 0 34px rgba(20,155,230,.16)!important}
+#liveMap canvas{filter:drop-shadow(0 0 22px rgba(40,170,255,.22)) saturate(1.16)}
+#mapPanel .map-filter{background:rgba(13,31,49,.92);border-color:rgba(75,135,180,.30);transition:all .2s ease}
+#mapPanel .map-filter:hover,#mapPanel .map-filter.active{border-color:#52d8f4;background:linear-gradient(120deg,rgba(9,73,100,.95),rgba(12,43,69,.95));box-shadow:0 0 16px rgba(55,195,235,.20);color:#c8f8ff}
+#mapPanel .map-legend{background:rgba(3,12,22,.58);border:1px solid rgba(75,135,180,.22);border-radius:8px;padding:10px 12px}
+#mapStatus{color:#7fe7f4;font-size:10px;letter-spacing:.35px}
+#mapDetail{background:linear-gradient(110deg,rgba(9,27,44,.95),rgba(5,15,27,.95));border-color:rgba(70,145,190,.32)}
+@media(max-width:680px){#liveMap{height:440px!important;min-height:340px!important}}
 </style></head><body>
 <div class="app-shell">
 <aside class="app-sidebar">
