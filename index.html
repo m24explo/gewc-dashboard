@@ -208,7 +208,7 @@ const natoEuropeMembers=['Iceland','Norway','Denmark','United Kingdom','France',
 const natoFlagUrl='https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_NATO.svg';
 const russiaFlagUrl='https://flagcdn.com/w80/ru.png';
 const ukraineFlagUrl='https://flagcdn.com/w80/ua.png';
-const regionViews={all:{lat:24,lng:12,altitude:2.55},ukraine:{lat:49.1,lng:34.5,altitude:0.56},nato:{lat:55,lng:24,altitude:1.30},middleeast:{lat:28,lng:43,altitude:1.25},taiwan:{lat:25,lng:123,altitude:1.30},energy:{lat:25,lng:30,altitude:1.72}};
+const regionViews={all:{lat:24,lng:12,altitude:2.55},ukraine:{lat:49.0,lng:34.5,altitude:0.82},nato:{lat:55,lng:24,altitude:1.30},middleeast:{lat:28,lng:43,altitude:1.25},taiwan:{lat:25,lng:123,altitude:1.30},energy:{lat:25,lng:30,altitude:1.72}};
 function countryName(f){const raw=f.properties.ADMIN||f.properties.name||f.properties.NAME||'Unknown';return raw==='Turkey'?'Türkiye':raw==='Czech Republic'?'Czechia':raw}
 function countryTerms(name){return countryAliases[name]||[name]}
 function headlineMentions(country,items){const terms=countryTerms(country).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));const re=new RegExp('(^|[^a-z])('+terms.join('|')+')([^a-z]|$)','i');return items.filter(a=>re.test(a.title||''))}
@@ -231,6 +231,7 @@ function initMap(){
   .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
   .showAtmosphere(true).atmosphereColor('#28aaff').atmosphereAltitude(0.32)
   .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
+  .pathsData([]).pathPoints(d=>d.points).pathPointLat(p=>p[1]).pathPointLng(p=>p[0]).pathPointAlt(0.018).pathResolution(3).pathColor(d=>d.color).pathStroke(d=>d.width).pathDashLength(1).pathDashGap(0)
   .polygonCapColor(d=>d.properties.isConflictGlow?'rgba(255,12,42,0.16)':d.properties.isConflictZone?'rgba(255,12,42,0.42)':d.properties.gewcThemeFill||intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
   .polygonSideColor(d=>d.properties.isConflictGlow?'rgba(255,18,48,0.24)':d.properties.isConflictZone?'rgba(255,18,48,0.58)':d.properties.gewcThemeSide|| (d.properties.gewcSelected?'rgba(0,105,175,0.34)':'rgba(12,28,44,0.10)'))
   .polygonStrokeColor(d=>d.properties.isConflictGlow?'rgba(255,70,105,0.58)':d.properties.isConflictZone?'rgba(255,70,105,1)':d.properties.gewcThemeStroke||(d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(80,195,255,0.96)':'rgba(65,145,195,0.72)'))
@@ -246,6 +247,15 @@ function initMap(){
  loadMap();
 }
 function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.width(el.clientWidth).height(el.clientHeight)}
+function ukraineFrontVisual(){
+ // Decorative schematic front trace for visual emphasis only; not a verified live frontline.
+ const points=[[37.7,48.1],[37.4,48.4],[37.9,48.8],[38.3,49.0],[37.8,49.3],[37.2,49.5],[36.7,49.8],[36.4,50.1],[36.0,50.2],[35.7,49.9],[35.3,49.6],[35.0,49.3],[34.6,49.1],[34.2,48.8],[34.0,48.4],[33.6,48.1],[33.2,47.9],[33.0,47.5],[32.7,47.2],[32.2,46.9],[31.8,46.7]];
+ return [
+  {points,color:'rgba(255,24,52,0.22)',width:18},
+  {points,color:'rgba(255,35,60,0.72)',width:8},
+  {points,color:'rgba(255,105,125,1)',width:3}
+ ];
+}
 function mapPolygons(){
  // Show real country boundaries only. Do not draw invented conflict-zone polygons:
  // conflict/frontline geometry must come from a verified geospatial source.
@@ -299,8 +309,8 @@ function applyMapScope(){
   f.properties.gewcAlliance=mapScope==='nato'?(n==='Russia'?'russia':(natoEuropeMembers.includes(n)?'nato':null)):null;
   f.properties.gewcThemeFill=null;f.properties.gewcThemeSide=null;f.properties.gewcThemeStroke=null;f.properties.gewcThemeAltitude=null;
   if(mapScope==='ukraine'){
-   if(n==='Russia'){f.properties.gewcThemeFill='rgba(255,32,58,0.56)';f.properties.gewcThemeSide='rgba(255,25,52,0.42)';f.properties.gewcThemeStroke='rgba(255,105,125,1)';f.properties.gewcThemeAltitude=0.010}
-   if(n==='Ukraine'){f.properties.gewcThemeFill='rgba(0,145,255,0.52)';f.properties.gewcThemeSide='rgba(0,145,255,0.38)';f.properties.gewcThemeStroke='rgba(75,215,255,1)';f.properties.gewcThemeAltitude=0.012}
+   if(n==='Russia'){f.properties.gewcThemeFill='rgba(255,35,65,0.24)';f.properties.gewcThemeSide='rgba(255,25,52,0.22)';f.properties.gewcThemeStroke='rgba(255,105,125,1)';f.properties.gewcThemeAltitude=0.006}
+   if(n==='Ukraine'){f.properties.gewcThemeFill='rgba(0,145,255,0.26)';f.properties.gewcThemeSide='rgba(0,145,255,0.22)';f.properties.gewcThemeStroke='rgba(75,215,255,1)';f.properties.gewcThemeAltitude=0.007}
   }else if(mapScope==='nato'){
    if(n==='Russia'){f.properties.gewcThemeFill='rgba(255,20,48,0.58)';f.properties.gewcThemeSide='rgba(255,20,48,0.42)';f.properties.gewcThemeStroke='rgba(255,95,115,1)';f.properties.gewcThemeAltitude=0.010}
    else if(natoEuropeMembers.includes(n)){f.properties.gewcThemeFill='rgba(0,125,255,0.56)';f.properties.gewcThemeSide='rgba(0,125,255,0.42)';f.properties.gewcThemeStroke='rgba(80,200,255,1)';f.properties.gewcThemeAltitude=0.009}
@@ -315,7 +325,7 @@ function applyMapScope(){
   }
  });
  
- globeWorld.polygonsData(mapPolygons()).htmlElementsData([]).labelsData([]).pointsData([]).ringsData([]);
+ globeWorld.polygonsData(mapPolygons()).pathsData(mapScope==='ukraine'?ukraineFrontVisual():[]).htmlElementsData([]).labelsData([]).pointsData([]).ringsData([]);
  applyMapLabels();
  animateGlobeTo(mapScope);
 }
