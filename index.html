@@ -384,7 +384,10 @@ function applyMapScope(){
   styleCountryForScope(f);
  });
  const atmosphere={all:'#168dff',ukraine:'#168dff',nato:'#168dff',middleeast:'#22bfff',taiwan:'#168dff',energy:'#12d9c0'}[mapScope]||'#168dff';
- globeWorld.atmosphereColor(atmosphere);\n globeWorld.polygonsData(mapPolygons());\n globeWorld.pathsData(mapScope==='ukraine'?ukraineFrontVisual():[]);\n globeWorld.htmlElementsData([]);globeWorld.labelsData([]);globeWorld.pointsData([]);globeWorld.ringsData([]);
+ globeWorld.atmosphereColor(atmosphere);
+ globeWorld.polygonsData(mapPolygons());
+ globeWorld.pathsData(mapScope==='ukraine'?ukraineFrontVisual():[]);
+ globeWorld.htmlElementsData([]);globeWorld.labelsData([]);globeWorld.pointsData([]);globeWorld.ringsData([]);
  applyMapLabels();
  animateGlobeTo(mapScope);
 }
@@ -417,7 +420,11 @@ async function loadMap(){
     if(selected&&(count||f.properties.gewcConflictCount>0))mentionedCountries++;
    });
    
-   worldCountries.forEach(styleCountryForScope);\n   if(!globeWorld)throw Error('3D globe instance is not initialized');\n   globeWorld.polygonsData(mapPolygons());\n   globeWorld.pathsData(countryGlowVisual().concat(mapScope==='ukraine'?ukraineFrontVisual():[]));\n   globeWorld.htmlElementsData([]);globeWorld.pointsData([]);globeWorld.ringsData([]);
+   worldCountries.forEach(styleCountryForScope);
+   if(!globeWorld)throw Error('3D globe instance is not initialized');
+   globeWorld.polygonsData(mapPolygons());
+   globeWorld.pathsData(countryGlowVisual().concat(mapScope==='ukraine'?ukraineFrontVisual():[]));
+   globeWorld.htmlElementsData([]);globeWorld.pointsData([]);globeWorld.ringsData([]);
    $('mapStatus').textContent=items.length+' reports · '+mentionedCountries+' countries mentioned · 24h';
    $('mapDetail').innerHTML='<span style="color:#91a2b7">Country borders and labels are shown for the selected region. Red = conflict-related headlines mentioning that country; amber = other news mentions. These are media signals, not verified incident coordinates.</span>';
   }catch(newsError){
