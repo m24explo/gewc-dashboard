@@ -293,7 +293,7 @@ async function initMap(){
    .globeImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg')
    .bumpImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png')
    .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
-   .showAtmosphere(true).atmosphereColor('#28aaff').atmosphereAltitude(0.38).bumpScale(0.42)
+   .showAtmosphere(true).atmosphereColor('#28aaff').atmosphereAltitude(0.38)
    .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
    .pathsData([]).pathPoints(d=>d.points).pathPointLat(p=>p[1]).pathPointLng(p=>p[0]).pathPointAlt(0.018).pathResolution(3).pathColor(d=>d.color).pathStroke(d=>d.width).pathDashLength(1).pathDashGap(0)
    .polygonCapColor(d=>d.properties.isConflictGlow?'rgba(255,12,42,0.16)':d.properties.isConflictZone?'rgba(255,12,42,0.42)':d.properties.gewcThemeFill||intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
