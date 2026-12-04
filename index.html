@@ -241,28 +241,39 @@ function countryCenter(f){
 const conflictPattern=/\b(airstrike|air strike|missile|drone attack|shelling|bombardment|invasion|offensive|ground assault|troops clash|armed clash|fighting|battle|combat|casualties|killed|wounded|explosion|artillery|rocket attack|military strike|attack on|attacks on|war zone|ceasefire violation)\b/i;
 function conflictMentions(country,items){return headlineMentions(country,items).filter(a=>conflictPattern.test((a.title||'')+' '+(a.snippet||'')))}
 function intensityColor(n,selected,conflicts){if(!selected)return 'rgba(5,18,36,0.10)';if(conflicts>0)return conflicts>=3?'rgba(255,18,42,0.94)':'rgba(255,45,65,0.84)';return n>=4?'rgba(255,145,35,0.86)':n>=2?'rgba(255,190,45,0.76)':n===1?'rgba(0,190,255,0.62)':'rgba(0,105,185,0.26)'}
-function initMap(){
- const el=$('liveMap');if(!window.Globe){$('mapStatus').textContent='3D globe library unavailable';return}
- globeWorld=Globe()(el)
-  .globeImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg')
-  .bumpImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png')
-  .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
-  .showAtmosphere(true).atmosphereColor('#28aaff').atmosphereAltitude(0.38).bumpScale(0.42)
-  .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
-  .pathsData([]).pathPoints(d=>d.points).pathPointLat(p=>p[1]).pathPointLng(p=>p[0]).pathPointAlt(0.018).pathResolution(3).pathColor(d=>d.color).pathStroke(d=>d.width).pathDashLength(1).pathDashGap(0)
-  .polygonCapColor(d=>d.properties.isConflictGlow?'rgba(255,12,42,0.16)':d.properties.isConflictZone?'rgba(255,12,42,0.42)':d.properties.gewcThemeFill||intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
-  .polygonSideColor(d=>d.properties.isConflictGlow?'rgba(255,18,48,0.24)':d.properties.isConflictZone?'rgba(255,18,48,0.58)':d.properties.gewcThemeSide|| (d.properties.gewcSelected?'rgba(0,105,175,0.34)':'rgba(12,28,44,0.10)'))
-  .polygonStrokeColor(d=>d.properties.isConflictGlow?'rgba(255,70,105,0.58)':d.properties.isConflictZone?'rgba(255,70,105,1)':d.properties.gewcThemeStroke||(d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(80,195,255,0.96)':'rgba(65,145,195,0.72)'))
-  .polygonAltitude(d=>d.properties.isConflictGlow?0.003:d.properties.isConflictZone?0.006:d.properties.gewcThemeAltitude|| (d.properties.gewcConflictCount>0?0.007:d.properties.gewcSelected?0.005:0.001))
-  .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(countryName(d))+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><span style="color:#ff6575">'+(p.gewcConflictCount||0)+' conflict-related reports</span><br><small>Click for related reports</small></div>'})
-  .onPolygonClick(d=>showCountryArticles(countryName(d)))
-  .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
-  .labelsData([]).htmlElementsData([]).pointsData([]).ringsData([])
-  .width(el.clientWidth).height(el.clientHeight);
- globeWorld.pointOfView(regionViews.all,0);
- globeWorld.controls().autoRotate=true;globeWorld.controls().autoRotateSpeed=0.11;globeWorld.controls().enableDamping=true;
- window.addEventListener('resize',resizeGlobe);
- loadMap();
+let mapInitPromise=null,mapLoadInProgress=false;
+async function ensureGlobeLibrary(){
+ if(typeof window.Globe==='function')return;
+ for(const src of ['https://cdn.jsdelivr.net/npm/globe.gl','https://unpkg.com/globe.gl']){
+  try{await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.async=true;const t=setTimeout(()=>{s.remove();reject(Error('CDN timeout'))},12000);s.onload=()=>{clearTimeout(t);typeof window.Globe==='function'?resolve():reject(Error('Globe API missing'))};s.onerror=()=>{clearTimeout(t);s.remove();reject(Error('CDN unavailable'))};document.head.appendChild(s)});if(typeof window.Globe==='function')return}catch(e){}
+ }
+ throw Error('3D globe library unavailable from both CDNs');
+}
+async function initMap(){
+ if(mapInitPromise)return mapInitPromise;
+ mapInitPromise=(async()=>{
+  const el=$('liveMap');if(!el)throw Error('Map container not found');
+  $('mapStatus').textContent='Initializing 3D globe…';await ensureGlobeLibrary();if(globeWorld)return;
+  globeWorld=window.Globe()(el)
+   .globeImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg')
+   .bumpImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png')
+   .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
+   .showAtmosphere(true).atmosphereColor('#28aaff').atmosphereAltitude(0.38).bumpScale(0.42)
+   .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
+   .pathsData([]).pathPoints(d=>d.points).pathPointLat(p=>p[1]).pathPointLng(p=>p[0]).pathPointAlt(0.018).pathResolution(3).pathColor(d=>d.color).pathStroke(d=>d.width).pathDashLength(1).pathDashGap(0)
+   .polygonCapColor(d=>d.properties.isConflictGlow?'rgba(255,12,42,0.16)':d.properties.isConflictZone?'rgba(255,12,42,0.42)':d.properties.gewcThemeFill||intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
+   .polygonSideColor(d=>d.properties.isConflictGlow?'rgba(255,18,48,0.24)':d.properties.isConflictZone?'rgba(255,18,48,0.58)':d.properties.gewcThemeSide||(d.properties.gewcSelected?'rgba(0,105,175,0.34)':'rgba(12,28,44,0.10)'))
+   .polygonStrokeColor(d=>d.properties.isConflictGlow?'rgba(255,70,105,0.58)':d.properties.isConflictZone?'rgba(255,70,105,1)':d.properties.gewcThemeStroke||(d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(80,195,255,0.96)':'rgba(65,145,195,0.72)'))
+   .polygonAltitude(d=>d.properties.isConflictGlow?0.003:d.properties.isConflictZone?0.006:d.properties.gewcThemeAltitude||(d.properties.gewcConflictCount>0?0.007:d.properties.gewcSelected?0.005:0.001))
+   .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(countryName(d))+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><span style="color:#ff6575">'+(p.gewcConflictCount||0)+' conflict-related reports</span><br><small>Click for related reports</small></div>'})
+   .onPolygonClick(d=>{if(d)showCountryArticles(countryName(d))})
+   .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
+   .labelsData([]).htmlElementsData([]).pointsData([]).ringsData([])
+   .width(Math.max(320,el.clientWidth)).height(Math.max(300,el.clientHeight));
+  globeWorld.pointOfView(regionViews.all,0);globeWorld.controls().autoRotate=true;globeWorld.controls().autoRotateSpeed=0.11;globeWorld.controls().enableDamping=true;
+  window.addEventListener('resize',resizeGlobe);await loadMap();
+ })().catch(e=>{$('mapStatus').textContent='Globe initialization failed · '+e.message;$('mapDetail').textContent='The map engine could not start. Reload the page or check CDN access.';throw e}).finally(()=>{mapInitPromise=null});
+ return mapInitPromise;
 }
 function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.width(el.clientWidth).height(el.clientHeight)}
 function ukraineFrontVisual(){
@@ -393,6 +404,9 @@ function applyMapScope(){
 }
 
 async function loadMap(){
+ if(mapLoadInProgress)return;
+ if(!globeWorld){$('mapStatus').textContent='Waiting for 3D globe initialization…';return}
+ mapLoadInProgress=true;
  $('mapStatus').textContent='Loading country borders…';
  try{
   if(!worldCountries.length){
@@ -432,6 +446,7 @@ async function loadMap(){
    $('mapDetail').innerHTML='<span style="color:#ffbd75">The globe and country borders are available. GDELT could not provide news data; use Update map to retry.</span>';
   }
  }catch(e){$('mapStatus').textContent='Map data unavailable: '+e.message;$('mapDetail').textContent='Country boundaries could not be loaded. Try Update map.'}
+ finally{mapLoadInProgress=false}
 }
 async function showCountryArticles(country){
  const detail=$('mapDetail');detail.innerHTML='<b>'+safeText(country)+'</b> · Loading related reports…';
@@ -476,5 +491,5 @@ function stopResize(){resizing=false;splitter.classList.remove('dragging')}
 splitter.addEventListener('pointerup',stopResize);splitter.addEventListener('pointercancel',stopResize);
 splitter.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const grid=document.querySelector('.intel-top-grid'),v=parseFloat(getComputedStyle(grid).getPropertyValue('--map-fr'))||68,n=Math.max(35,Math.min(80,v+(e.key==='ArrowRight'?3:-3)));setPanelRatio(n,100-n)}});
 
-function clock(){$('clock').textContent=new Date().toISOString().slice(11,19)+' UTC'}$('refresh').addEventListener('click',refresh);['search','priorityFilter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));$('region').addEventListener('change',refresh);clock();setInterval(clock,1000);refresh();setInterval(refresh,300000);initMap();setInterval(loadMap,900000);
+function clock(){$('clock').textContent=new Date().toISOString().slice(11,19)+' UTC'}$('refresh').addEventListener('click',refresh);['search','priorityFilter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));$('region').addEventListener('change',refresh);clock();setInterval(clock,1000);refresh();setInterval(refresh,300000);initMap().catch(()=>{});setInterval(()=>{if(globeWorld)loadMap()},900000);
 </script></body></html>
