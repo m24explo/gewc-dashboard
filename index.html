@@ -410,11 +410,18 @@ async function loadMap(){
  $('mapStatus').textContent='Loading country borders…';
  try{
   if(!worldCountries.length){
-   let worldRes;
-   try{worldRes=await fetch(worldGeoUrl)}catch(e){throw Error('Country boundary source unreachable')}
-   if(!worldRes.ok)throw Error('Country boundaries HTTP '+worldRes.status);
-   const worldData=await worldRes.json();
-   if(!Array.isArray(worldData.features))throw Error('Country boundary file has no features');
+   let worldData=null,lastGeoError=null;
+   const geoSources=[worldGeoUrl,'https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson'];
+   for(const source of geoSources){
+    try{
+     const response=await fetch(source,{cache:'force-cache'});
+     if(!response.ok)throw Error('HTTP '+response.status);
+     const candidate=await response.json();
+     if(!Array.isArray(candidate.features))throw Error('Invalid GeoJSON feature collection');
+     worldData=candidate;break;
+    }catch(error){lastGeoError=error}
+   }
+   if(!worldData)throw Error('Country boundary sources unavailable: '+(lastGeoError?.message||'unknown error'));
    worldCountries=worldData.features.filter(f=>f.properties&&countryName(f)!=='Antarctica');
    worldCountries.forEach(f=>{f.properties.gewcCount=0;f.properties.gewcConflictCount=0;f.properties.gewcSelected=true});
   }
@@ -461,7 +468,7 @@ async function showCountryArticles(country){
  }catch(e){detail.innerHTML='<b>'+safeText(country)+'</b><p style="color:#ff9eaa">Could not load reports: '+safeText(e.message)+'</p>'}
 }
 function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-map]').forEach(x=>x.classList.remove('active'));b.classList.add('active');mapScope=b.dataset.map;loadMap()}));
+document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-map]').forEach(x=>x.classList.remove('active'));b.classList.add('active');mapScope=b.dataset.map;applyMapScope();loadMap()}));
 $('mapRefresh').addEventListener('click',loadMap);
 
 const channels={
