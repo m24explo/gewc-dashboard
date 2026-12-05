@@ -50,3 +50,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if
 document.addEventListener('gewc:map',drawPanels);
 const baseApply=applyLanguage;applyLanguage=function(){baseApply();drawNav();drawPanels()};
 drawNav();drawPanels();
+
+// nPerf: link only; their terms require written permission to reuse maps or data
+const baseDraw=drawPanels;drawPanels=function(){baseDraw();if(view.id!=='net')return;
+ const a=document.createElement('a');a.className='ext';a.target='_blank';a.rel='noopener noreferrer';
+ a.href='https://www.nperf.com/ro/map/RO/-/171617.Vodafone-Mobile/signal?ll=45.52944081525669&lg=25.1092529296875&zoom=7';
+ a.textContent=lang==='ro'?'Hartă de acoperire mobilă Vodafone România pe nPerf ↗':'Vodafone Romania mobile coverage map on nPerf ↗';
+ el('viewNote').append(document.createElement('br'),a)};
+document.removeEventListener('gewc:map',baseDraw);document.addEventListener('gewc:map',drawPanels);drawPanels();
