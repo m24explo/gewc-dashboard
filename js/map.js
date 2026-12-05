@@ -27,7 +27,7 @@ function styleOf(f){const n=countryName(f),p=f.properties;
  if(['middleeast','taiwan','energy'].includes(mapScope)&&inScope(n))return{cap:p.conflicts?'rgba(190,28,45,.45)':'rgba(20,110,200,.3)',line:'#7fcaff',alt:.005};
  return{cap:'rgba(5,16,34,.16)',line:'rgba(150,200,245,.7)',alt:.004}}
 function glowPaths(){const out=[];worldCountries.forEach(f=>{const s=styleOf(f);if(!s.glow)return;const g=f.geometry;(g.type==='Polygon'?[g.coordinates]:g.coordinates).forEach(poly=>{if(poly[0].length<12)return;
- [[.34,.16],[.14,.35],[.04,.95]].forEach(([w,o])=>out.push({points:poly[0],width:w,color:'rgba('+s.glow+','+o+')',alt:s.alt+.001}))})});return out}
+ [[.26,.22],[.05,.95]].forEach(([w,o])=>out.push({points:poly[0],width:w,color:'rgba('+s.glow+','+o+')',alt:s.alt+.001}))})});return out}
 const labelSets={ukraine:['Russia','Ukraine','Norway','Sweden','Finland','Estonia','Latvia','Lithuania','Belarus','Poland','Germany','Czechia','Slovakia','Austria','Hungary','Romania','Moldova','Italy','Türkiye'],
  all:['Russia','Ukraine','United States','China','India','Brazil','Australia','Canada','Iran','Türkiye','France','Germany','Japan','Egypt'],
  middleeast:['Türkiye','Syria','Lebanon','Israel','Jordan','Iraq','Iran','Saudi Arabia','Yemen','Oman','Qatar','Egypt','Cyprus'],
@@ -46,7 +46,14 @@ function drawSummary(){const names={all:'Overview',ukraine:'Ukraine / Russia',na
  $('regionFlag').style.visibility=mapScope==='ukraine'?'visible':'hidden'}
 function paint(){if(!globeWorld||!worldCountries.length)return;
  globeWorld.polygonsData([...worldCountries]).polygonCapColor(f=>styleOf(f).cap).polygonStrokeColor(f=>styleOf(f).line).polygonAltitude(f=>styleOf(f).alt);
- globeWorld.pathsData(glowPaths());drawLabels();drawSummary()}
+ globeWorld.pathsData(glowPaths());if(drawnScope!==mapScope){drawnScope=mapScope;drawLabels();drawZones()}drawSummary();document.dispatchEvent(new Event('gewc:map'))}
+let drawnScope=null;
+// illustrative pulse points over the current conflict area, not verified strike coordinates
+const conflictZones=[[48.0,37.8],[48.6,38.2],[47.5,35.8],[46.7,33.0],[49.7,37.6]];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawZones(){const z=['ukraine','all','nato'].includes(mapScope)?conflictZones.map(([lat,lng],i)=>({lat,lng,i})):[];
+ globeWorld.pointsData(z).pointColor(()=>'#ff5a3c').pointAltitude(.012).pointRadius(.16);
+ globeWorld.ringsData(calm?[]:z).ringColor(()=>t=>'rgba(255,60,50,'+(1-t)+')').ringAltitude(.013).ringMaxRadius(1.8).ringPropagationSpeed(1.1).ringRepeatPeriod(d=>1100+d.i*170)}
 function setScope(scope){mapScope=scope;$('regionSelect').value=scope;document.querySelectorAll('[data-map]').forEach(b=>b.classList.toggle('active',b.dataset.map===scope));if(!globeWorld)return;paint();globeWorld.pointOfView(regionViews[scope],1600);loadMap()}
 function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.width(el.clientWidth).height(el.clientHeight)}
 async function loadMap(){if(!globeWorld)return;const request=++mapRequest;
@@ -57,10 +64,10 @@ async function loadMap(){if(!globeWorld)return;const request=++mapRequest;
   paint();$('mapStatus').textContent=mapItems.length+' matching reports'}
  catch(e){if(request===mapRequest)$('mapStatus').textContent='Map data unavailable · '+e.message}}
 function showCountryArticles(country){const name=country==='Crimea'?'Crimea':country,rows=headlineMentions(name,mapItems).slice(0,8);
- $('mapDetail').innerHTML='<b>'+esc(name)+'</b> · '+rows.length+' related reports'+(rows.length?'<div class="country-reports">'+rows.map(a=>'<a href="'+esc(safeUrl(a.url))+'" target="_blank" rel="noopener noreferrer"><b>'+esc(a.title)+'</b><small>'+esc(a.domain||'')+' · '+esc(fmt(a.seendate))+'</small></a>').join('')+'</div>':'<p>No matching headlines in the current feed.</p>')}
+ $('mapDetail').innerHTML='<b>'+esc(name)+'</b> · '+rows.length+' related reports'+(rows.length?'<div class="country-reports">'+rows.map(a=>'<a href="'+esc(safeUrl(a.url))+'" target="_blank" rel="noopener noreferrer"><b>'+esc(title(a))+'</b><small>'+esc(a.domain||'')+' · '+esc(fmt(a.seendate))+'</small></a>').join('')+'</div>':'<p>No matching headlines in the current feed.</p>')}
 async function initMap(){const el=$('liveMap');
  try{if(typeof Globe!=='function')throw Error('3D library did not load');
-  globeWorld=new Globe(el).globeImageUrl('assets/earth-night.jpg').backgroundImageUrl('assets/night-sky.png').showAtmosphere(true).atmosphereColor('#3aa6ff').atmosphereAltitude(.2)
+  globeWorld=new Globe(el,{rendererConfig:{antialias:true,powerPreference:'high-performance'}}).globeImageUrl('assets/earth-night.jpg').backgroundImageUrl('assets/night-sky.png').showAtmosphere(true).atmosphereColor('#00b7ff').atmosphereAltitude(.28)
    .polygonSideColor(()=>'rgba(30,110,200,.12)').polygonsTransitionDuration(0)
    .polygonLabel(f=>'<b>'+esc(countryName(f)+(f.properties.occupied?' (Ukraine, occupied)':''))+'</b><br>'+(f.properties.count||0)+' matching headlines')
    .onPolygonClick(f=>showCountryArticles(countryName(f))).onPolygonHover(f=>{el.style.cursor=f?'pointer':'grab'})
@@ -68,7 +75,11 @@ async function initMap(){const el=$('liveMap');
    .width(el.clientWidth).height(el.clientHeight);
   const m=globeWorld.globeMaterial();m.color.setRGB(.75,.9,1.25);m.emissive.setRGB(.55,.6,.75);m.emissiveMap=m.map;
   globeWorld.onGlobeReady(()=>{const mt=globeWorld.globeMaterial();mt.emissiveMap=mt.map;if(mt.map)mt.map.anisotropy=8;mt.needsUpdate=true});
-  globeWorld.pointOfView(regionViews[mapScope],0);new ResizeObserver(resizeGlobe).observe(el);
+  globeWorld.pointOfView(regionViews[mapScope],0);
+  globeWorld.renderer().setPixelRatio(Math.min(devicePixelRatio,1.5));const c=globeWorld.controls();c.enableDamping=true;c.dampingFactor=.12;
+  // stop rendering while the globe is off screen or the tab is hidden
+  let seen=true;const run=()=>seen&&!document.hidden?globeWorld.resumeAnimation():globeWorld.pauseAnimation();
+  new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()}).observe(el);document.addEventListener('visibilitychange',run);new ResizeObserver(resizeGlobe).observe(el);
   const zoom=k=>{const v=globeWorld.pointOfView();globeWorld.pointOfView({altitude:Math.min(4,Math.max(.3,v.altitude*k))},300)};
   $('ctlIn').onclick=()=>zoom(.75);$('ctlOut').onclick=()=>zoom(1.33);$('ctlGlobe').onclick=()=>setScope('all');$('ctlFocus').onclick=()=>globeWorld.pointOfView(regionViews[mapScope],900);
   $('ctlLayers').onclick=()=>{lightsOn=!lightsOn;globeWorld.globeMaterial().emissiveIntensity=lightsOn?1:0};

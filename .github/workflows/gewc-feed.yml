@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - ".github/workflows/gewc-feed.yml"
+      - "scripts/translate.py"
 permissions:
   contents: write
 jobs:
@@ -13,6 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.gewc-model
+          key: argos-en-ro-1.9
       - name: Fetch GDELT public news data
         run: |
           mkdir -p data
@@ -21,7 +29,7 @@ jobs:
           now = datetime.datetime.now(datetime.timezone.utc).isoformat()
           articles = []
           source_used = "GDELT DOC 2.0"
-          query = '(Ukraine OR Russia OR NATO OR Taiwan OR Israel OR Iran OR "South China Sea" OR missile OR drone OR "military escalation" OR "critical infrastructure")'
+          query = '(Ukraine OR Russia OR NATO OR Taiwan OR Israel OR Iran OR "South China Sea" OR missile OR drone OR "military escalation" OR "critical infrastructure") sourcelang:english'
           params = urllib.parse.urlencode({"query":query,"mode":"ArtList","format":"json","maxrecords":100,"sort":"DateDesc","timespan":"24h"})
           req = urllib.request.Request("https://api.gdeltproject.org/api/v2/doc/doc?"+params,headers={"User-Agent":"Mozilla/5.0 GEWC/1.0","Accept":"application/json"})
           try:
@@ -67,6 +75,11 @@ jobs:
               json.dump(output,f,ensure_ascii=False,separators=(",",":"))
           print("Saved",len(unique),"articles from",source_used)
           PY
+      - name: Translate headlines to Romanian
+        continue-on-error: true
+        run: |
+          pip install -q ctranslate2 sentencepiece
+          python scripts/translate.py
       - name: Commit refreshed feed
         run: |
           git config user.name "github-actions[bot]"
