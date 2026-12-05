@@ -67,7 +67,7 @@ function showCountryArticles(country){const name=country==='Crimea'?'Crimea':cou
  $('mapDetail').innerHTML='<b>'+esc(name)+'</b> · '+rows.length+' related reports'+(rows.length?'<div class="country-reports">'+rows.map(a=>'<a href="'+esc(safeUrl(a.url))+'" target="_blank" rel="noopener noreferrer"><b>'+esc(title(a))+'</b><small>'+esc(a.domain||'')+' · '+esc(fmt(a.seendate))+'</small></a>').join('')+'</div>':'<p>No matching headlines in the current feed.</p>')}
 async function initMap(){const el=$('liveMap');
  try{if(typeof Globe!=='function')throw Error('3D library did not load');
-  globeWorld=new Globe(el,{rendererConfig:{antialias:true,powerPreference:'high-performance'}}).globeImageUrl('assets/earth-night.jpg').backgroundImageUrl('assets/night-sky.png').showAtmosphere(true).atmosphereColor('#00b7ff').atmosphereAltitude(.28)
+  globeWorld=new Globe(el,{rendererConfig:{antialias:true,alpha:true,powerPreference:'high-performance'}}).globeImageUrl('assets/earth-night.jpg').backgroundColor('rgba(0,0,0,0)').showAtmosphere(true).atmosphereColor('#00b7ff').atmosphereAltitude(.28)
    .polygonSideColor(()=>'rgba(30,110,200,.12)').polygonsTransitionDuration(0)
    .polygonLabel(f=>'<b>'+esc(countryName(f)+(f.properties.occupied?' (Ukraine, occupied)':''))+'</b><br>'+(f.properties.count||0)+' matching headlines')
    .onPolygonClick(f=>showCountryArticles(countryName(f))).onPolygonHover(f=>{el.style.cursor=f?'pointer':'grab'})
