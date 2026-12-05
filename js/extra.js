@@ -7,7 +7,7 @@ const title=a=>(lang==='ro'&&a.title_ro)||a.title||'';
 function ago(a){const m=Math.max(0,Math.round((Date.now()-parseDate(a.seendate))/6e4));return m<60?m+' '+L('m'):m<1440?Math.round(m/60)+' '+L('h'):Math.round(m/1440)+' '+L('d')}
 const link=(a,cls,inner)=>'<a class="'+cls+'" href="'+esc(safeUrl(a.url))+'" target="_blank" rel="noopener noreferrer">'+inner+'</a>';
 let allNews=[];
-function drawTimeline(){const items=(mapScope==='all'?allNews:mapItems).filter(a=>parseDate(a.seendate)&&priority(a)!=='standard').sort((a,b)=>parseDate(b.seendate)-parseDate(a.seendate)).slice(0,4).reverse();
+function drawTimeline(){const items=mapItems.filter(a=>parseDate(a.seendate)&&priority(a)!=='standard').sort((a,b)=>parseDate(b.seendate)-parseDate(a.seendate)).slice(0,4).reverse();
  $('eventTimeline').innerHTML=items.length?items.map(a=>link(a,'tl '+priority(a),'<time>'+ago(a)+'</time><b>'+esc(title(a))+'</b><small>'+esc(a.domain||'')+'</small>')).join('')+'<div class="tl now"><time>'+L('now')+'</time><b>'+L('active')+'</b></div>':'<div class="timeline-empty">'+L('none')+'</div>';
  $('timelineCount').textContent=$('regionSelect').selectedOptions[0].textContent}
 const nuclearRe=/\b(nuclear|atomic|radiation|warhead)\b/i,missileRe=/\b(missiles?|ballistic|rockets?|ICBM)\b/i;
