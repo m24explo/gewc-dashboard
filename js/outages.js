@@ -18,7 +18,7 @@ function outDraw(){const sel=$id('outCountry'),pick=sel.value,svg=$id('outMap');
  $id('outNews').innerHTML='<b>'+esc(pick||'Toate țările')+' · '+items.length+' știri despre pene de curent</b>'+(items.length?'<div class="country-reports">'+items.slice(0,8).map(a=>link(a,'',esc(title(a))+'<small>'+esc(a.domain||'')+' · '+ago(a)+'</small>')).join('')+'</div>':'<p>Nicio știre în fluxul curent. Asta nu înseamnă că nu există întreruperi.</p>');
  $id('outLinks').innerHTML=[...(outLinks[pick]||[]),...outLinks['']].map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+esc(n)+' ↗</a>').join('')}
 function outShow(on){if(on&&wxOpen)wxShow(false);outOpen=on;$id('outStage').hidden=!on;document.querySelector('.map-stage').hidden=on;$id('outTab').classList.toggle('active',on);
- document.querySelectorAll('[data-map]').forEach(b=>b.classList.toggle('active',!on&&b.dataset.map===mapScope));if(on)outDraw()}
+ document.querySelectorAll('[data-map]').forEach(b=>b.classList.toggle('active',!on&&b.dataset.map===mapScope));if(on){outDraw();$id('outFrame').src='https://experience.arcgis.com/experience/52efea6d46794504a9145ffb64868c32'}else $id('outFrame').removeAttribute('src')}
 $id('outTab').addEventListener('click',()=>outShow(true));
 $id('wxTab').addEventListener('click',()=>{if(outOpen){outShow(false);wxShow(true)}});
 document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>{if(outOpen)outShow(false)}));
