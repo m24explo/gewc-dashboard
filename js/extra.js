@@ -41,3 +41,23 @@ drawAlert=function(){if(mapScope!=='nato'){baseAlert();return}
  $('alertList').innerHTML='<div class="scale">'+colors.map((c,i)=>'<i style="background:'+(i<level?c:'#23364a')+'"></i>').join('')+'</div><b style="color:'+colors[level-1]+'">'+level+'/5 · '+S.levels[level-1]+'</b><div>'+S.zones+':</div>'+(zones.length?zones.slice(0,3).map(z=>link(z.hits[0],'alert-item','<em>'+(lang==='ro'?flankRo[z.n]:z.n)+' ('+z.hits.length+')</em> '+esc(title(z.hits[0])))).join(''):'<div>'+S.none+'</div>');
  $('alertNote').textContent=S.note};
 document.addEventListener('gewc:map',()=>drawAlert());
+
+// Alerts window: visual 1-10 scale from the active tab's headlines (last 24h)
+const threatRe=/nuclear (strike|attack|threat|weapons?|warheads?|test)|\bICBM\b|ballistic/i,strikeRe=/nuclear (strike|attack) (on|hits)|launch(es|ed)? (a )?nuclear|attack(s|ed)? on (a )?nato|declares? war/i;
+const gauge={ro:{head:'Alerte : Rachete/Nucleare',zero:'Niciun atac semnalat',levels:['Scăzut','Moderat','Ridicat','Înalt','Critic'],missile:'rachete',nuclear:'nucleare',zones:'Zone menționate',note:'Estimare din titluri (24h). Nu este alertă oficială.'},
+ en:{head:'Alerts : Missiles/Nuclear',zero:'No attack reported',levels:['Low','Moderate','Elevated','High','Critical'],missile:'missile',nuclear:'nuclear',zones:'Areas mentioned',note:'Headline estimate (24h). Not an official alert.'}};
+const accidentRe=/accident|research (nuclear )?cent|nuclear (research )?cent|munitions blast|sarov|power plant deal|energy deal/i,
+ actionRe=/strikes?|struck|attacks?|\bhits?\b|fired|fires|launch|barrage|kill|intercept|shot down|threat/i,
+ // NATO tab: only a direct missile/nuclear attack on an alliance country counts
+ natoHitRe=/(missiles?|rockets?|nuclear)\b.{0,40}\b(hits?|struck|strikes|fired (at|on|into)|attacks?( on)?)\s+(a )?(nato|poland|romania|estonia|latvia|lithuania|finland|bulgaria|norway)|attack(s|ed)? on (a )?nato/i;
+drawAlert=function(){const S=gauge[lang],re=typeof tabRe!=='undefined'?tabRe[mapScope]:null;
+ let day=allNews.filter(a=>Date.now()-parseDate(a.seendate)<864e5&&(!re||re.test(a.title))&&!accidentRe.test(a.title));
+ if(mapScope==='nato')day=day.filter(a=>natoHitRe.test(a.title));
+ const mh=day.filter(a=>missileRe.test(a.title)&&actionRe.test(a.title)),th=day.filter(a=>threatRe.test(a.title)&&actionRe.test(a.title));
+ const hits=[...new Set([...mh,...th])],m=mh.length,n=hits.filter(a=>nuclearRe.test(a.title)).length;
+ const level=hits.length?Math.min(10,2+Math.min(4,m)+Math.min(2,th.length)+(day.some(a=>strikeRe.test(a.title)||(mapScope==='nato'))?3:0)):0;
+ const color=i=>'hsl('+Math.round(130-i*130/9)+',85%,52%)',c=level?color(level-1):color(0);
+ const box=$('alertBox');box.classList.toggle('hot',level>=7);$('alertTitle').textContent=S.head;
+ $('alertList').innerHTML='<div class="g-tab">'+esc($('regionSelect').selectedOptions[0].textContent)+'</div><div class="g-top" style="color:'+c+'"><strong>'+level+'</strong><span>/10 · '+(level?S.levels[Math.ceil(level/2)-1]:S.zero)+'</span></div><div class="scale ten" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="'+level+'">'+Array.from({length:10},(_,i)=>'<i class="'+(i<level?'on':'')+'" style="--c:'+color(i)+'"></i>').join('')+'</div><div class="g-num">'+Array.from({length:10},(_,i)=>'<span>'+(i+1)+'</span>').join('')+'</div><div class="g-count">🚀 '+m+' '+S.missile+' · ☢ '+n+' '+S.nuclear+'</div>';
+ $('alertNote').textContent=S.note};
+document.addEventListener('gewc:map',()=>drawAlert());

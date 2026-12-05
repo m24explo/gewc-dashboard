@@ -16,7 +16,7 @@ cams.all=[['All countries',W+'en/webcam.html'],camUA[0],cams.middleeast[0],cams.
 function drawCams(){const list=cams[mapScope]||cams.all,html=list.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer"><i></i>'+esc(n)+' ↗</a>').join('');
  $('camSide').innerHTML=html;$('camGrid').innerHTML=html;$('camScope').textContent=$('regionSelect').selectedOptions[0].textContent}
 let tabShown=null;
-function syncTab(){if(tabShown===mapScope)return;tabShown=mapScope;$('region').value=mapScope;drawCams();render()}
+function syncTab(){if(tabShown===mapScope)return;tabShown=mapScope;$('region').value=mapScope;drawCams();render();drawAlert()}
 document.addEventListener('gewc:map',syncTab);
 document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',syncTab));
 $('regionSelect').addEventListener('change',syncTab);
