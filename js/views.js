@@ -51,7 +51,7 @@ document.addEventListener('gewc:map',drawPanels);
 const baseApply=applyLanguage;applyLanguage=function(){baseApply();drawNav();drawPanels()};
 drawNav();drawPanels();
 
-function telShow(on){el('telStage').hidden=!on;const f=el('telFrame');if(on)f.src='https://www.aisemnal.ro/';else f.removeAttribute('src')}
+function telShow(on){el('telStage').hidden=!on;const f=el('telFrame');if(on)f.src='https://aisemnal.ro/map/voce';else f.removeAttribute('src')}
 el('telDark').addEventListener('click',()=>el('telFrame').classList.toggle('dark'));
 // weather and outage tabs replace the coverage map too
 ['wxTab','outTab'].forEach(i=>el(i).addEventListener('click',()=>telShow(false)));
