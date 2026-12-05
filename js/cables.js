@@ -25,3 +25,32 @@ el('cabFind').addEventListener('change',e=>{const c=(cables||[]).find(c=>c.n===e
 const cabSet=setView;setView=function(id){cabSet(id);showCables()};
 document.addEventListener('click',e=>{if(e.target.closest('[data-map]')){el('cabPanel').hidden=true;picked=null;paint()}if(e.target.closest('[data-lang]')&&inCyber())cablePanel()});
 el('mapDetail').before(el('cabPanel'));
+
+// Callout on the map with an arrow pointing at the selected cable
+const call=document.createElement('div');call.id='cabCall';call.hidden=true;call.innerHTML='<button id="cabClose" aria-label="Close">×</button>';
+const arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');arrow.id='cabArrow';
+arrow.innerHTML='<line/><circle class="tip" r="5"/><circle class="ring" r="11"/>';
+const stage=document.querySelector('.map-stage');call.append(el('cabInfo'));stage.append(arrow,call);
+const hint=document.createElement('p');hint.id='cabHint';el('cabSrc').before(hint);
+let anchor=null,clicked=null,frame=0;
+function nearest(c,to){const pts=[];c.g.forEach(l=>l.forEach((p,i)=>{pts.push(p);const q=l[i+1];if(q&&Math.abs(q[0]-p[0])<180)for(let k=1;k<10;k++)pts.push([p[0]+(q[0]-p[0])*k/10,p[1]+(q[1]-p[1])*k/10])}));
+ if(!to){const l=c.g.reduce((a,b)=>b.length>a.length?b:a);return l[l.length>>1]}
+ const d=p=>Math.hypot((((p[0]-to.lng+540)%360)-180)*Math.cos(to.lat*Math.PI/180),p[1]-to.lat);return pts.reduce((a,b)=>d(b)<d(a)?b:a)}
+function follow(){cancelAnimationFrame(frame);const on=picked&&inCyber()&&!stage.hidden;call.hidden=!on;arrow.style.display=on?'':'none';if(!on)return;
+ const v=globeWorld.pointOfView(),r=Math.PI/180,[lng,lat]=anchor;
+ const seen=Math.sin(lat*r)*Math.sin(v.lat*r)+Math.cos(lat*r)*Math.cos(v.lat*r)*Math.cos((lng-v.lng)*r)>1/(1+v.altitude);
+ const s=globeWorld.getScreenCoords(lat,lng,.016),box=stage.getBoundingClientRect(),c=call.getBoundingClientRect();
+ const inside=seen&&s.x>0&&s.y>0&&s.x<box.width&&s.y<box.height&&getComputedStyle(call).position==='absolute';arrow.style.display=inside?'':'none';
+ if(inside){const x1=s.x<c.left-box.left?c.left-box.left:c.right-box.left,y1=Math.min(Math.max(s.y,c.top-box.top+24),c.bottom-box.top-24),line=arrow.querySelector('line');
+  line.setAttribute('x1',x1);line.setAttribute('y1',y1);line.setAttribute('x2',s.x);line.setAttribute('y2',s.y);arrow.querySelectorAll('circle').forEach(n=>{n.setAttribute('cx',s.x);n.setAttribute('cy',s.y)})}
+ frame=requestAnimationFrame(follow)}
+const basePanel=cablePanel;cablePanel=function(){basePanel();hint.textContent=picked?'':CT[lang].hint};
+pickCable=function(c){picked=c;drawCables();cablePanel();if(!c){follow();return}
+ const p=nearest(c,clicked);anchor=p;if(!clicked)globeWorld.pointOfView({lat:p[1],lng:p[0]+14,altitude:1},900);clicked=null;el('cabInfo').scrollTop=0;follow()};
+const cabShow=showCables;showCables=async function(){await cabShow();follow();if(!inCyber())return;
+ const bind=()=>{if(!cables||!globeWorld||!globeWorld.onPathClick())return setTimeout(bind,400);globeWorld.onPathClick((d,e,at)=>{if(d.cable){clicked=at||null;pickCable(d.cable)}})};setTimeout(bind,400)};
+el('cabClose').addEventListener('click',()=>pickCable(null));
+document.addEventListener('click',e=>{if(e.target.closest('[data-map],#wxTab,#outTab'))follow()});
+
+// no conflict highlighting behind the cables
+const cabStyle=styleOf;styleOf=function(f){return inCyber()?{cap:'rgba(5,16,34,.05)',line:'rgba(175,220,255,.7)',alt:.004}:cabStyle(f)};

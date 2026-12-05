@@ -236,6 +236,11 @@ body.home #mapPanel>.map-toolbar{flex-wrap:nowrap!important;overflow-x:auto;scro
 @media(min-width:1101px){body.home .d-over{top:84px}body.home .map-ctl{top:12px}body.home .alert-box{left:12px;right:auto;bottom:12px;width:215px}body.home .d-over{left:66px}body.home .map-ctl{left:14px}}
 #cabPanel[hidden]{display:none}#cabPanel{margin-top:10px;padding:10px 12px;border:1px solid rgba(0,170,255,.45);border-radius:11px;background:rgba(5,18,34,.94)}#cabFind{max-width:300px;width:100%}#cabInfo{max-height:260px;overflow:auto;font-size:13px}#cabInfo h4{margin:0 0 8px;font-size:16px}#cabInfo dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 10px}#cabInfo dt{color:var(--muted)}#cabInfo dd{margin:0;font-weight:700}#cabInfo i{display:inline-block;width:14px;height:4px;margin:0 5px 3px 10px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.chips span{padding:4px 9px;border:1px solid #2b8fd0;border-radius:14px;font-size:12px}
 #kpis,.view-panel{display:none!important}
+#cabCall{position:absolute;left:62px;top:56px;z-index:9;width:290px;max-width:calc(100% - 74px);padding:12px 14px;border:1px solid #6fd8ff;border-radius:12px;background:rgba(4,14,28,.95);box-shadow:0 0 18px rgba(0,180,255,.5)}#cabCall[hidden]{display:none}#cabCall #cabInfo{max-height:500px;overflow:auto;font-size:12.5px}#cabCall h4{padding-right:22px;font-size:15px}#cabCall .chips span{font-size:11.5px;padding:3px 8px}#cabClose{position:absolute;right:7px;top:7px;width:24px;height:24px;min-height:0;padding:0;border-radius:50%}
+#cabArrow{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;filter:drop-shadow(0 0 5px #00c8ff)}#cabArrow line{stroke:#fff;stroke-width:2}#cabArrow .tip{fill:#fff}#cabArrow .ring{fill:none;stroke:#6fd8ff;stroke-width:2}#cabHint{font-size:13px;margin:6px 0}
+@media(max-width:700px){#cabCall{position:static;width:auto;max-width:none;margin-top:8px}#cabCall #cabInfo{max-height:320px}}
+body[data-view]:not([data-view="home"]):not([data-view="geo"]) #mapPanel>.map-toolbar{display:none!important}
+#liveMap{position:relative;z-index:0}
 </style></head><body>
 <div class="app-shell">
 <aside class="app-sidebar">
