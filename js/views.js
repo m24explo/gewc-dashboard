@@ -39,14 +39,19 @@ function setView(id){const v=V.find(x=>x.id===id);if(!v)return;view=v;
  tabRe.all=v.map?null:reOf(v);const scope=v.map||'all';
  document.body.dataset.view=v.id;document.body.classList.toggle('topic',!v.map);
  setScope(scope);tabShown=null;syncTab();loadMap();
- const guide=v.stage==='guides';el('guideStage').hidden=!guide;document.querySelector('.map-stage').hidden=guide;
+ const guide=v.stage==='guides';el('guideStage').hidden=!guide;telShow(v.id==='net');document.querySelector('.map-stage').hidden=guide||v.id==='net';
  if(v.stage==='weather')wxShow(true);if(v.stage==='outage')outShow(true);
  drawNav();drawPanels();drawTimeline();
  (el(v.goto||'overview')).scrollIntoView({behavior:'smooth'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b&&b!==document.body){setView(b.dataset.view);return}
  // map tabs belong to the conflict views: leave topic or guide mode
- if(e.target.closest('[data-map]')){tabRe.all=null;el('guideStage').hidden=true;if(!view.map){view=V[1];delete document.body.dataset.view;document.body.classList.remove('topic');tabShown=null;syncTab();loadMap()}drawNav();drawPanels()}
+ if(e.target.closest('[data-map]')){tabRe.all=null;el('guideStage').hidden=true;telShow(false);document.querySelector('.map-stage').hidden=false;if(!view.map){view=V[1];delete document.body.dataset.view;document.body.classList.remove('topic');tabShown=null;syncTab();loadMap()}drawNav();drawPanels()}
  if(e.target.closest('[data-lang]')){drawNav();drawPanels();if(outOpen)outDraw()}});
 document.addEventListener('gewc:map',drawPanels);
 const baseApply=applyLanguage;applyLanguage=function(){baseApply();drawNav();drawPanels()};
 drawNav();drawPanels();
+
+function telShow(on){el('telStage').hidden=!on;const f=el('telFrame');if(on)f.src='https://www.aisemnal.ro/';else f.removeAttribute('src')}
+el('telDark').addEventListener('click',()=>el('telFrame').classList.toggle('dark'));
+// weather and outage tabs replace the coverage map too
+['wxTab','outTab'].forEach(i=>el(i).addEventListener('click',()=>telShow(false)));
