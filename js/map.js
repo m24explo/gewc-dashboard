@@ -59,7 +59,7 @@ function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.wi
 async function loadMap(){if(!globeWorld)return;const request=++mapRequest;
  try{if(!worldCountries.length){const r=await fetch('./data/countries.geojson');if(!r.ok)throw Error('boundaries HTTP '+r.status);worldCountries=(await r.json()).features;paint()}
   const r=await fetch('./data/gdelt-feed.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('feed HTTP '+r.status);const data=await r.json();if(request!==mapRequest)return;
-  const wanted=scopedTerms[mapScope];mapItems=(data.articles||[]).filter(a=>a.title&&a.url&&(!wanted.length||wanted.some(t=>a.title.toLowerCase().includes(t))));
+  mapItems=(data.articles||[]).filter(a=>a.title&&a.url&&(!tabRe[mapScope]||tabRe[mapScope].test(a.title)));
   worldCountries.forEach(f=>{const m=headlineMentions(countryName(f),mapItems);f.properties.count=m.length;f.properties.conflicts=m.filter(a=>conflictPattern.test(a.title)).length});
   paint();$('mapStatus').textContent=mapItems.length+' matching reports'}
  catch(e){if(request===mapRequest)$('mapStatus').textContent='Map data unavailable · '+e.message}}

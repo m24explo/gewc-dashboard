@@ -182,6 +182,8 @@ main{padding-top:12px!important}
 .tl time{display:block;font-size:10px;color:#9fd8f5}.tl b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;line-height:1.35}.tl small{color:var(--muted);font-size:9px}
 @media(max-width:800px){.alert-box{position:static;width:auto;margin-top:8px}}
 .scale{display:flex;gap:3px;margin:7px 0 4px}.scale i{flex:1;height:8px;border-radius:2px}
+#camPanel{margin-bottom:14px}.cam-list{display:grid;gap:4px}.cam-list a{display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;color:#cfe3f4;text-decoration:none;font-size:11px}.cam-list a:hover{border-color:var(--cyan)}.cam-list i{width:6px;height:6px;flex:none;border-radius:50%;background:#ff435d}.cam-list.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.app-sidebar{overflow-y:auto}#camSide{padding-bottom:12px}@media(max-width:1100px){#camSide,#camSide+.side-label{display:none}}
 </style></head><body>
 <div class="app-shell">
 <aside class="app-sidebar">
@@ -193,17 +195,19 @@ main{padding-top:12px!important}
   <a href="#incidentPanel"><span>⌁</span>Incidents</a>
   <a href="#newsFeedPanel"><span>▤</span>Intelligence Feed</a>
   <a href="#livePanel"><span>▷</span>Media Streams</a>
+  <a href="#camPanel"><span>◉</span>Live Webcams</a>
   <a href="#timelinePanel"><span>◷</span>Event Timeline</a>
   <a href="#watchlistPanel"><span>☆</span>Watchlists</a>
   <a href="#sourcesPanel"><span>⌘</span>Data & Sources</a>
  </nav>
+ <div class="side-label">LIVE WEBCAMS</div><div class="cam-list" id="camSide"></div>
  <div class="side-bottom"><span class="live"><i></i> SYSTEM ONLINE</span><small>PUBLIC SOURCES · OSINT</small></div>
 </aside>
 <div class="app-main">
 <header><div class="brand"><div class="mark">G/</div><div><div class="eyebrow">OPEN-SOURCE INTELLIGENCE</div><h1>GEOPOLITICAL EARLY WARNING CENTER</h1></div></div><div class="header-right"><div class="lang" role="group" aria-label="Language"><button data-lang="ro">RO</button><button data-lang="en">EN</button></div><span class="live">SYSTEM ONLINE</span><span id="clock">--:--:-- UTC</span></div></header>
 <main id="overview"><section class="intro"><div><div class="eyebrow">GLOBAL SITUATION MONITOR</div><h2>Threat & Event Overview</h2><p>Open-source reporting · Event discovery · Independent verification required</p></div><button class="primary" id="refresh">↻ Refresh intelligence</button></section>
 <section class="metrics"><div class="metric"><small>ARTICLES LOADED</small><strong id="total">—</strong><span class="sub">Current query results</span></div><div class="metric"><small>LAST UPDATE</small><strong id="updated" style="font-size:19px">—</strong><span class="sub">Browser local time</span></div><div class="metric"><small>HIGH-PRIORITY KEYWORDS</small><strong id="priority">—</strong><span class="sub">Keyword matches, not confirmed threats</span></div><div class="metric"><small>FEED STATUS</small><strong id="feedstatus" style="font-size:19px">STANDBY</strong><span class="sub" id="feeddetail">Waiting for first fetch</span></div></section>
-<div class="toolbar"><input id="search" placeholder="Search headlines, sources, countries…"><select id="region"><option value="all">All monitored themes</option><option value="ukraine">Russia–Ukraine</option><option value="nato">NATO & Europe</option><option value="middleeast">Middle East</option><option value="taiwan">China–Taiwan</option><option value="energy">Energy & infrastructure</option></select><select id="priorityFilter"><option value="all">All priorities</option><option value="critical">Critical keyword</option><option value="high">High keyword</option><option value="standard">Other</option></select><select id="sort"><option value="newest">Newest first</option><option value="relevance">Relevance</option></select></div>
+<div class="toolbar"><input id="search" placeholder="Search headlines, sources, countries…"><select id="region"><option value="all">All monitored themes</option><option value="ukraine" selected>Russia–Ukraine</option><option value="nato">NATO & Europe</option><option value="middleeast">Middle East</option><option value="taiwan">China–Taiwan</option><option value="energy">Energy & infrastructure</option></select><select id="priorityFilter"><option value="all">All priorities</option><option value="critical">Critical keyword</option><option value="high">High keyword</option><option value="standard">Other</option></select><select id="sort"><option value="newest">Newest first</option><option value="relevance">Relevance</option></select></div>
 
 <div class="intel-top-grid"><section class="panel" id="mapPanel"><div class="panel-head"><h3>GLOBAL INCIDENT & MEDIA GEO-MENTIONS MAP</h3><div class="map-head-actions"><button class="panel-size-btn" id="mapExpand">⛶ Expand</button><span class="muted" id="mapStatus">Connecting…</span></div></div>
 <div class="map-toolbar"><button class="map-filter" data-map="all">Overview</button><button class="map-filter active" data-map="ukraine">Ukraine / Russia</button><button class="map-filter" data-map="nato">NATO (Europe) / Russia</button><button class="map-filter" data-map="middleeast">Middle East</button><button class="map-filter" data-map="taiwan">Indo-Pacific</button><button class="map-filter" data-map="energy">Infrastructure</button><button class="map-filter" id="mapRefresh">↻ Update map</button></div>
@@ -222,6 +226,7 @@ main{padding-top:12px!important}
 </div>
 </section></div>
 <section class="panel timeline-panel" id="timelinePanel"><div class="panel-head"><h3 id="timelineTitle">EVENT TIMELINE</h3><span class="muted" id="timelineCount"></span></div><div id="eventTimeline" class="event-timeline"></div></section>
+<section class="panel" id="camPanel"><div class="panel-head"><h3>LIVE WEBCAMS</h3><span class="muted" id="camScope"></span></div><div class="cam-list grid" id="camGrid"></div><p class="notice">External public cameras; they open in a new tab and may be offline.</p></section>
 <section class="panel" id="newsFeedPanel"><div class="panel-head"><h3 id="feedTitle">INTELLIGENCE FEED</h3><span class="muted" id="langNote"></span><span class="muted" id="shown">0 items</span></div><div class="feed" id="feed"><div class="empty">Loading intelligence feed…</div></div><div class="statusline"><span id="queryStatus">Source: GDELT DOC API</span><span>Automated discovery ≠ independent verification</span></div></section>
 <div class="support-grid"><section class="panel" id="watchlistPanel"><div class="panel-head"><h3>MONITORED WATCHLIST</h3></div><div class="signal"><b>01 / Eastern Europe</b><span>Ukraine · Russia · Crimea · Black Sea</span></div><div class="signal"><b>02 / NATO posture</b><span>Article 5 · deployments · airspace · exercises</span></div><div class="signal"><b>03 / Middle East</b><span>Israel · Iran · Lebanon · Red Sea</span></div><div class="signal"><b>04 / Indo-Pacific</b><span>Taiwan Strait · South China Sea · Japan</span></div><div class="signal"><b>05 / Strategic systems</b><span>Energy · cables · ports · satellites · cyber</span></div></section>
 <section class="panel" id="sourcesPanel"><div class="panel-head"><h3>REFERENCE SOURCES</h3></div><div class="source-list"><a href="https://www.reuters.com/world/" target="_blank" rel="noopener">↗ Reuters World</a><a href="https://apnews.com/world-news" target="_blank" rel="noopener">↗ Associated Press</a><a href="https://www.bbc.com/news/world" target="_blank" rel="noopener">↗ BBC World</a><a href="https://www.dw.com/en/top-stories/s-9097" target="_blank" rel="noopener">↗ DW News</a><a href="https://www.nato.int/" target="_blank" rel="noopener">↗ NATO official</a><a href="https://www.iaea.org/newscenter" target="_blank" rel="noopener">↗ IAEA News</a><a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">↗ GDELT Project</a></div></section>
@@ -230,4 +235,5 @@ main{padding-top:12px!important}
 <script src="js/map.js"></script>
 <script src="js/app.js"></script>
 <script src="js/extra.js"></script>
+<script src="js/tabs.js"></script>
 </body></html>
