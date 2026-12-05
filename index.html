@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e17"><title>GEWC — Geopolitical Early Warning Center</title><style>
+<meta http-equiv="Expires" content="0"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.gdeltproject.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e17"><title>GEWC — Geopolitical Early Warning Center</title><style>
 :root{color-scheme:dark;--bg:#090e17;--panel:#101a28;--line:#24364b;--text:#e7edf5;--muted:#91a2b7;--cyan:#62d5e8;--red:#ff6677;--amber:#f4bd63;--green:#73d6a0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#19304a 0,transparent 45%),var(--bg);color:var(--text);font:14px/1.5 system-ui,Segoe UI,sans-serif}header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:13px}.mark{width:42px;height:42px;border:1px solid var(--cyan);color:var(--cyan);display:grid;place-items:center;font-weight:900;border-radius:10px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--cyan);font-weight:800}.brand h1{font-size:19px;letter-spacing:1px;margin:2px 0}.header-right{display:flex;gap:14px;color:var(--muted);font-size:12px}.live{color:var(--green)}.live:before{content:"";display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px}main{max-width:1500px;margin:auto;padding:24px clamp(16px,4vw,48px) 50px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.intro h2{font-size:23px;margin:0 0 4px}.intro p{margin:0;color:var(--muted)}button,select,input{font:inherit;color:var(--text);background:#142235;border:1px solid var(--line);border-radius:7px;padding:9px 12px}button{cursor:pointer}button:hover{border-color:var(--cyan)}button.primary{background:#123343;border-color:#24647a;color:#a8f0fa}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.metric,.panel,.feed-card{background:linear-gradient(145deg,#122033,#0e1724);border:1px solid var(--line);border-radius:10px}.metric{padding:15px 17px}.metric small{color:var(--muted);letter-spacing:1px;font-size:10px}.metric strong{display:block;font-size:25px;margin-top:3px}.metric .sub{font-size:11px;color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.toolbar input{flex:1;min-width:190px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.panel{padding:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel h3{font-size:12px;letter-spacing:1.6px;margin:0;color:#c5d4e5}.muted{color:var(--muted)}.feed{display:grid;gap:9px}.feed-card{padding:14px 15px}.feed-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}.tag{font-size:9px;letter-spacing:1px;padding:3px 7px;border-radius:4px;font-weight:800;background:#233248;color:#b8cce1}.tag.critical{background:#48212c;color:#ff9eaa}.tag.high{background:#49351e;color:#ffd18b}.feed-card h4{font-size:14px;line-height:1.4;margin:0 0 7px}.feed-card h4 a{color:var(--text);text-decoration:none}.feed-card h4 a:hover{color:var(--cyan)}.meta{font-size:11px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.empty{padding:34px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}.side-stack{display:grid;gap:14px;align-content:start}.signal{padding:11px 0;border-bottom:1px solid var(--line)}.signal:last-child{border:0}.signal b{display:block;font-size:12px}.signal span,.notice{font-size:11px;color:var(--muted)}.source-list{display:grid;gap:9px}.source-list a{color:#b5cce0;text-decoration:none;font-size:12px}.source-list a:hover{color:var(--cyan)}.notice{line-height:1.55}.statusline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:11px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:16px;text-align:center;color:var(--muted);font-size:11px}@media(max-width:850px){.layout{grid-template-columns:1fr}.side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.metrics{grid-template-columns:repeat(2,1fr)}.intro{align-items:start;flex-direction:column}.side-stack{grid-template-columns:1fr}}
 #mapPanel{margin:18px 0 16px}.map-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 12px}.map-filter{font-size:11px;padding:7px 10px}.map-filter.active{border-color:var(--cyan);background:#123343;color:#a8f0fa}#liveMap{height:540px;width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0a1421}.map-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:var(--muted)}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#62d5e8}.map-foot{font-size:10px;color:var(--muted);margin-top:8px}.leaflet-container{background:#0b1522;font:12px system-ui}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#101a28;color:#e7edf5;border:1px solid #34506a}.leaflet-control-zoom a{background:#101a28!important;color:#dce8f4!important;border-color:#34506a!important}.livebox{display:grid;gap:10px}.live-select{width:100%}.live-frame{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;background:#05080d}.live-frame iframe{width:100%;height:100%;border:0;border-radius:8px}.live-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;color:var(--muted)}.live-link{color:var(--cyan);text-decoration:none}.live-note{font-size:10px;color:var(--muted);line-height:1.5}
 
@@ -149,6 +149,24 @@ main{padding-top:12px!important}
 .timeline-event{padding:19px 9px 9px}
 @media(max-width:800px){.intel-top-grid{grid-template-columns:1fr!important}.intel-top-grid #liveMap{height:480px!important}.resize-handle{display:none}}
 @media(max-width:560px){.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.intel-top-grid #liveMap{height:390px!important;min-height:320px!important}}
+
+/* Reference map */
+.map-stage{position:relative;border-radius:12px;overflow:hidden}
+#liveMap{background:#020812!important}
+#liveMap canvas{filter:none!important}
+.geo-label{color:#eef6ff;font:700 10px/1 system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 4px #000,0 0 8px #000;pointer-events:none}
+.geo-label.big{font-size:19px;letter-spacing:5px}.geo-label.mid{font-size:14px}
+.map-ctl{position:absolute;left:12px;top:12px;display:grid;gap:8px;z-index:5}
+.map-ctl button{width:34px;height:34px;padding:0;border-radius:50%;background:rgba(6,17,31,.85);font-size:16px}
+.map-zoom{display:grid;background:rgba(6,17,31,.85);border:1px solid var(--line);border-radius:18px}
+.map-zoom button{border:0;background:none;width:32px}
+.map-region,.map-summary{position:absolute;z-index:5;background:rgba(6,17,31,.86);border:1px solid rgba(90,160,220,.35);border-radius:9px;backdrop-filter:blur(8px)}
+.map-region{right:12px;top:12px;display:flex;gap:10px;align-items:center;padding:7px 10px}
+.map-region select{border:0;background:#0a1829;padding:0;font-size:12px;font-weight:700}.map-region small{display:block;color:var(--muted);font-size:9px}
+.map-flag{width:24px;height:17px;border-radius:3px;background:linear-gradient(#0057b7 50%,#ffd700 50%)}
+.map-summary{right:12px;bottom:12px;min-width:220px;max-width:calc(100% - 24px);padding:10px 13px;font-size:11px}
+.map-summary b{display:block;margin-bottom:5px}.map-summary div div:before{content:"●";color:#ffb33f;margin-right:7px}.map-summary div div:first-child:before{color:#ff435d}.map-summary em{font-style:normal;color:#ff5a6d}
+@media(max-width:560px){.map-summary{min-width:0;font-size:9px;padding:7px 9px}.geo-label{font-size:8px}.geo-label.big{font-size:13px}}
 </style></head><body>
 <div class="app-shell">
 <aside class="app-sidebar">
@@ -173,9 +191,11 @@ main{padding-top:12px!important}
 <div class="toolbar"><input id="search" placeholder="Search headlines, sources, countries…"><select id="region"><option value="all">All monitored themes</option><option value="ukraine">Russia–Ukraine</option><option value="nato">NATO & Europe</option><option value="middleeast">Middle East</option><option value="taiwan">China–Taiwan</option><option value="energy">Energy & infrastructure</option></select><select id="priorityFilter"><option value="all">All priorities</option><option value="critical">Critical keyword</option><option value="high">High keyword</option><option value="standard">Other</option></select><select id="sort"><option value="newest">Newest first</option><option value="relevance">Relevance</option></select></div>
 
 <div class="intel-top-grid"><section class="panel" id="mapPanel"><div class="panel-head"><h3>GLOBAL INCIDENT & MEDIA GEO-MENTIONS MAP</h3><div class="map-head-actions"><button class="panel-size-btn" id="mapExpand">⛶ Expand</button><span class="muted" id="mapStatus">Connecting…</span></div></div>
-<div class="map-toolbar"><button class="map-filter active" data-map="all">Overview</button><button class="map-filter" data-map="ukraine">Ukraine / Russia</button><button class="map-filter" data-map="nato">NATO (Europe) / Russia</button><button class="map-filter" data-map="middleeast">Middle East</button><button class="map-filter" data-map="taiwan">Indo-Pacific</button><button class="map-filter" data-map="energy">Infrastructure</button><button class="map-filter" id="mapRefresh">↻ Update map</button></div>
-<div id="liveMap"></div><div id="mapDetail" class="map-detail"><span style="color:#91a2b7">Select a highlighted country to inspect matching reports.</span></div><div class="map-legend"><span><i class="legend-dot" style="background:#e02d3a"></i>Conflict-related reports</span><span><i class="legend-dot" style="background:#f4be5c"></i>Other country mentions</span><span>Click a country to inspect related headlines</span></div>
-<div class="map-foot">Source: GDELT DOC 2.0 + Natural Earth country boundaries · Country-level headline mentions from GEWC results. Red indicates conflict-related reporting, not verified incident coordinates.</div></section><div class="resize-handle" id="panelSplitter" role="separator" aria-label="Resize map and live channels" tabindex="0"></div><section class="panel live-panel" id="livePanel"><div class="panel-head"><h3>LIVE NEWSROOM</h3><div class="panel-actions"><button class="panel-size-btn" id="liveExpand">⛶ Expand</button><span class="live">STREAMS</span></div></div><div class="livebox"><div class="channel-add"><select class="live-select" id="channelAddSelect"><option value="UCknLrEdhRCp1aegoMqRaCZg">DW News · Germany</option><option value="UCQfwfsi5VrQ8yKZ-UWmAEFg">France 24 English · France</option><option value="UCNye-wNBqNL5ZzHSJj3l8Bg">Al Jazeera English · Qatar</option><option value="UCoMdktPbSTixAyNGwb-UYkQ">Sky News · UK</option><option value="UCSrZ3UV4jOidv8ppoVuvW9Q">Euronews English · Europe</option><option value="UCSPEjw8F2nQDtmUKPFNF7_A">NHK World-Japan · Japan</option><option value="UCIALMKvObZNtJ6AmdCLP7Lg">Bloomberg Television · Business</option></select><button class="primary" id="addChannel">＋ Add channel</button></div><div id="channelList" class="channel-list"></div><div class="live-note">Add multiple broadcaster streams and stack them vertically. Streams may be offline, region-restricted, or block embedding; use the YouTube link on each card if playback is unavailable.</div></div>
+<div class="map-toolbar"><button class="map-filter" data-map="all">Overview</button><button class="map-filter active" data-map="ukraine">Ukraine / Russia</button><button class="map-filter" data-map="nato">NATO (Europe) / Russia</button><button class="map-filter" data-map="middleeast">Middle East</button><button class="map-filter" data-map="taiwan">Indo-Pacific</button><button class="map-filter" data-map="energy">Infrastructure</button><button class="map-filter" id="mapRefresh">↻ Update map</button></div>
+<div class="map-stage"><div id="liveMap"></div>
+<div class="map-ctl" role="group" aria-label="Map controls"><button id="ctlLayers" title="Toggle city lights" aria-label="Toggle city lights">▤</button><button id="ctlGlobe" title="World view" aria-label="World view">◍</button><button id="ctlFocus" title="Recenter region" aria-label="Recenter region">◎</button><div class="map-zoom"><button id="ctlIn" aria-label="Zoom in">+</button><button id="ctlOut" aria-label="Zoom out">−</button></div></div>
+<label class="map-region"><span class="map-flag" id="regionFlag"></span><span><select id="regionSelect" aria-label="Focus region"><option value="ukraine">Ukraine / Russia</option><option value="all">Overview</option><option value="nato">NATO (Europe) / Russia</option><option value="middleeast">Middle East</option><option value="taiwan">Indo-Pacific</option><option value="energy">Infrastructure</option></select><small>Focus region</small></span></label>
+<div class="map-summary" aria-live="polite"><b id="sumTitle">Summary</b><div id="sumRows"></div></div></div><div id="mapDetail" class="map-detail"><span style="color:#91a2b7">Select a highlighted country to inspect matching reports.</span></div><div class="map-legend"><span><i class="legend-dot" style="background:#e02d3a"></i>Russia · occupied Crimea (brighter red)</span><span><i class="legend-dot" style="background:#2f9bff"></i>Ukraine</span><span>Click a country to see related headlines</span></div><div class="map-foot">Boundaries: Natural Earth (Crimea shown as occupied Ukrainian territory). Imagery: three-globe. Not a live frontline map.</div></section><div class="resize-handle" id="panelSplitter" role="separator" aria-label="Resize map and live channels" tabindex="0"></div><section class="panel live-panel" id="livePanel"><div class="panel-head"><h3>LIVE NEWSROOM</h3><div class="panel-actions"><button class="panel-size-btn" id="liveExpand">⛶ Expand</button><span class="live">STREAMS</span></div></div><div class="livebox"><div class="channel-add"><select class="live-select" id="channelAddSelect"><option value="UCknLrEdhRCp1aegoMqRaCZg">DW News · Germany</option><option value="UCQfwfsi5VrQ8yKZ-UWmAEFg">France 24 English · France</option><option value="UCNye-wNBqNL5ZzHSJj3l8Bg">Al Jazeera English · Qatar</option><option value="UCoMdktPbSTixAyNGwb-UYkQ">Sky News · UK</option><option value="UCSrZ3UV4jOidv8ppoVuvW9Q">Euronews English · Europe</option><option value="UCSPEjw8F2nQDtmUKPFNF7_A">NHK World-Japan · Japan</option><option value="UCIALMKvObZNtJ6AmdCLP7Lg">Bloomberg Television · Business</option></select><button class="primary" id="addChannel">＋ Add channel</button></div><div id="channelList" class="channel-list"></div><div class="live-note">Add multiple broadcaster streams and stack them vertically. Streams may be offline, region-restricted, or block embedding; use the YouTube link on each card if playback is unavailable.</div></div>
 <div class="side-intel-block" id="incidentPanel">
  <div class="side-block-head"><b>GLOBAL STATUS</b><span class="status-pulse"></span></div>
  <div class="threat-summary"><div class="threat-gauge"><strong id="threatScore">—</strong><small>signals</small></div><div class="threat-legend"><span><i class="critical-dot"></i> Critical <b id="criticalCount">0</b></span><span><i class="high-dot"></i> High <b id="highCount">0</b></span><span><i class="standard-dot"></i> Standard <b id="standardCount">0</b></span></div></div>
@@ -194,362 +214,7 @@ main{padding-top:12px!important}
 <div class="support-grid"><section class="panel" id="watchlistPanel"><div class="panel-head"><h3>MONITORED WATCHLIST</h3></div><div class="signal"><b>01 / Eastern Europe</b><span>Ukraine · Russia · Crimea · Black Sea</span></div><div class="signal"><b>02 / NATO posture</b><span>Article 5 · deployments · airspace · exercises</span></div><div class="signal"><b>03 / Middle East</b><span>Israel · Iran · Lebanon · Red Sea</span></div><div class="signal"><b>04 / Indo-Pacific</b><span>Taiwan Strait · South China Sea · Japan</span></div><div class="signal"><b>05 / Strategic systems</b><span>Energy · cables · ports · satellites · cyber</span></div></section>
 <section class="panel" id="sourcesPanel"><div class="panel-head"><h3>REFERENCE SOURCES</h3></div><div class="source-list"><a href="https://www.reuters.com/world/" target="_blank" rel="noopener">↗ Reuters World</a><a href="https://apnews.com/world-news" target="_blank" rel="noopener">↗ Associated Press</a><a href="https://www.bbc.com/news/world" target="_blank" rel="noopener">↗ BBC World</a><a href="https://www.dw.com/en/top-stories/s-9097" target="_blank" rel="noopener">↗ DW News</a><a href="https://www.nato.int/" target="_blank" rel="noopener">↗ NATO official</a><a href="https://www.iaea.org/newscenter" target="_blank" rel="noopener">↗ IAEA News</a><a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">↗ GDELT Project</a></div></section>
 <section class="panel"><div class="panel-head"><h3>ANALYST NOTE</h3></div><p class="notice">Priority labels are generated from headline keywords only. They are not a threat assessment. Confirm significant claims through multiple independent, credible sources and distinguish confirmed facts, official statements, and unverified reports.</p></section></div></main><footer>GEWC · PERSONAL OSINT DASHBOARD · PUBLIC SOURCES ONLY · NOT AN OFFICIAL WARNING SYSTEM</footer></div></div>
-<script>
-const queries={all:'(Ukraine OR Russia OR NATO OR Taiwan OR Israel OR Iran OR "South China Sea" OR missile OR drone OR "military escalation" OR "critical infrastructure")',ukraine:'(Ukraine OR Russia OR Crimea OR Donbas OR Black Sea)',nato:'(NATO OR "Article 5" OR "Eastern flank" OR "Baltic states" OR "military exercise" OR Europe)',middleeast:'(Israel OR Iran OR Lebanon OR Gaza OR "Red Sea" OR Yemen OR Syria)',taiwan:'(Taiwan OR "Taiwan Strait" OR "South China Sea" OR "People\'s Liberation Army")',energy:'("critical infrastructure" OR energy OR pipeline OR "undersea cable" OR power grid OR sabotage OR cyberattack)'};
-const critical=/nuclear|declares war|invasion|missile strike|ballistic missile|chemical weapon|article 5|direct attack/i,high=/airstrike|drone attack|mobiliz|troops|military clash|explosion|sabotage|cyberattack|intercept|casualt|evacuat|emergency/i;let articles=[];const $=id=>document.getElementById(id);
-function priority(a){return critical.test(a.title||'')?'critical':high.test(a.title||'')?'high':'standard'}function fmt(d){try{return new Date(d).toLocaleString()}catch{return d||'Time unavailable'}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderIntelPanels(list){
- const counts={critical:0,high:0,standard:0};list.forEach(a=>counts[priority(a)]++);
- $('criticalCount').textContent=counts.critical;$('highCount').textContent=counts.high;$('standardCount').textContent=counts.standard;
- $('threatScore').textContent=list.length;
- const ranked=[...list].sort((a,b)=>({critical:0,high:1,standard:2}[priority(a)]-{critical:0,high:1,standard:2}[priority(b)]));
- $('keyIncidents').innerHTML=ranked.length?ranked.slice(0,4).map(a=>'<div class="key-incident '+priority(a)+'"><i class="severity"></i><div><b>'+esc(a.title||'Untitled report')+'</b><small>'+esc(a.domain||'Source')+' · '+fmt(a.seendate)+'</small></div></div>').join(''):'<div class="muted">No matching reports in the current selection.</div>';
- $('eventTimeline').innerHTML=ranked.length?ranked.slice(0,5).map(a=>'<article class="timeline-event '+priority(a)+'"><time>'+esc(fmt(a.seendate))+'</time><b>'+esc(a.title||'Untitled report')+'</b><small>'+esc(a.domain||'SOURCE')+' · '+priority(a).toUpperCase()+'</small></article>').join(''):'<div class="timeline-empty">No reports available for the selected filters.</div>';
- $('timelineCount').textContent=ranked.length+' events · filtered feed';
-}
-function render(){const term=$('search').value.toLowerCase(),pf=$('priorityFilter').value;let list=articles.filter(a=>(!term||(a.title+' '+a.domain).toLowerCase().includes(term))&&(pf==='all'||priority(a)===pf));if($('sort').value==='newest')list.sort((a,b)=>new Date(b.seendate)-new Date(a.seendate));else list.sort((a,b)=>({critical:0,high:1,standard:2}[priority(a)]-{critical:0,high:1,standard:2}[priority(b)]));$('total').textContent=articles.length;$('priority').textContent=articles.filter(a=>priority(a)!=='standard').length;$('shown').textContent=list.length+' items';$('feed').innerHTML=list.length?list.map(a=>'<article class="feed-card"><div class="feed-top"><span class="tag '+priority(a)+'">'+priority(a).toUpperCase()+'</span><span class="tag">'+esc(a.domain||'SOURCE').toUpperCase()+'</span></div><h4><a href="'+esc(a.url||'#')+'" target="_blank" rel="noopener">'+esc(a.title||'Untitled report')+'</a></h4><div class="meta"><span>'+fmt(a.seendate)+'</span><span>Open original report ↗</span></div></article>').join(''):'<div class="empty">No reports match these filters. Try another theme or search term.</div>';renderIntelPanels(list)}
-async function refresh(){
- $('feedstatus').textContent='LOADING';$('feeddetail').textContent='Loading cached intelligence';$('queryStatus').textContent='Checking latest scheduled GDELT update…';
- try{
-  const res=await fetch('./data/gdelt-feed.json?ts='+Date.now(),{cache:'no-store'});
-  if(!res.ok)throw Error('Cached feed not ready (HTTP '+res.status+'). GitHub Actions may still be fetching the first update.');
-  const data=await res.json();
-  if(!Array.isArray(data.articles))throw Error('Cached feed has no article list');
-  articles=data.articles.filter(a=>a.title&&a.url);
-  const scope=$('region').value, terms={all:[],ukraine:['ukraine','russia','crimea','donbas','black sea'],nato:['nato','article 5','eastern flank','baltic','europe','russia'],middleeast:['israel','iran','lebanon','gaza','red sea','yemen','syria'],taiwan:['taiwan','taiwan strait','south china sea','china'],energy:['critical infrastructure','energy','pipeline','undersea cable','power grid','sabotage','cyber']};
-  const wanted=terms[scope]||[];
-  if(wanted.length)articles=articles.filter(a=>wanted.some(t=>(a.title+' '+(a.domain||'')).toLowerCase().includes(t)));
-  $('feedstatus').textContent='CONNECTED';$('feedstatus').style.color='var(--green)';$('feeddetail').textContent='Cached GDELT data';$('updated').textContent=data.fetchedAt?new Date(data.fetchedAt).toLocaleTimeString():'Updated';$('queryStatus').textContent='GDELT DOC API · '+articles.length+' articles · cache updated '+(data.fetchedAt?fmt(data.fetchedAt):'recently');render();
- }catch(e){$('feedstatus').textContent='WAITING';$('feedstatus').style.color='var(--amber)';$('feeddetail').textContent='Feed cache unavailable';$('queryStatus').textContent='Feed update: '+e.message;$('feed').innerHTML='<div class="empty">The scheduled intelligence feed is not ready yet. The first GitHub Actions update runs after deployment; use the Actions tab to check “Refresh GEWC intelligence feed”.</div>'}
-}
-
-const mapQueries={all:'(Ukraine OR Russia OR NATO OR Taiwan OR Israel OR Iran OR "South China Sea" OR missile OR drone OR "military escalation" OR "critical infrastructure")',ukraine:'(Ukraine OR Russia OR Crimea OR Donbas OR Black Sea)',nato:'(NATO OR "Article 5" OR "Eastern flank" OR "Baltic states" OR military)',middleeast:'(Israel OR Iran OR Lebanon OR Gaza OR "Red Sea" OR Yemen OR Syria)',taiwan:'(Taiwan OR "Taiwan Strait" OR "South China Sea" OR China)',energy:'("critical infrastructure" OR energy OR pipeline OR "undersea cable" OR power grid OR sabotage)'};
-let globeWorld=null,worldCountries=[],mapScope='all',countryArticleCache={};
-
-
-const worldGeoUrl='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
-const countryAliases={'United States':['United States','U.S.','US','America'],'United Kingdom':['United Kingdom','Britain','British','UK'],'Russia':['Russia','Russian'],'Ukraine':['Ukraine'],'Iran':['Iran'],'Israel':['Israel'],'South Korea':['South Korea'],'North Korea':['North Korea'],'Taiwan':['Taiwan'],'China':['China','Chinese'],'Türkiye':['Türkiye','Turkey'],'Czechia':['Czechia','Czech Republic'],'Myanmar':['Myanmar','Burma'],'Democratic Republic of the Congo':['DR Congo','Congo'],'United Arab Emirates':['UAE','United Arab Emirates'],'Syria':['Syria'],'Lebanon':['Lebanon'],'Palestine':['Palestine','Gaza'],'Moldova':['Moldova'],'Poland':['Poland'],'Germany':['Germany'],'France':['France'],'Romania':['Romania'],'Japan':['Japan'],'India':['India'],'Pakistan':['Pakistan'],'Saudi Arabia':['Saudi Arabia']};
-const regionCountries={
- all:null,
- ukraine:['Ukraine','Russia'],
- nato:['Iceland','Norway','Denmark','United Kingdom','France','Germany','Belgium','Netherlands','Luxembourg','Portugal','Spain','Italy','Greece','Türkiye','Poland','Czechia','Slovakia','Hungary','Romania','Bulgaria','Estonia','Latvia','Lithuania','Finland','Sweden','Albania','Croatia','Montenegro','North Macedonia','Slovenia','Russia'],
- middleeast:['Türkiye','Cyprus','Syria','Lebanon','Israel','Palestine','Jordan','Iraq','Iran','Kuwait','Saudi Arabia','Bahrain','Qatar','United Arab Emirates','Oman','Yemen','Egypt'],
- taiwan:['China','Taiwan','Japan','South Korea','North Korea','Philippines','Vietnam','Laos','Cambodia','Thailand','Malaysia','Singapore','Indonesia','Brunei','Myanmar','India','Pakistan','Bangladesh','Sri Lanka','Australia'],
- energy:['Norway','United Kingdom','Denmark','Egypt','Türkiye','Yemen','Djibouti','Oman','Iran','Saudi Arabia','United Arab Emirates','Qatar','Iraq','Israel','Panama','Singapore','Malaysia','Indonesia','Japan','South Korea','Taiwan','China','Russia','Ukraine']
-};
-const natoEuropeMembers=['Iceland','Norway','Denmark','United Kingdom','France','Germany','Belgium','Netherlands','Luxembourg','Portugal','Spain','Italy','Greece','Türkiye','Poland','Czechia','Slovakia','Hungary','Romania','Bulgaria','Estonia','Latvia','Lithuania','Finland','Sweden','Albania','Croatia','Montenegro','North Macedonia','Slovenia'];
-const natoFlagUrl='https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_NATO.svg';
-const russiaFlagUrl='https://flagcdn.com/w80/ru.png';
-const ukraineFlagUrl='https://flagcdn.com/w80/ua.png';
-const regionViews={all:{lat:24,lng:12,altitude:2.55},ukraine:{lat:49.0,lng:34.5,altitude:0.82},nato:{lat:55,lng:24,altitude:1.30},middleeast:{lat:28,lng:43,altitude:1.25},taiwan:{lat:25,lng:123,altitude:1.30},energy:{lat:25,lng:30,altitude:1.72}};
-function countryName(f){const raw=f.properties.ADMIN||f.properties.name||f.properties.NAME||'Unknown';return raw==='Turkey'?'Türkiye':raw==='Czech Republic'?'Czechia':raw}
-function countryTerms(name){return countryAliases[name]||[name]}
-function headlineMentions(country,items){const terms=countryTerms(country).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));const re=new RegExp('(^|[^a-z])('+terms.join('|')+')([^a-z]|$)','i');return items.filter(a=>re.test(a.title||''))}
-function countryCenter(f){
- const n=countryName(f);
- const fixed={
-  'Russia':{lng:82,lat:61},'Ukraine':{lng:31.2,lat:49.1},'Belarus':{lng:28,lat:53.2},
-  'Finland':{lng:26,lat:64.5},'Sweden':{lng:16,lat:62},'Norway':{lng:10,lat:64},
-  'Estonia':{lng:25.5,lat:58.7},'Latvia':{lng:24.8,lat:56.9},'Lithuania':{lng:23.9,lat:55.2},
-  'Poland':{lng:19,lat:52},'Germany':{lng:10.4,lat:51},'Czechia':{lng:15.5,lat:49.8},
-  'Slovakia':{lng:19.5,lat:48.7},'Austria':{lng:14.2,lat:47.6},'Hungary':{lng:19.3,lat:47.1},
-  'Romania':{lng:24.8,lat:45.8},'Moldova':{lng:28.5,lat:47.2},'Türkiye':{lng:35,lat:39},
-  'United Kingdom':{lng:-3.2,lat:54.5},'France':{lng:2.3,lat:46.5},'Italy':{lng:12.5,lat:42.5},
-  'Spain':{lng:-3.5,lat:40},'Greece':{lng:22,lat:39},'Netherlands':{lng:5.4,lat:52.2},
-  'Belgium':{lng:4.7,lat:50.6},'Luxembourg':{lng:6.1,lat:49.8},'Bulgaria':{lng:25.2,lat:42.7},
-  'Serbia':{lng:20.8,lat:44},'Croatia':{lng:16.5,lat:45.2},'Bosnia and Herz.':{lng:17.8,lat:44},
-  'Georgia':{lng:43.5,lat:42},'Armenia':{lng:45,lat:40.2},'Azerbaijan':{lng:47.5,lat:40.3},
-  'Iran':{lng:53,lat:32},'Iraq':{lng:43.7,lat:33},'Syria':{lng:38.5,lat:35},
-  'Israel':{lng:35,lat:31.5},'Lebanon':{lng:35.8,lat:33.9},'Egypt':{lng:30,lat:26}
- };
- if(fixed[n])return fixed[n];
- const p=f.properties||{};
- const lx=Number(p.LABEL_X),ly=Number(p.LABEL_Y);
- if(Number.isFinite(lx)&&Number.isFinite(ly)&&Math.abs(lx)<=180&&Math.abs(ly)<=90)return {lng:lx,lat:ly};
- const b=f.bbox;if(b&&b.length===4)return {lng:(b[0]+b[2])/2,lat:(b[1]+b[3])/2};
- let minX=180,maxX=-180,minY=90,maxY=-90;
- const walk=v=>{if(Array.isArray(v)&&typeof v[0]==='number'&&typeof v[1]==='number'){minX=Math.min(minX,v[0]);maxX=Math.max(maxX,v[0]);minY=Math.min(minY,v[1]);maxY=Math.max(maxY,v[1])}else if(Array.isArray(v))v.forEach(walk)};
- walk(f.geometry.coordinates);return {lng:(minX+maxX)/2,lat:(minY+maxY)/2};
-}
-const conflictPattern=/\b(airstrike|air strike|missile|drone attack|shelling|bombardment|invasion|offensive|ground assault|troops clash|armed clash|fighting|battle|combat|casualties|killed|wounded|explosion|artillery|rocket attack|military strike|attack on|attacks on|war zone|ceasefire violation)\b/i;
-function conflictMentions(country,items){return headlineMentions(country,items).filter(a=>conflictPattern.test((a.title||'')+' '+(a.snippet||'')))}
-function intensityColor(n,selected,conflicts){if(!selected)return 'rgba(5,18,36,0.10)';if(conflicts>0)return conflicts>=3?'rgba(255,18,42,0.94)':'rgba(255,45,65,0.84)';return n>=4?'rgba(255,145,35,0.86)':n>=2?'rgba(255,190,45,0.76)':n===1?'rgba(0,190,255,0.62)':'rgba(0,105,185,0.26)'}
-let mapInitPromise=null,mapLoadInProgress=false;
-async function ensureGlobeLibrary(){
- if(typeof window.Globe==='function')return;
- const sources=[
-  'https://esm.sh/globe.gl@2.46.2?bundle',
-  'https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js',
-  'https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js'
- ];
- const failures=[];
- for(const src of sources){
-  try{
-   if(src.includes('esm.sh')){
-    const mod=await import(src);
-    const GlobeCtor=mod.default||mod.Globe;
-    if(typeof GlobeCtor!=='function')throw Error('ES module did not export Globe constructor');
-    window.Globe=GlobeCtor;
-   }else{
-    await new Promise((resolve,reject)=>{
-     const script=document.createElement('script');script.src=src;script.async=true;
-     const timer=setTimeout(()=>{script.remove();reject(Error('timeout'))},15000);
-     script.onload=()=>{clearTimeout(timer);typeof window.Globe==='function'?resolve():reject(Error('global Globe missing'))};
-     script.onerror=()=>{clearTimeout(timer);script.remove();reject(Error('script network error'))};
-     document.head.appendChild(script);
-    });
-   }
-   if(typeof window.Globe==='function')return;
-   throw Error('Globe constructor unavailable after load');
-  }catch(error){failures.push(src+' → '+(error?.message||String(error)))}
- }
- throw Error('All globe library sources failed: '+failures.join(' | '));
-}
-async function initMap(){
- if(mapInitPromise)return mapInitPromise;
- mapInitPromise=(async()=>{
-  const el=$('liveMap');if(!el)throw Error('Map container not found');
-  $('mapStatus').textContent='Initializing 3D globe…';await ensureGlobeLibrary();if(globeWorld)return;
-  globeWorld=window.Globe()(el)
-   .globeImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg')
-   .bumpImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png')
-   .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
-   .showAtmosphere(true).atmosphereColor('#28aaff').atmosphereAltitude(0.38)
-   .polygonsData([]).polygonGeoJsonGeometry(d=>d.geometry)
-   .pathsData([]).pathPoints(d=>d.points).pathPointLat(p=>p[1]).pathPointLng(p=>p[0]).pathPointAlt(0.018).pathResolution(3).pathColor(d=>d.color).pathStroke(d=>d.width).pathDashLength(1).pathDashGap(0)
-   .polygonCapColor(d=>d.properties.isConflictGlow?'rgba(255,12,42,0.16)':d.properties.isConflictZone?'rgba(255,12,42,0.42)':d.properties.gewcThemeFill||intensityColor(d.properties.gewcCount||0,d.properties.gewcSelected,d.properties.gewcConflictCount||0))
-   .polygonSideColor(d=>d.properties.isConflictGlow?'rgba(255,18,48,0.24)':d.properties.isConflictZone?'rgba(255,18,48,0.58)':d.properties.gewcThemeSide||(d.properties.gewcSelected?'rgba(0,105,175,0.34)':'rgba(12,28,44,0.10)'))
-   .polygonStrokeColor(d=>d.properties.isConflictGlow?'rgba(255,70,105,0.58)':d.properties.isConflictZone?'rgba(255,70,105,1)':d.properties.gewcThemeStroke||(d.properties.gewcConflictCount>0?'rgba(255,90,105,1)':d.properties.gewcSelected?'rgba(80,195,255,0.96)':'rgba(65,145,195,0.72)'))
-   .polygonAltitude(d=>d.properties.isConflictGlow?0.003:d.properties.isConflictZone?0.006:d.properties.gewcThemeAltitude||(d.properties.gewcConflictCount>0?0.007:d.properties.gewcSelected?0.005:0.001))
-   .polygonLabel(d=>{const p=d.properties;return '<div style="background:#101a28;color:#e7edf5;padding:8px 10px;border:1px solid #34506a;border-radius:6px"><b>'+safeText(countryName(d))+'</b><br><span style="color:#91a2b7">'+(p.gewcCount||0)+' matching headlines</span><br><span style="color:#ff6575">'+(p.gewcConflictCount||0)+' conflict-related reports</span><br><small>Click for related reports</small></div>'})
-   .onPolygonClick(d=>{if(d)showCountryArticles(countryName(d))})
-   .onPolygonHover(d=>{el.style.cursor=d?'pointer':'grab'})
-   .labelsData([]).htmlElementsData([]).pointsData([]).ringsData([])
-   .width(Math.max(320,el.clientWidth)).height(Math.max(300,el.clientHeight));
-  globeWorld.pointOfView(regionViews.all,0);globeWorld.controls().autoRotate=false;globeWorld.controls().enableDamping=true;
-  window.addEventListener('resize',resizeGlobe);await loadMap();
- })().catch(e=>{$('mapStatus').textContent='3D globe error · '+(e?.message||String(e));$('mapDetail').innerHTML='<b style="color:#ff8794">3D engine failed to start</b><br><span style="color:#c5d4e5">'+safeText(e?.message||String(e))+'</span><br><small>Check browser console and network access if this persists.</small>';throw e}).finally(()=>{mapInitPromise=null});
- return mapInitPromise;
-}
-function resizeGlobe(){if(!globeWorld)return;const el=$('liveMap');globeWorld.width(el.clientWidth).height(el.clientHeight)}
-function ukraineFrontVisual(){
- // Decorative schematic front trace for visual emphasis only; not a verified live frontline.
- const points=[[37.7,48.1],[37.4,48.4],[37.9,48.8],[38.3,49.0],[37.8,49.3],[37.2,49.5],[36.7,49.8],[36.4,50.1],[36.0,50.2],[35.7,49.9],[35.3,49.6],[35.0,49.3],[34.6,49.1],[34.2,48.8],[34.0,48.4],[33.6,48.1],[33.2,47.9],[33.0,47.5],[32.7,47.2],[32.2,46.9],[31.8,46.7]];
- return [
-  {points,color:'rgba(255,24,52,0.22)',width:18},
-  {points,color:'rgba(255,35,60,0.72)',width:8},
-  {points,color:'rgba(255,105,125,1)',width:3}
- ];
-}
-function mapPolygons(){
- // Show real country boundaries only. Do not draw invented conflict-zone polygons:
- // conflict/frontline geometry must come from a verified geospatial source.
- return worldCountries;
-}
-function applyMapLabels(){
- if(!globeWorld)return;
- const regional={
-  all:new Set(['Russia','Ukraine','United States','China','India','Brazil','Australia','Canada','Iran','Israel','Türkiye','United Kingdom','France','Germany','Poland','Japan']),
-  ukraine:new Set(['Russia','Ukraine','Belarus','Finland','Sweden','Norway','Estonia','Latvia','Lithuania','Poland','Germany','Czechia','Slovakia','Austria','Hungary','Romania','Moldova','Türkiye','United Kingdom','France','Italy','Bulgaria','Greece','Georgia','Armenia','Azerbaijan']),
-  nato:new Set(['Russia','Norway','Sweden','Finland','Iceland','United Kingdom','France','Germany','Poland','Estonia','Latvia','Lithuania','Belarus','Ukraine','Romania','Bulgaria','Türkiye','Italy','Spain','Netherlands','Belgium','Czechia','Slovakia','Hungary','Greece','Croatia','Serbia']),
-  middleeast:new Set(['Türkiye','Syria','Lebanon','Israel','Palestine','Jordan','Iraq','Iran','Saudi Arabia','Yemen','Oman','United Arab Emirates','Qatar','Egypt','Cyprus']),
-  taiwan:new Set(['China','Taiwan','Japan','South Korea','North Korea','Philippines','Vietnam','Malaysia','Indonesia','India','Australia']),
-  energy:new Set(['Russia','Norway','United Kingdom','Denmark','Germany','Ukraine','Türkiye','Egypt','Yemen','Oman','Iran','Saudi Arabia','United Arab Emirates','Qatar','Iraq','Israel','Panama','Singapore','Japan','South Korea','Taiwan','China'])
- };
- const important=regional[mapScope]||regional.all;
- const labels=worldCountries.filter(f=>important.has(countryName(f))).map(f=>{
-  const name=countryName(f),p=countryCenter(f);
-  return {lat:p.lat,lng:p.lng,text:name.toUpperCase(),kind:name==='Russia'?'russia':name==='Ukraine'?'ukraine':mapScope==='nato'&&natoEuropeMembers.includes(name)?'nato':'country',country:name};
- });
- if(mapScope==='nato')labels.push({lat:49.2,lng:9.5,text:'NATO',kind:'nato',country:'NATO'});
- globeWorld.labelsData(labels).labelLat(d=>d.lat).labelLng(d=>d.lng).labelText(d=>d.text)
-  .labelSize(d=>d.kind==='russia'?0.72:d.kind==='ukraine'?0.56:d.kind==='nato'?0.40:0.27)
-  .labelColor(d=>d.kind==='russia'?'#ffe0e4':d.kind==='ukraine'?'#c9f8ff':d.kind==='nato'?'#8feaff':'#e2f2ff')
-  .labelDotRadius(0).labelAltitude(d=>d.kind==='russia'||d.kind==='ukraine'?0.010:0.007).labelResolution(5);
-}
-function countryGlowVisual(){
-  const edge=[];
-  worldCountries.forEach(f=>{
-   const n=countryName(f),p=f.properties;
-   const isFocus=mapScope==='ukraine'?['Russia','Ukraine'].includes(n):
-    mapScope==='nato'?(n==='Russia'||natoEuropeMembers.includes(n)):
-    mapScope==='all'?(p.gewcConflictCount>0||p.gewcCount>0):!!p.gewcSelected;
-   if(!isFocus)return;
-   const rgb=n==='Russia'?'255,55,82':(n==='Ukraine'?'45,205,255':(mapScope==='nato'&&natoEuropeMembers.includes(n)?'35,165,255':(mapScope==='energy'?'40,235,210':(mapScope==='middleeast'?'255,155,75':'55,175,255'))));
-   const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[];
-   polys.forEach(poly=>{
-    const ring=poly[0];if(!ring||ring.length<3)return;
-    edge.push({points:ring.map(c=>[c[0],c[1]]),color:'rgba('+rgb+',0.88)',width:2.2});
-   });
-  });
-  return edge;
-}
-let globeFlightFrame=0;
-function animateGlobeTo(scope){
- if(!globeWorld)return;
- const target=regionViews[scope]||regionViews.all;
- const controls=globeWorld.controls();
- if(globeFlightFrame)cancelAnimationFrame(globeFlightFrame);
- controls.autoRotate=false;
- const current=globeWorld.pointOfView()||regionViews.all;
- const start={lat:Number(current.lat)||target.lat,lng:Number(current.lng)||target.lng,altitude:Number(current.altitude)||2.2};
- const deltaLng=((target.lng-start.lng+540)%360)-180;
- const duration=scope==='all'?2300:2850;
- const started=performance.now();
- const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
- const frame=now=>{
-  const raw=Math.min(1,(now-started)/duration),t=ease(raw);
-  const altitude=start.altitude+(target.altitude-start.altitude)*t;
-  const arc=(scope==='all'?0:0.16)*Math.sin(Math.PI*t);
-  globeWorld.pointOfView({lat:start.lat+(target.lat-start.lat)*t,lng:start.lng+deltaLng*t,altitude:Math.max(.55,altitude+arc)},0);
-  if(raw<1)globeFlightFrame=requestAnimationFrame(frame);
-  else{globeFlightFrame=0;globeWorld.pointOfView(target,0);controls.autoRotate=false;}
- };
- globeFlightFrame=requestAnimationFrame(frame);
-}
-function styleCountryForScope(f){
- const n=countryName(f),p=f.properties,selected=p.gewcSelected;
- p.gewcThemeFill='rgba(0,115,205,0.055)';
- p.gewcThemeSide='rgba(0,145,235,0.08)';
- p.gewcThemeStroke='rgba(55,165,255,0.58)';
- p.gewcThemeAltitude=0.0015;
- const set=(fill,side,stroke,alt)=>{p.gewcThemeFill=fill;p.gewcThemeSide=side;p.gewcThemeStroke=stroke;p.gewcThemeAltitude=alt};
- if(mapScope==='all'){
-  if((p.gewcConflictCount||0)>0)set('rgba(255,24,55,0.22)','rgba(255,20,45,0.18)','rgba(255,76,105,0.98)',0.007);
-  else if((p.gewcCount||0)>0)set('rgba(255,174,55,0.13)','rgba(255,155,40,0.10)','rgba(255,190,90,0.88)',0.0045);
-  else set('rgba(0,125,225,0.045)','rgba(0,125,225,0.06)','rgba(55,175,255,0.62)',0.0018);
- }else if(mapScope==='ukraine'){
-  if(n==='Russia')set('rgba(255,24,55,0.29)','rgba(255,20,48,0.24)','rgba(255,92,118,1)',0.008);
-  if(n==='Ukraine')set('rgba(0,155,255,0.21)','rgba(0,145,255,0.17)','rgba(95,232,255,1)',0.007);
- }else if(mapScope==='nato'){
-  if(n==='Russia')set('rgba(255,25,55,0.17)','rgba(255,20,48,0.13)','rgba(255,92,118,1)',0.006);
-  else if(natoEuropeMembers.includes(n))set('rgba(0,125,255,0.13)','rgba(0,120,255,0.10)','rgba(65,195,255,1)',0.006);
- }else if(mapScope==='middleeast'&&selected){
-  if(['Israel','Iran','Syria','Yemen','Palestine'].includes(n))set('rgba(255,28,58,0.26)','rgba(255,20,48,0.22)','rgba(255,92,118,1)',0.008);
-  else if(['Türkiye','Egypt','Saudi Arabia','Jordan','Iraq','Lebanon'].includes(n))set('rgba(0,145,255,0.22)','rgba(0,125,230,0.18)','rgba(65,195,255,0.96)',0.0065);
-  else set('rgba(255,160,45,0.17)','rgba(255,145,35,0.14)','rgba(255,195,100,0.9)',0.0055);
- }else if(mapScope==='taiwan'&&selected){
-  if(['China','North Korea'].includes(n))set('rgba(255,28,58,0.28)','rgba(255,20,48,0.22)','rgba(255,92,118,1)',0.008);
-  else if(n==='Taiwan')set('rgba(0,210,255,0.34)','rgba(0,190,255,0.25)','rgba(130,245,255,1)',0.011);
-  else set('rgba(0,125,255,0.24)','rgba(0,120,255,0.18)','rgba(65,195,255,0.96)',0.0065);
- }else if(mapScope==='energy'&&selected){
-  if(['Iran','Yemen','Russia','Ukraine'].includes(n))set('rgba(255,35,58,0.23)','rgba(255,25,48,0.18)','rgba(255,100,115,0.98)',0.0075);
-  else set('rgba(0,205,180,0.22)','rgba(0,175,160,0.17)','rgba(75,245,220,0.98)',0.007);
- }
-}
-function applyMapScope(){
- if(!globeWorld||!worldCountries.length)return;
- const allowed=regionCountries[mapScope];
- worldCountries.forEach(f=>{
-  const n=countryName(f);
-  f.properties.gewcSelected=!allowed||allowed.includes(n);
-  f.properties.gewcFocus=mapScope==='ukraine'&&(n==='Ukraine'||n==='Russia');
-  f.properties.gewcAlliance=mapScope==='nato'?(n==='Russia'?'russia':(natoEuropeMembers.includes(n)?'nato':null)):null;
-  styleCountryForScope(f);
- });
- const atmosphere={all:'#168dff',ukraine:'#168dff',nato:'#168dff',middleeast:'#22bfff',taiwan:'#168dff',energy:'#12d9c0'}[mapScope]||'#168dff';
- globeWorld.atmosphereColor(atmosphere);
- globeWorld.polygonsData(mapPolygons());
- globeWorld.pathsData(mapScope==='ukraine'?ukraineFrontVisual():[]);
- globeWorld.htmlElementsData([]);globeWorld.labelsData([]);globeWorld.pointsData([]);globeWorld.ringsData([]);
- applyMapLabels();
- animateGlobeTo(mapScope);
-}
-
-async function loadMap(){
- if(mapLoadInProgress)return;
- if(!globeWorld){$('mapStatus').textContent='Waiting for 3D globe initialization…';return}
- mapLoadInProgress=true;
- $('mapStatus').textContent='Loading country borders…';
- try{
-  if(!worldCountries.length){
-   let worldData=null,lastGeoError=null;
-   const geoSources=[worldGeoUrl,'https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson'];
-   for(const source of geoSources){
-    try{
-     const response=await fetch(source,{cache:'force-cache'});
-     if(!response.ok)throw Error('HTTP '+response.status);
-     const candidate=await response.json();
-     if(!Array.isArray(candidate.features))throw Error('Invalid GeoJSON feature collection');
-     worldData=candidate;break;
-    }catch(error){lastGeoError=error}
-   }
-   if(!worldData)throw Error('Country boundary sources unavailable: '+(lastGeoError?.message||'unknown error'));
-   worldCountries=worldData.features.filter(f=>f.properties&&countryName(f)!=='Antarctica');
-   worldCountries.forEach(f=>{f.properties.gewcCount=0;f.properties.gewcConflictCount=0;f.properties.gewcSelected=true});
-  }
-  applyMapScope();
-  $('mapStatus').textContent='Country borders loaded · fetching GEWC reports…';
-  try{
-   const cacheRes=await fetch('./data/gdelt-feed.json?ts='+Date.now(),{cache:'no-store'});
-   if(!cacheRes.ok)throw Error('Scheduled GDELT cache unavailable (HTTP '+cacheRes.status+')');
-   const newsData=await cacheRes.json();const allItems=(newsData.articles||[]).filter(a=>a.title&&a.url);
-   const scopedTerms={all:[],ukraine:['ukraine','russia','crimea','donbas','black sea'],nato:['nato','article 5','eastern flank','baltic','europe','russia'],middleeast:['israel','iran','lebanon','gaza','red sea','yemen','syria'],taiwan:['taiwan','taiwan strait','south china sea','china'],energy:['critical infrastructure','energy','pipeline','undersea cable','power grid','sabotage','cyber']};
-   const wanted=scopedTerms[mapScope]||[];const items=wanted.length?allItems.filter(a=>wanted.some(t=>(a.title+' '+(a.domain||'')).toLowerCase().includes(t))):allItems;
-   const allowed=regionCountries[mapScope];let mentionedCountries=0;
-   worldCountries.forEach(f=>{
-    const name=countryName(f),selected=!allowed||allowed.includes(name),matched=headlineMentions(name,items),conflicts=conflictMentions(name,items),count=matched.length;
-    const monitoredConflictZone=mapScope==='ukraine'&&name==='Ukraine';
-    f.properties.gewcCount=count;f.properties.gewcConflictCount=Math.max(conflicts.length,monitoredConflictZone?1:0);f.properties.gewcSelected=selected;
-    if(selected&&(count||f.properties.gewcConflictCount>0))mentionedCountries++;
-   });
-   
-   worldCountries.forEach(styleCountryForScope);
-   if(!globeWorld)throw Error('3D globe instance is not initialized');
-   globeWorld.polygonsData(mapPolygons());
-   globeWorld.pathsData(countryGlowVisual().concat(mapScope==='ukraine'?ukraineFrontVisual():[]));
-   globeWorld.htmlElementsData([]);globeWorld.pointsData([]);globeWorld.ringsData([]);
-   $('mapStatus').textContent=items.length+' reports · '+mentionedCountries+' countries mentioned · 24h';
-   $('mapDetail').innerHTML='<span style="color:#91a2b7">Country borders and labels are shown for the selected region. Red = conflict-related headlines mentioning that country; amber = other news mentions. These are media signals, not verified incident coordinates.</span>';
-  }catch(newsError){
-   $('mapStatus').textContent='Borders ready · news feed unavailable: '+newsError.message;
-   $('mapDetail').innerHTML='<span style="color:#ffbd75">The globe and country borders are available. GDELT could not provide news data; use Update map to retry.</span>';
-  }
- }catch(e){$('mapStatus').textContent='Map data unavailable: '+e.message;$('mapDetail').textContent='Country boundaries could not be loaded. Try Update map.'}
- finally{mapLoadInProgress=false}
-}
-async function showCountryArticles(country){
- const detail=$('mapDetail');detail.innerHTML='<b>'+safeText(country)+'</b> · Loading related reports…';
- const q=(mapQueries[mapScope]||mapQueries.all)+' "'+country+'"';
- const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(q)+'&mode=ArtList&format=json&maxrecords=8&sort=DateDesc&timespan=24h';
- try{
-  const res=await fetch(url);if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();
-  const rows=(data.articles||[]).filter(a=>a.title&&a.url);
-  detail.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><b>'+safeText(country)+'</b><span style="color:#91a2b7;font-size:10px">'+rows.length+' related reports · 24h</span></div>'+
-   (rows.length?'<div class="country-reports">'+rows.map(a=>'<a href="'+safeText(a.url)+'" target="_blank" rel="noopener"><b>'+safeText(a.title)+'</b><small>'+safeText(a.domain||'')+' · '+safeText(a.seendate||'')+'</small></a>').join('')+'</div>':'<p style="color:#91a2b7">No matching reports found for this country in the selected topic and time range.</p>')+
-   '<small style="color:#91a2b7">Country-level media mentions only; these results do not confirm an incident in this country.</small>';
- }catch(e){detail.innerHTML='<b>'+safeText(country)+'</b><p style="color:#ff9eaa">Could not load reports: '+safeText(e.message)+'</p>'}
-}
-function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-map]').forEach(x=>x.classList.remove('active'));b.classList.add('active');mapScope=b.dataset.map;applyMapScope();loadMap()}));
-$('mapRefresh').addEventListener('click',loadMap);
-
-const channels={
- 'UCknLrEdhRCp1aegoMqRaCZg':{name:'DW News · Germany',url:'https://www.youtube.com/@dwnews/live'},
- 'UCQfwfsi5VrQ8yKZ-UWmAEFg':{name:'France 24 English · France',url:'https://www.youtube.com/@France24_en/live'},
- 'UCNye-wNBqNL5ZzHSJj3l8Bg':{name:'Al Jazeera English · Qatar',url:'https://www.youtube.com/@aljazeeraenglish/live'},
- 'UCoMdktPbSTixAyNGwb-UYkQ':{name:'Sky News · UK',url:'https://www.youtube.com/@SkyNews/live'},
- 'UCSrZ3UV4jOidv8ppoVuvW9Q':{name:'Euronews English · Europe',url:'https://www.youtube.com/@euronews/live'},
- 'UCSPEjw8F2nQDtmUKPFNF7_A':{name:'NHK World-Japan · Japan',url:'https://www.youtube.com/@NHKWORLDJAPAN/live'},
- 'UCIALMKvObZNtJ6AmdCLP7Lg':{name:'Bloomberg Television · Business',url:'https://www.youtube.com/@markets/live'}
-};
-let channelIds=['UCknLrEdhRCp1aegoMqRaCZg'];
-function renderChannels(){
- $('channelList').innerHTML=channelIds.map((id,i)=>{const ch=channels[id];return '<div class="channel-card"><div class="channel-card-head"><select aria-label="Select channel" data-channel-select="'+i+'">'+Object.entries(channels).map(([key,v])=>'<option value="'+key+'" '+(key===id?'selected':'')+'>'+safeText(v.name)+'</option>').join('')+'</select><div class="channel-card-actions"><button data-channel-remove="'+i+'" title="Remove channel">✕</button></div></div><div class="live-frame"><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel='+id+'&autoplay=0" title="'+safeText(ch.name)+' live stream" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="live-meta"><span>'+safeText(ch.name)+'</span><a class="live-link" href="'+ch.url+'" target="_blank" rel="noopener">Open on YouTube ↗</a></div></div>'}).join('');
- document.querySelectorAll('[data-channel-select]').forEach(el=>el.addEventListener('change',()=>{channelIds[Number(el.dataset.channelSelect)]=el.value;renderChannels()}));
- document.querySelectorAll('[data-channel-remove]').forEach(el=>el.addEventListener('click',()=>{channelIds.splice(Number(el.dataset.channelRemove),1);renderChannels()}));
-}
-$('addChannel').addEventListener('click',()=>{if(channelIds.length>=7)return;channelIds.push($('channelAddSelect').value);renderChannels()});
-renderChannels();
-function setPanelRatio(mapPct,livePct){const grid=document.querySelector('.intel-top-grid');grid.style.setProperty('--map-fr',mapPct+'fr');grid.style.setProperty('--live-fr',livePct+'fr');grid.classList.remove('focus-map','focus-live');resizeGlobe()}
-$('mapExpand').addEventListener('click',()=>{const grid=document.querySelector('.intel-top-grid');if(grid.classList.contains('focus-map'))setPanelRatio(68,32);else{grid.classList.remove('focus-live');grid.classList.add('focus-map');setTimeout(resizeGlobe,100)}});
-$('liveExpand').addEventListener('click',()=>{const grid=document.querySelector('.intel-top-grid');if(grid.classList.contains('focus-live'))setPanelRatio(68,32);else{grid.classList.remove('focus-map');grid.classList.add('focus-live')}});
-const splitter=$('panelSplitter');let resizing=false;
-splitter.addEventListener('pointerdown',e=>{if(innerWidth<=800)return;resizing=true;splitter.classList.add('dragging');splitter.setPointerCapture(e.pointerId)});
-splitter.addEventListener('pointermove',e=>{if(!resizing)return;const rect=document.querySelector('.intel-top-grid').getBoundingClientRect();const pct=Math.max(35,Math.min(80,((e.clientX-rect.left)/rect.width)*100));setPanelRatio(pct,100-pct)});
-function stopResize(){resizing=false;splitter.classList.remove('dragging')}
-splitter.addEventListener('pointerup',stopResize);splitter.addEventListener('pointercancel',stopResize);
-splitter.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const grid=document.querySelector('.intel-top-grid'),v=parseFloat(getComputedStyle(grid).getPropertyValue('--map-fr'))||68,n=Math.max(35,Math.min(80,v+(e.key==='ArrowRight'?3:-3)));setPanelRatio(n,100-n)}});
-
-function clock(){$('clock').textContent=new Date().toISOString().slice(11,19)+' UTC'}$('refresh').addEventListener('click',refresh);['search','priorityFilter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));$('region').addEventListener('change',refresh);clock();setInterval(clock,1000);refresh();setInterval(refresh,300000);initMap().catch(()=>{});setInterval(()=>{if(globeWorld)loadMap()},900000);
-</script></body></html>
+<script src="vendor/globe.gl.min.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body></html>
