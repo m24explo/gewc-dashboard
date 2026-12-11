@@ -68,7 +68,7 @@ function showCountryArticles(country){const name=country==='Crimea'?'Crimea':cou
 async function initMap(){const el=$('liveMap');
  try{if(typeof Globe!=='function')throw Error('3D library did not load');
   globeWorld=new Globe(el,{rendererConfig:{antialias:true,alpha:true,powerPreference:'high-performance'}}).globeImageUrl('assets/earth-night.jpg').backgroundColor('rgba(0,0,0,0)').showAtmosphere(true).atmosphereColor('#00b7ff').atmosphereAltitude(.28)
-   .polygonSideColor(()=>'rgba(30,110,200,.12)').polygonsTransitionDuration(0)
+   .polygonSideColor(()=>'rgba(30,110,200,.12)').polygonsTransitionDuration(0).polygonCapCurvatureResolution(8)
    .polygonLabel(f=>'<b>'+esc(countryName(f)+(f.properties.occupied?' (Ukraine, occupied)':''))+'</b><br>'+(f.properties.count||0)+' matching headlines')
    .onPolygonClick(f=>showCountryArticles(countryName(f))).onPolygonHover(f=>{el.style.cursor=f?'pointer':'grab'})
    .pathPoints('points').pathPointLat(p=>p[1]).pathPointLng(p=>p[0]).pathPointAlt((p,i,d)=>.009).pathColor('color').pathStroke('width').pathTransitionDuration(0)
