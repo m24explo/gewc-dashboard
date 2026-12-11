@@ -49,6 +49,7 @@ jobs:
               ("New York Times","https://rss.nytimes.com/services/xml/rss/nyt/World.xml","en"),
               ("Daily Mail","https://www.dailymail.co.uk/news/worldnews/index.rss","en"),
               ("HotNews.ro","https://hotnews.ro/feed","ro"),
+              ("The Bright News","https://thebrightnews.com/feed","enk"),
               ("DW News","https://rss.dw.com/rdf/rss-en-all","en"),
               ("Al Jazeera","https://www.aljazeera.com/xml/rss/all.xml","en"),
               ("France 24","https://www.france24.com/en/rss","en"),
@@ -65,7 +66,7 @@ jobs:
                       title=re.sub(r"\s+"," ",item.findtext("title","")).strip()
                       link=item.findtext("link","").strip()
                       date=item.findtext("pubDate","").strip()
-                      if title and link and (lg=="en" and True or KEY.search(title)):
+                      if title and link and (lg=="en" or KEY.search(title)):
                           x={"title":title,"url":link,"domain":name,"seendate":date,"source":name}
                           if lg=="ro": x["title_ro"]=title
                           articles.append(x);n+=1
