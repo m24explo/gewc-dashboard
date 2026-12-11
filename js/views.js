@@ -30,7 +30,7 @@ function drawPanels(){const ro=lang==='ro';
  el('kpis').innerHTML=V.filter(v=>reOf(v)).map(v=>{const n=dayNews(reOf(v)).length;return '<button data-view="'+v.id+'" class="kpi'+(v===view?' active':'')+'"><span>'+v.i+'</span><small>'+v[lang]+'</small><strong>'+(allNews.length?n:'—')+'</strong><em>'+(ro?'știri / 24h':'headlines / 24h')+'</em></button>'}).join('');
  const top=dayNews(reOf(view)||(view.map&&tabRe[mapScope])).filter(a=>priority(a)!=='standard').sort((a,b)=>(priority(b)==='critical')-(priority(a)==='critical')||parseDate(b.seendate)-parseDate(a.seendate)).slice(0,5);
  el('viewTitle').textContent=view[lang];
- el('viewAlerts').innerHTML=top.length?top.map(a=>link(a,'va '+priority(a),'<b>'+esc(title(a))+'</b><small>'+esc(a.domain||'')+' · '+ago(a)+'</small>')).join(''):'<div class="muted">'+(ro?'Niciun titlu prioritar în ultimele 24h pentru această secțiune. Asta nu garantează lipsa riscului.':'No priority headlines in 24h. This does not guarantee there is no risk.')+'</div>';
+ el('viewAlerts').innerHTML=top.length?top.map(a=>link(a,'va standard','<b>'+esc(title(a))+'</b><small>'+esc(a.domain||'')+' · '+ago(a)+'</small>')).join(''):'<div class="muted">'+(ro?'Niciun titlu prioritar în ultimele 24h pentru această secțiune. Asta nu garantează lipsa riscului.':'No priority headlines in 24h. This does not guarantee there is no risk.')+'</div>';
  el('viewHead').textContent=ro?'TITLURI PRIORITARE (24H)':'PRIORITY HEADLINES (24H)';
  el('viewNote').textContent=ro?'Numărători de titluri din fluxul curent. Date din surse dedicate: în așteptare.':'Headline counts from the current feed. Dedicated data sources: pending.';
  el('guideStage').innerHTML='<div class="guide-grid">'+guides[lang].map(([t,l])=>'<article><h4>'+t+'</h4><ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul></article>').join('')+'</div><p class="map-foot">'+(ro?'Sfaturi generale. Urmează RO-Alert și autoritățile. Urgențe: 112.':'General advice. Follow official alerts. Emergencies: 112.')+'</p>'}
@@ -51,7 +51,6 @@ document.addEventListener('gewc:map',drawPanels);
 const baseApply=applyLanguage;applyLanguage=function(){baseApply();drawNav();drawPanels()};
 drawNav();drawPanels();
 
-function telShow(on){el('telStage').hidden=!on;const f=el('telFrame');if(on)f.src='https://aisemnal.ro/map/voce';else f.removeAttribute('src')}
-el('telDark').addEventListener('click',()=>el('telFrame').classList.toggle('dark'));
+function telShow(on){el('telStage').hidden=!on}
 // weather and outage tabs replace the coverage map too
 ['wxTab','outTab'].forEach(i=>el(i).addEventListener('click',()=>telShow(false)));

@@ -4,9 +4,10 @@ A lightweight static OSINT dashboard for discovering geopolitical reporting from
 
 ## Features
 - Responsive Dark Intelligence dashboard for desktop and mobile
-- GDELT DOC API query on page load and every five minutes
+- Headlines from the GDELT DOC API, collected every 15 minutes by a GitHub Actions workflow (periodic, not live)
 - Watchlist themes: Russia–Ukraine, NATO/Europe, Middle East, China–Taiwan, energy/infrastructure
-- Headline keyword labels (critical/high/standard), search, and sorting
+- Headline keyword matches (not risk scores), search, and sorting
+- Source registry (`data/sources.json`) with license status and per-source health; see `docs/AUDIT.md`
 - Direct links to original reporting and reference sources
 
 ## Project documentation

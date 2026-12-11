@@ -7,6 +7,8 @@ on:
     paths:
       - ".github/workflows/gewc-feed.yml"
       - "scripts/translate.py"
+      - "scripts/fetch_feed.py"
+      - "data/sources.json"
 permissions:
   contents: write
 jobs:
@@ -21,73 +23,10 @@ jobs:
         with:
           path: ~/.gewc-model
           key: argos-en-ro-1.9
-      - name: Fetch GDELT public news data
-        run: |
-          mkdir -p data
-          python - <<'PY'
-          import json, urllib.parse, urllib.request, datetime, xml.etree.ElementTree as ET, urllib.error, re
-          now = datetime.datetime.now(datetime.timezone.utc).isoformat()
-          articles = []
-          source_used = "GDELT DOC 2.0"
-          query = '(Ukraine OR Russia OR NATO OR Taiwan OR Israel OR Iran OR "South China Sea" OR missile OR drone OR "military escalation" OR "critical infrastructure") sourcelang:english'
-          params = urllib.parse.urlencode({"query":query,"mode":"ArtList","format":"json","maxrecords":100,"sort":"DateDesc","timespan":"24h"})
-          req = urllib.request.Request("https://api.gdeltproject.org/api/v2/doc/doc?"+params,headers={"User-Agent":"Mozilla/5.0 GEWC/1.0","Accept":"application/json"})
-          try:
-              with urllib.request.urlopen(req,timeout=30) as response:
-                  payload=json.load(response)
-              for a in payload.get("articles",[]):
-                  if a.get("title") and a.get("url"):
-                      articles.append({"title":a["title"],"url":a["url"],"domain":a.get("domain","GDELT"),"seendate":a.get("seendate",""),"source":"GDELT"})
-          except Exception as e:
-              print("GDELT unavailable; using RSS only:",repr(e))
-              source_used = "RSS"
-          KEY=re.compile(r"ukrain|russia|putin|nato|taiwan|china|israel|gaza|iran|korea|missile|drone|nuclear|war|attack|strike|military|troops|cyber|hack|cable|power|outage|blackout|energy|sudan|congo|somali|nigeria|mali|ethiopia|libya|yemen|syria|lebanon|earthquake|storm|flood|ucraina|rusia|rachet|nuclear|razboi|război|atac|armata|iran|israel|china|taiwan|cutremur|energie|cablu|pana de curent|cibernetic",re.I)
-          feeds = [
-              ("BBC News","https://feeds.bbci.co.uk/news/world/rss.xml","en"),
-              ("Sky News","https://feeds.skynews.com/feeds/rss/world.xml","en"),
-              ("CNN","http://rss.cnn.com/rss/edition_world.rss","en"),
-              ("New York Times","https://rss.nytimes.com/services/xml/rss/nyt/World.xml","en"),
-              ("Daily Mail","https://www.dailymail.co.uk/news/worldnews/index.rss","en"),
-              ("HotNews.ro","https://hotnews.ro/feed","ro"),
-              ("The Bright News","https://thebrightnews.com/feed","enk"),
-              ("DW News","https://rss.dw.com/rdf/rss-en-all","en"),
-              ("Al Jazeera","https://www.aljazeera.com/xml/rss/all.xml","en"),
-              ("France 24","https://www.france24.com/en/rss","en"),
-              ("Euronews","https://www.euronews.com/rss?format=mrss&level=theme&name=news","en")
-          ]
-          ok=[]
-          for name,url,lg in feeds:
-              try:
-                  request=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; GEWC/1.0)","Accept":"application/rss+xml, application/xml, text/xml"})
-                  with urllib.request.urlopen(request,timeout=20) as response:
-                      root=ET.fromstring(response.read())
-                  n=0
-                  for item in root.findall(".//item"):
-                      title=re.sub(r"\s+"," ",item.findtext("title","")).strip()
-                      link=item.findtext("link","").strip()
-                      date=item.findtext("pubDate","").strip()
-                      if title and link and (lg=="en" or KEY.search(title)):
-                          x={"title":title,"url":link,"domain":name,"seendate":date,"source":name}
-                          if lg=="ro": x["title_ro"]=title
-                          articles.append(x);n+=1
-                  ok.append(name+":"+str(n))
-              except Exception as e:
-                  print("RSS source unavailable:",name,repr(e))
-          print("RSS:",", ".join(ok))
-          if ok: source_used="GDELT + RSS ("+", ".join(o.split(":")[0] for o in ok)+")" if source_used=="GDELT DOC 2.0" else "RSS ("+", ".join(o.split(":")[0] for o in ok)+")"
-          if not articles:
-              raise RuntimeError("GDELT and public RSS sources returned no articles")
-          seen=set()
-          unique=[]
-          for a in articles:
-              key=a["url"]
-              if key not in seen:
-                  seen.add(key);unique.append(a)
-          output={"source":source_used,"fetchedAt":now,"count":len(unique),"articles":unique}
-          with open("data/gdelt-feed.json","w",encoding="utf-8") as f:
-              json.dump(output,f,ensure_ascii=False,separators=(",",":"))
-          print("Saved",len(unique),"articles from",source_used)
-          PY
+      - name: Check source registry
+        run: python scripts/check_registry.py
+      - name: Fetch feed from approved sources
+        run: python scripts/fetch_feed.py
       - name: Translate headlines to Romanian
         continue-on-error: true
         run: |

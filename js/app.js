@@ -9,10 +9,21 @@ function renderIntelPanels(list){
  $('threatScore').textContent=list.length;
  const ranked=[...list].sort((a,b)=>({critical:0,high:1,standard:2}[priority(a)]-{critical:0,high:1,standard:2}[priority(b)]));
  const recent=ranked.filter(a=>Date.now()-parseDate(a.seendate)<864e5);
- $('keyIncidents').innerHTML=recent.length?recent.slice(0,4).map(a=>'<div class="key-incident '+priority(a)+'"><i class="severity"></i><div><b>'+esc(title(a)||'Untitled report')+'</b><small>'+esc(a.domain||'Source')+' · '+fmt(a.seendate)+'</small></div></div>').join(''):'<div class="muted">No matching reports in the current selection.</div>';
+ $('keyIncidents').innerHTML=recent.length?recent.slice(0,4).map(a=>'<div class="key-incident standard"><i class="severity"></i><div><b>'+esc(title(a)||'Untitled report')+'</b><small>'+esc(a.domain||'Source')+' · '+fmt(a.seendate)+'</small></div></div>').join(''):'<div class="muted">No matching reports in the current selection.</div>';
  drawTimeline();
 }
-function render(){const term=$('search').value.toLowerCase(),pf=$('priorityFilter').value,re=typeof tabRe!=='undefined'&&tabRe[$('region').value];let list=articles.filter(a=>!re||re.test(a.title)).filter(a=>(!term||(a.title+' '+(a.title_ro||'')+' '+a.domain).toLowerCase().includes(term))&&(pf==='all'||priority(a)===pf));if($('sort').value==='newest')list.sort((a,b)=>parseDate(b.seendate)-parseDate(a.seendate));else list.sort((a,b)=>({critical:0,high:1,standard:2}[priority(a)]-{critical:0,high:1,standard:2}[priority(b)]));$('total').textContent=articles.length;$('priority').textContent=articles.filter(a=>priority(a)!=='standard').length;$('shown').textContent=list.length+' items';$('feed').innerHTML=list.length?list.map(a=>'<article class="feed-card"><div class="feed-top"><span class="tag '+priority(a)+'">'+priority(a).toUpperCase()+'</span><span class="tag">'+esc(String(a.domain||'SOURCE').toUpperCase())+'</span></div><h4><a href="'+esc(safeUrl(a.url))+'" target="_blank" rel="noopener">'+esc(title(a)||'Untitled report')+'</a></h4><div class="meta"><span>'+fmt(a.seendate)+'</span><span>'+L('open')+'</span></div></article>').join(''):'<div class="empty">No reports match these filters. Try another theme or search term.</div>';renderIntelPanels(list)}
+const kwTag=a=>priority(a)==="standard"?(lang==="ro"?"FĂRĂ POTRIVIRE":"NO KEYWORD"):(lang==="ro"?"POTRIVIRE CUVINTE-CHEIE":"KEYWORD MATCH");
+let feedState=null;
+const hhmm=s=>{const m=Math.round(s/60);return m<90?m+' min':Math.round(m/60)+' h'};
+function feedHealth(d){if(!d||!d.fetchedAt)return['UNKNOWN','var(--muted)','No collection time recorded'];
+ const age=(Date.now()-new Date(d.fetchedAt))/1000,exp=d.expected_refresh_seconds||900;
+ if(d.overall==='offline')return['OFFLINE','var(--red)','All enabled sources failed in the last collection'];
+ if(age>exp*3)return['STALE','#ff8a3d','Last collection '+hhmm(age)+' ago (expected every '+hhmm(exp)+')'];
+ if(d.overall==='degraded')return['DEGRADED','#ff8a3d','Some sources failed in the last collection'];
+ return['UPDATED','var(--green)','Collected '+hhmm(age)+' ago · periodic, not live'];}
+function showFeedState(){const [t,c,det]=feedHealth(feedState);$('feedstatus').textContent=t;$('feedstatus').style.color=c;$('feeddetail').textContent=det}
+setInterval(()=>{if(feedState)showFeedState()},60000);
+function render(){const term=$('search').value.toLowerCase(),pf=$('priorityFilter').value,re=typeof tabRe!=='undefined'&&tabRe[$('region').value];let list=articles.filter(a=>!re||re.test(a.title)).filter(a=>(!term||(a.title+' '+(a.title_ro||'')+' '+a.domain).toLowerCase().includes(term))&&(pf==='all'||priority(a)===pf));if($('sort').value==='newest')list.sort((a,b)=>parseDate(b.seendate)-parseDate(a.seendate));else list.sort((a,b)=>({critical:0,high:1,standard:2}[priority(a)]-{critical:0,high:1,standard:2}[priority(b)]));$('total').textContent=articles.length;$('priority').textContent=articles.filter(a=>priority(a)!=='standard').length;$('shown').textContent=list.length+' items';$('feed').innerHTML=list.length?list.map(a=>'<article class="feed-card"><div class="feed-top"><span class="tag kw">'+kwTag(a)+'</span><span class="tag">'+esc(String(a.domain||'SOURCE').toUpperCase())+'</span></div><h4><a href="'+esc(safeUrl(a.url))+'" target="_blank" rel="noopener">'+esc(title(a)||'Untitled report')+'</a></h4><div class="meta"><span>'+fmt(a.seendate)+'</span><span>'+L('open')+'</span></div></article>').join(''):'<div class="empty">No reports match these filters. Try another theme or search term.</div>';renderIntelPanels(list)}
 async function refresh(){
  $('feedstatus').textContent='LOADING';$('feeddetail').textContent='Loading cached intelligence';$('queryStatus').textContent='Checking latest scheduled GDELT update…';
  try{
@@ -21,7 +32,7 @@ async function refresh(){
   const data=await res.json();
   if(!Array.isArray(data.articles))throw Error('Cached feed has no article list');
   articles=data.articles.filter(a=>a.title&&a.url);
-  $('feedstatus').textContent='CONNECTED';$('feedstatus').style.color='var(--green)';$('feeddetail').textContent=data.source||'Cached feed';$('updated').textContent=data.fetchedAt?new Date(data.fetchedAt).toLocaleTimeString():'Updated';$('queryStatus').textContent=(data.source||'Feed')+' · '+articles.length+' articles · cache updated '+(data.fetchedAt?fmt(data.fetchedAt):'recently');render();
+  feedState=data;showFeedState();$('updated').textContent=data.fetchedAt?new Date(data.fetchedAt).toLocaleTimeString():'Updated';$('queryStatus').textContent=(data.citation||data.source||'Feed')+' · '+articles.length+' headlines · collected '+(data.fetchedAt?fmt(data.fetchedAt):'at an unknown time');render();
  }catch(e){$('feedstatus').textContent='WAITING';$('feedstatus').style.color='var(--amber)';$('feeddetail').textContent='Feed cache unavailable';$('queryStatus').textContent='Feed update: '+e.message;$('feed').innerHTML='<div class="empty">The scheduled intelligence feed is not ready yet. The first GitHub Actions update runs after deployment; use the Actions tab to check “Refresh GEWC intelligence feed”.</div>'}
 }
 const channels={
