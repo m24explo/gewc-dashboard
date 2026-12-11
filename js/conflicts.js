@@ -21,3 +21,6 @@ const conSummary=drawSummary;drawSummary=function(){if(!['africa','all','middlee
  $('sumRows').replaceChildren(...rows.map(t=>{const d=document.createElement('div');d.textContent=t;return d}));$('regionFlag').style.visibility='hidden'};
 document.querySelector('[data-map="africa"]').addEventListener('click',()=>{aim();syncTab()});
 if(globeWorld&&worldCountries.length)paint();
+// Romanian headline keywords (HotNews.ro) so Romanian titles also match the tabs
+(function(){const ro={ukraine:'ucraina|rusia|rus[iă]|kiev|zelenski|crimeea|moscova',nato:'nato|rom[aâ]nia|polonia|baltic|rachet|nuclear|dronă|drone',middleeast:'iran|israel|gaza|liban|yemen|siria|irak|orientul mijlociu|hamas|houthi',taiwan:'taiwan|china|chinei|coreea',energy:'curent|energie|gaze|petrol|electric|avarie|blackout',africa:'africa|sudan|congo|somalia|nigeria|etiopia|libia|mali'};
+ for(const k in ro)if(tabRe[k])tabRe[k]=new RegExp(tabRe[k].source+'|'+ro[k],'i')})();
