@@ -66,3 +66,12 @@ Technical: `CONNECTED` shown whenever the JSON loaded (no stale/offline detectio
 6. Keyword labels renamed ("keyword match"), risk scales and the AI-forecast and impact-chain mock panels removed.
 
 Not yet done (later steps): event schema and grouping, CISA KEV / USGS / EMSC adapters, Natural Earth provenance, texture provenance, translation license review, alerts. Git history still contains earlier feed commits with publisher headlines; rewriting history is a decision for the owner.
+
+## 9. Terms re-check requested by the owner (2026-12-12)
+
+Question: can the disabled items be re-enabled for a non-commercial project?
+- **NYT, Al Jazeera, Euronews:** terms read. All limit use to *personal* non-commercial use and forbid redistribution or use on another website without written permission (NYT also forbids caching/archiving, display incl. inline linking, scraping and AI use). A public dashboard is not personal use, so non-commercial status does not remove the need for permission. Kept disabled.
+- **BBC, Sky News, CNN, Daily Mail, HotNews, DW, France 24, The Bright News:** no RSS-specific terms could be retrieved from the tools available. Not cleared; kept disabled until the owner or publisher confirms.
+- **Ventusky embed:** the provider offers an official embed widget; its guide publishes no usage conditions. Re-enabled (CSP `frame-src` extended to `embed.ventusky.com`), terms unconfirmed.
+- **Rețele Electrice map, aisemnal.ro:** terms pages could not be retrieved; ANCOM material reviewed gives no reuse terms. Kept as link-outs.
+- **Cables:** TeleGeography states its raw geocoded data requires a paid license, public maps/screenshots are CC BY-SA 4.0 with credit and the interactive map is not an embeddable resource. The GitHub mirror used earlier is therefore not a clean provenance. Kept removed.
